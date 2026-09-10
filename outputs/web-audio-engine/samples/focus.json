@@ -1,0 +1,60 @@
+{
+  "schema": "humane-tone/2",
+  "name": "Focus",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "triangle",
+    "frequency": 698,
+    "pitchEnd": 0,
+    "duration": 0.05,
+    "attack": 0.004,
+    "release": 0.075,
+    "filterFrequency": 3400,
+    "filterQ": 0.7,
+    "highpass": 120,
+    "delayMode": "echo",
+    "delayTime": 0.085,
+    "delayFeedback": 0.12,
+    "delayWet": 0.045,
+    "reverbRoom": 0.12,
+    "reverbWet": 0.025,
+    "level": -24,
+    "voiceMode": "basic",
+    "harmonicity": 3,
+    "modulationIndex": 10,
+    "layerMix": 0.5,
+    "detune": 0,
+    "chord": "single"
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.65,
+      "duration": 0.05
+    },
+    {
+      "time": 0.09,
+      "semitones": 7,
+      "velocity": 0.45,
+      "duration": 0.05
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 18329,
+  "duration": 0.4156235827664399,
+  "peak": 0.037280526012182236,
+  "attenuation": 1,
+  "voiceCount": 2,
+  "sha256": "2001e30b169d3ca059f01c2ff71ca009a8380d1b8a575fa040d15a99e0726352",
+  "determinism": "Preview and WAV export use the same rendered buffer; independent offline renders may differ by tiny floating-point amounts across runs or browser engines.",
+  "description": "A slightly lower twin of the hover cell for keyboard focus or selection.",
+  "repeatCheck": {
+    "identical": true,
+    "maxDelta": 9.313225746154785e-10,
+    "sameFrames": true
+  }
+}

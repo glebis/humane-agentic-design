@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shape, preview, and export short interface sounds in the browser.">
+  <title>Humane Sound Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#controls">Skip to sound controls</a>
+
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Humane</span>
+    </div>
+    <p class="masthead-note">A small instrument for interface sound</p>
+  </header>
+
+  <main class="studio-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Humane Sound Studio</h1>
+      <p>Shape restrained bleeps, signals, and transitions. Press Space anywhere to play the current sound. Escape stops playback.</p>
+    </section>
+
+    <div class="workbench">
+      <aside class="preset-rail" aria-labelledby="preset-heading">
+        <div class="section-heading">
+          <h2 id="preset-heading">Presets</h2>
+          <span class="count" aria-hidden="true">05</span>
+        </div>
+        <div id="presets" class="preset-list" role="group" aria-label="Sound presets">
+          <button class="preset is-selected" type="button" data-preset="soft-confirm" aria-pressed="true">
+            <span>Soft confirm</span><small>Warm, settled</small>
+          </button>
+          <button class="preset" type="button" data-preset="gentle-hover" aria-pressed="false">
+            <span>Gentle hover</span><small>Brief, airy</small>
+          </button>
+          <button class="preset" type="button" data-preset="clear-alert" aria-pressed="false">
+            <span>Clear alert</span><small>Present, calm</small>
+          </button>
+          <button class="preset" type="button" data-preset="soft-error" aria-pressed="false">
+            <span>Soft error</span><small>Low, contained</small>
+          </button>
+          <button class="preset" type="button" data-preset="open-space" aria-pressed="false">
+            <span>Open space</span><small>Wide, reflective</small>
+          </button>
+        </div>
+        <label class="import-control" for="import-preset">
+          <span>Import preset</span>
+          <input id="import-preset" type="file" accept="application/json,.json">
+        </label>
+      </aside>
+
+      <section class="instrument" aria-label="Sound editor">
+        <div class="preview-panel">
+          <div class="sound-identity">
+            <div>
+              <label for="preset-name">Sound name</label>
+              <input id="preset-name" type="text" value="Soft confirm" autocomplete="off">
+            </div>
+            <div>
+              <label for="preset-description">Description</label>
+              <input id="preset-description" type="text" value="A warm confirmation with a short tail" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="waveform-frame">
+            <canvas id="waveform" aria-label="Waveform preview"></canvas>
+            <div class="waveform-meta" aria-hidden="true">
+              <span id="duration-label">0.14 s</span>
+              <span id="peak-label">Peak −18 dB</span>
+            </div>
+          </div>
+
+          <div class="transport" aria-label="Playback controls">
+            <button id="enable-audio" class="button button-primary" type="button">Enable audio</button>
+            <button id="play" class="button button-play" type="button" disabled>
+              <span class="play-icon" aria-hidden="true"></span>Play sound
+            </button>
+            <button id="stop" class="button button-quiet" type="button">Stop</button>
+            <button id="hover-preview" class="button button-quiet preview-trigger" type="button" disabled>Try hover / focus</button>
+            <p id="status" role="status" aria-live="polite">Audio is off</p>
+          </div>
+        </div>
+
+        <form id="controls" class="control-board" onsubmit="return false">
+          <fieldset class="control-group">
+            <legend>Voice</legend>
+            <label class="select-control">Waveform
+              <select data-param="waveform">
+                <option value="sine">Sine</option>
+                <option value="triangle" selected>Triangle</option>
+                <option value="square">Square</option>
+                <option value="sawtooth">Sawtooth</option>
+              </select>
+            </label>
+            <label class="range-control">Frequency <output data-value="frequency">540 Hz</output>
+              <input data-param="frequency" type="range" min="120" max="1800" step="1" value="540">
+            </label>
+            <label class="range-control">Pitch end <output data-value="pitchEnd">4.0 st</output>
+              <input data-param="pitchEnd" type="range" min="-12" max="12" step="0.1" value="4">
+            </label>
+          </fieldset>
+
+          <fieldset class="control-group">
+            <legend>Shape</legend>
+            <label class="range-control">Duration <output data-value="duration">0.140 s</output>
+              <input data-param="duration" type="range" min="0.025" max="0.4" step="0.005" value="0.14">
+            </label>
+            <label class="range-control">Attack <output data-value="attack">0.008 s</output>
+              <input data-param="attack" type="range" min="0.002" max="0.03" step="0.001" value="0.008">
+            </label>
+            <label class="range-control">Release <output data-value="release">0.120 s</output>
+              <input data-param="release" type="range" min="0.02" max="0.4" step="0.005" value="0.12">
+            </label>
+            <label class="range-control">Level <output data-value="level">−18 dB</output>
+              <input data-param="level" type="range" min="-36" max="-12" step="1" value="-18">
+            </label>
+          </fieldset>
+
+          <fieldset class="control-group">
+            <legend>Filter</legend>
+            <label class="range-control">Low-pass <output data-value="filterFrequency">4,800 Hz</output>
+              <input data-param="filterFrequency" type="range" min="400" max="10000" step="100" value="4800">
+            </label>
+            <label class="range-control">Resonance <output data-value="filterQ">1.2</output>
+              <input data-param="filterQ" type="range" min="0.1" max="6" step="0.1" value="1.2">
+            </label>
+            <label class="range-control">High-pass <output data-value="highpass">80 Hz</output>
+              <input data-param="highpass" type="range" min="20" max="800" step="10" value="80">
+            </label>
+          </fieldset>
+
+          <fieldset class="control-group">
+            <legend>Echo</legend>
+            <label class="select-control">Character
+              <select data-param="delayMode">
+                <option value="echo" selected>Echo</option>
+                <option value="dub">Dub</option>
+              </select>
+            </label>
+            <label class="range-control">Time <output data-value="delayTime">0.120 s</output>
+              <input data-param="delayTime" type="range" min="0.04" max="0.6" step="0.005" value="0.12">
+            </label>
+            <label class="range-control">Feedback <output data-value="delayFeedback">18%</output>
+              <input data-param="delayFeedback" type="range" min="0" max="0.7" step="0.01" value="0.18">
+            </label>
+            <label class="range-control">Mix <output data-value="delayWet">12%</output>
+              <input data-param="delayWet" type="range" min="0" max="0.5" step="0.005" value="0.12">
+            </label>
+          </fieldset>
+
+          <fieldset class="control-group">
+            <legend>Space</legend>
+            <label class="range-control">Room <output data-value="reverbRoom">22%</output>
+              <input data-param="reverbRoom" type="range" min="0.05" max="0.7" step="0.01" value="0.22">
+            </label>
+            <label class="range-control">Mix <output data-value="reverbWet">10%</output>
+              <input data-param="reverbWet" type="range" min="0" max="0.4" step="0.005" value="0.1">
+            </label>
+          </fieldset>
+        </form>
+
+        <footer class="action-bar">
+          <button id="reset" class="text-button" type="button">Reset changes</button>
+          <div class="export-actions">
+            <button id="export-preset" class="button button-quiet" type="button">Export preset</button>
+            <button id="export-pack" class="button button-quiet" type="button">Export pack</button>
+            <button id="export-wav" class="button button-dark" type="button">Export WAV</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <p class="privacy-note">Sounds are made in this browser. Your settings and audio stay on this device. <a href="./samples/humane-sound-family.zip" download>Download the rendered family</a>.</p>
+    <noscript><p>This instrument needs JavaScript. You can still download the rendered family above.</p></noscript>
+  </main>
+
+  <script src="../vendor/Tone.js"></script>
+  <script type="module" src="./app.js?v=space-1"></script>
+</body>
+</html>

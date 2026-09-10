@@ -1,0 +1,41 @@
+{
+  "schema": "humane-tone/1",
+  "name": "Press",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "triangle",
+    "frequency": 330,
+    "pitchEnd": -4,
+    "duration": 0.03,
+    "attack": 0.004,
+    "release": 0.055,
+    "filterFrequency": 1700,
+    "filterQ": 0.7,
+    "highpass": 120,
+    "delayMode": "echo",
+    "delayTime": 0.085,
+    "delayFeedback": 0.12,
+    "delayWet": 0.025,
+    "reverbRoom": 0.12,
+    "reverbWet": 0.015,
+    "level": -24
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.7
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 13647,
+  "duration": 0.30945578231292514,
+  "peak": 0.037041161209344864,
+  "attenuation": 1,
+  "sha256": "abb731092192e488f4e4db47e578169b58d3a7989aa003263be9c4eddf3c8d84",
+  "determinism": "Fixed configuration; verified within the tested browser. Other browser engines may differ.",
+  "description": "A lower, tactile acknowledgement of a committed action."
+}

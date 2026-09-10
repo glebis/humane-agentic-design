@@ -1,0 +1,41 @@
+{
+  "schema": "humane-tone/1",
+  "name": "Dub study",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "triangle",
+    "frequency": 440,
+    "pitchEnd": -3,
+    "duration": 0.07,
+    "attack": 0.004,
+    "release": 0.1,
+    "filterFrequency": 2300,
+    "filterQ": 0.7,
+    "highpass": 120,
+    "delayMode": "dub",
+    "delayTime": 0.235,
+    "delayFeedback": 0.52,
+    "delayWet": 0.32,
+    "reverbRoom": 0.3,
+    "reverbWet": 0.12,
+    "level": -25
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.7
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 127204,
+  "duration": 2.8844444444444446,
+  "peak": 0.03275195509195328,
+  "attenuation": 1,
+  "sha256": "c6c699a8dac4c51adc08a7487f6107049cb2ed4eb98a6177cb82d781d384be2b",
+  "determinism": "Fixed configuration; verified within the tested browser. Other browser engines may differ.",
+  "description": "A longer, filtered stereo echo. An audition study, not a hover default."
+}

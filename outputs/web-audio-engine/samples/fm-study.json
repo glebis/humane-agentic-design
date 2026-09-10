@@ -1,0 +1,66 @@
+{
+  "schema": "humane-tone/2",
+  "name": "FM study",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "sine",
+    "frequency": 494,
+    "pitchEnd": 0,
+    "duration": 0.1,
+    "attack": 0.004,
+    "release": 0.25,
+    "filterFrequency": 3400,
+    "filterQ": 0.7,
+    "highpass": 120,
+    "delayMode": "echo",
+    "delayTime": 0.18,
+    "delayFeedback": 0.35,
+    "delayWet": 0.22,
+    "reverbRoom": 0.25,
+    "reverbWet": 0.1,
+    "level": -22,
+    "voiceMode": "fm",
+    "harmonicity": 3.5,
+    "modulationIndex": 18,
+    "layerMix": 0.5,
+    "detune": 0,
+    "chord": "triad"
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.6,
+      "duration": 0.12
+    },
+    {
+      "time": 0.16,
+      "semitones": 4,
+      "velocity": 0.55,
+      "duration": 0.12
+    },
+    {
+      "time": 0.32,
+      "semitones": 7,
+      "velocity": 0.5,
+      "duration": 0.14
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 68050,
+  "duration": 1.5430839002267573,
+  "peak": 0.021283680573105812,
+  "attenuation": 1,
+  "voiceCount": 9,
+  "sha256": "80fa04d6590bd79bb072058830b4a22d12b71421dc2b4a1c9a39a94676a9669c",
+  "determinism": "Preview and WAV export use the same rendered buffer; independent offline renders may differ by tiny floating-point amounts across runs or browser engines.",
+  "description": "A triad arpeggio through the FM voice. A study, not a default cue.",
+  "repeatCheck": {
+    "identical": true,
+    "maxDelta": 3.725290298461914e-9,
+    "sameFrames": true
+  }
+}

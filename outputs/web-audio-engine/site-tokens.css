@@ -1,0 +1,43 @@
+/* Site tokens — copied verbatim from the canonical website stylesheet:
+   /Users/glebkalinin/Sites/humane-agentic-design-site/tokens.css (checked 10 Sep 2026).
+   Source of truth for this studio's skin. The older ../../DESIGN.md / design.tokens.json
+   root palette (Berkeley Mono, #B4552F clay, #E08B2C amber, #08080A) conflicts with the
+   live website; the live website wins. No remote font requests: Archivo and IBM Plex Mono
+   are requested by name and fall back honestly to system fonts (see styles.css). */
+:root {
+  --color-accent: #D01920;
+  --color-background: #090909;
+  --color-black: #090909;
+  --color-highlight: #D01920;
+  --color-muted: #B8B5AC;
+  --color-on-accent: #F3F0E8;
+  --color-paper: #F3F0E8;
+  --color-paper-surface: #F3F0E8;
+  --color-primary: #D01920;
+  --color-red: #D01920;
+  --color-rule: #B8B5AC;
+  --color-silver: #B8B5AC;
+  --color-surface: #090909;
+  --color-text: #F3F0E8;
+  --color-text-on-paper: #090909;
+  --color-warning: #D01920;
+  --space-gutter: 24px;
+  --space-lg: 40px;
+  --space-md: 24px;
+  --space-micro: 4px;
+  --space-sm: 16px;
+  --space-xl: 64px;
+  --space-xs: 8px;
+  --type-body-font-family: Archivo, Arial, sans-serif;
+  --type-body-font-size: 16px;
+  --type-body-font-weight: 400;
+  --type-body-line-height: 1.45;
+  --type-display-font-family: Archivo, Arial, sans-serif;
+  --type-display-font-size: 72px;
+  --type-display-font-weight: 300;
+  --type-display-line-height: 0.94;
+  --type-label-font-family: IBM Plex Mono, SFMono-Regular, monospace;
+  --type-label-font-size: 12px;
+  --type-label-font-weight: 500;
+  --type-label-line-height: 1.2;
+}

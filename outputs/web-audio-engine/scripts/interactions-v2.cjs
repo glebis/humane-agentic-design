@@ -1,0 +1,71 @@
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+(async () => {
+ const browser = await chromium.launch({channel:'chrome',headless:true});
+ try {
+ const page = await browser.newPage({viewport:{width:1440,height:1080}}), errors=[], remote=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8766/')&&!r.url().startsWith('blob:'))remote.push(r.url());});
+ const ready=()=>page.waitForFunction(()=>window.studio?.rendered);
+ await page.goto('http://127.0.0.1:8766/'); await ready();
+ assert.equal(await page.evaluate(()=>studio.audioEnabled),false);
+ await page.locator('#preset-name').fill('Saved hover');
+ await page.locator('#preset-description').fill('Persistence check');
+ await page.locator('[data-param="frequency"]').fill('640'); await ready();
+ await page.locator('[aria-label="Note 1 velocity 0 to 1"]').fill('0.35'); await ready();
+ await page.locator('#loop-toggle').check(); await page.locator('#loop-seconds').fill('3');
+ await page.locator('#keyboard-toggle').check();
+ await page.reload(); await ready();
+ assert.equal(await page.locator('#preset-name').inputValue(),'Saved hover');
+ assert.equal(await page.locator('#preset-description').inputValue(),'Persistence check');
+ assert.equal(await page.evaluate(()=>studio.config.frequency),640);
+ assert.equal(await page.evaluate(()=>studio.events[0].velocity),.35);
+ assert.equal(await page.locator('#loop-seconds').inputValue(),'3');
+ assert.equal(await page.locator('#keyboard-toggle').isChecked(),true);
+ assert.equal(await page.evaluate(()=>studio.audioEnabled||studio.isPlaying),false);
+ await page.locator('#preset-name').press('Space'); await page.waitForFunction(()=>studio.isPlaying);
+ assert.equal(await page.locator('#preset-name').inputValue(),'Saved hover');
+ await page.locator('#stop').click(); assert.equal(await page.evaluate(()=>studio.isPlaying),false);
+ await page.locator('#loop-toggle').uncheck();
+ await page.locator('body').click({position:{x:2,y:2}});
+ await page.keyboard.down('a'); await page.waitForFunction(()=>studio.isPlaying);
+ await page.keyboard.up('a'); await page.waitForFunction(()=>!studio.isPlaying);
+ await page.locator('#preset-name').focus(); await page.keyboard.press('s');
+ assert.equal(await page.evaluate(()=>studio.isPlaying),false);
+ await page.locator('#preset-name').fill('Saved hover');
+ await page.locator('[aria-label="Step 1, +7 st"]').click(); await ready();
+ assert.equal(await page.evaluate(()=>studio.events[0].semitones),7);
+ const download=page.waitForEvent('download'); await page.locator('#export-wav').click();
+ const wav=fs.readFileSync(await (await download).path());
+ const preview=await page.evaluate(async()=>Array.from(new Uint8Array((await import('./engine.js')).toWav(studio.rendered))));
+ assert.deepEqual(wav,Buffer.from(preview));
+ const receiptEvent=page.waitForEvent('download'); await page.locator('#export-preset').click();
+ const receiptPath=await (await receiptEvent).path();
+ await page.locator('#import-preset').setInputFiles(receiptPath); await page.waitForFunction(()=>document.querySelector('[data-preset^="imported-"][aria-pressed="true"]')); await ready();
+ await page.reload(); await ready();
+ assert.equal(await page.locator('[data-preset^="imported-"]').count(),1);
+ assert.equal(await page.locator('[data-preset^="imported-"]').getAttribute('aria-pressed'),'true');
+ await page.locator('[data-preset="focus"]').click(); await ready();
+ await page.locator('#reset').click(); await ready();
+ await page.locator('[data-preset="hover"]').click(); await ready();
+ assert.equal(await page.locator('#preset-name').inputValue(),'Saved hover');
+ await page.locator('#play').click(); await page.locator('#mute').click();
+ assert.equal(await page.evaluate(()=>studio.audioEnabled||studio.isPlaying),false);
+ // Delay resume to exercise keyup arriving before the audio gesture resolves.
+ await page.evaluate(()=>{const original=AudioContext.prototype.resume; AudioContext.prototype.resume=async function(){await original.call(this); await new Promise(r=>setTimeout(r,100));};});
+ await page.locator('body').click({position:{x:2,y:2}});
+ await page.keyboard.down('a'); await page.keyboard.up('a');
+ await page.waitForTimeout(200); assert.equal(await page.evaluate(()=>studio.isPlaying),false);
+ await page.locator('#loop-toggle').check(); await page.locator('#loop-seconds').fill('0.8');
+ await page.locator('#play').click(); await page.waitForFunction(()=>studio.isPlaying);
+ await page.waitForFunction(()=>!studio.isPlaying); // full cue ends before next period
+ await page.waitForFunction(()=>studio.isPlaying); // next iteration starts
+ await page.locator('#stop').click(); await page.waitForTimeout(900);
+ assert.equal(await page.evaluate(()=>studio.isPlaying),false);
+ assert.equal(await page.locator('.grid-cell.is-playing').count(),0);
+ assert.deepEqual(errors,[]); assert.deepEqual(remote,[]);
+ const report={checkedAt:new Date().toISOString(),persistence:true,noReloadAutoplay:true,spaceInTextField:true,keyboardRelease:true,keyboardTypingExcluded:true,pendingKeyupCancelled:true,loopGapAndRepeat:true,loopStop:true,stoppedGridClear:true,gridEdit:true,previewWavExact:true,importRestored:true,resetIsolated:true,mute:true,pageErrors:errors,externalRequests:remote};
+ fs.writeFileSync('verification/interactions-v2.json',JSON.stringify(report,null,2)+'\n'); console.log(report);
+ } finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

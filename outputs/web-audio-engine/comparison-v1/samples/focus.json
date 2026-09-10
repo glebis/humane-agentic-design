@@ -1,0 +1,41 @@
+{
+  "schema": "humane-tone/1",
+  "name": "Focus",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "sine",
+    "frequency": 740,
+    "pitchEnd": 0,
+    "duration": 0.055,
+    "attack": 0.004,
+    "release": 0.08,
+    "filterFrequency": 3400,
+    "filterQ": 0.7,
+    "highpass": 120,
+    "delayMode": "echo",
+    "delayTime": 0.085,
+    "delayFeedback": 0.12,
+    "delayWet": 0.035,
+    "reverbRoom": 0.12,
+    "reverbWet": 0.025,
+    "level": -24
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.7
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 14420,
+  "duration": 0.326984126984127,
+  "peak": 0.04480407387018204,
+  "attenuation": 1,
+  "sha256": "d95a788d9dd82008f07066fc8192194560be9ab9f2c846999f16c161f75db9ce",
+  "determinism": "Fixed configuration; verified within the tested browser. Other browser engines may differ.",
+  "description": "A slightly higher tone for keyboard focus or selection."
+}

@@ -1,0 +1,82 @@
+{
+  "browser": "152.0.7977.83",
+  "testedAt": "2026-09-10T11:23:52.712Z",
+  "controlsAffectExport": [
+    "waveform",
+    "frequency",
+    "pitchEnd",
+    "duration",
+    "attack",
+    "release",
+    "filterFrequency",
+    "filterQ",
+    "highpass",
+    "delayMode",
+    "delayTime",
+    "delayFeedback",
+    "delayWet",
+    "reverbRoom",
+    "reverbWet",
+    "level"
+  ],
+  "sameBrowserRepeatable": true,
+  "silentUntilEnabledAndPlayed": true,
+  "uiExportMatchesPreview": true,
+  "importRoundTrip": true,
+  "mobileNoOverflow": true,
+  "externalRequests": [],
+  "pageErrors": [],
+  "samples": [
+    {
+      "id": "hover",
+      "duration": 0.333718820861678,
+      "peakDbFS": -27.12029567928385,
+      "bytes": 58912,
+      "sha256": "b8f5b61b64d3dba75bebd2544605cb54107f6d4de83001f420447c52152656c6"
+    },
+    {
+      "id": "focus",
+      "duration": 0.326984126984127,
+      "peakDbFS": -26.973649908027532,
+      "bytes": 57724,
+      "sha256": "d95a788d9dd82008f07066fc8192194560be9ab9f2c846999f16c161f75db9ce"
+    },
+    {
+      "id": "press",
+      "duration": 0.30945578231292514,
+      "peakDbFS": -28.626308140176832,
+      "bytes": 54632,
+      "sha256": "abb731092192e488f4e4db47e578169b58d3a7989aa003263be9c4eddf3c8d84"
+    },
+    {
+      "id": "settle",
+      "duration": 0.35843537414965987,
+      "peakDbFS": -27.579860219111954,
+      "bytes": 63272,
+      "sha256": "51617be98d69e783119619da0056699689cbbcd9b8cdeafccb3769be7f366625"
+    },
+    {
+      "id": "complete",
+      "duration": 0.4904988662131519,
+      "peakDbFS": -27.491529367963594,
+      "bytes": 86568,
+      "sha256": "121b5bde0d263eb33c9b253c9ce9a07e73250a27cf2ba54e0f980ddb1e2da0f8"
+    },
+    {
+      "id": "boundary",
+      "duration": 0.3475283446712018,
+      "peakDbFS": -26.97702178767857,
+      "bytes": 61348,
+      "sha256": "e08a433b0d00933ecdbff1e660f327ea129ee5335e839e71f466a62bf6b05776"
+    },
+    {
+      "id": "dub-study",
+      "duration": 2.8844444444444446,
+      "peakDbFS": -29.69525540333477,
+      "bytes": 508860,
+      "sha256": "c6c699a8dac4c51adc08a7487f6107049cb2ed4eb98a6177cb82d781d384be2b"
+    }
+  ],
+  "uiFamilyZipVerified": true,
+  "finalDisplayCheck": true
+}

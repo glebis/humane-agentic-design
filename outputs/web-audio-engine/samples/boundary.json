@@ -1,0 +1,60 @@
+{
+  "schema": "humane-tone/2",
+  "name": "Boundary",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "sine",
+    "frequency": 220,
+    "pitchEnd": -2,
+    "duration": 0.075,
+    "attack": 0.004,
+    "release": 0.09,
+    "filterFrequency": 1200,
+    "filterQ": 0.7,
+    "highpass": 70,
+    "delayMode": "echo",
+    "delayTime": 0.1,
+    "delayFeedback": 0.12,
+    "delayWet": 0.04,
+    "reverbRoom": 0.12,
+    "reverbWet": 0.015,
+    "level": -24,
+    "voiceMode": "basic",
+    "harmonicity": 3,
+    "modulationIndex": 10,
+    "layerMix": 0.5,
+    "detune": 0,
+    "chord": "single"
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.65,
+      "duration": 0.075
+    },
+    {
+      "time": 0.09,
+      "semitones": 7,
+      "velocity": 0.3,
+      "duration": 0.075
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 18413,
+  "duration": 0.4175283446712018,
+  "peak": 0.041501060128211975,
+  "attenuation": 1,
+  "voiceCount": 2,
+  "sha256": "82a4ec451f22a720ab371d066743a7978bc75967301ca7fbdef482f517a292b2",
+  "determinism": "Preview and WAV export use the same rendered buffer; independent offline renders may differ by tiny floating-point amounts across runs or browser engines.",
+  "description": "A muted low pulse when an interaction reaches its limit.",
+  "repeatCheck": {
+    "identical": true,
+    "maxDelta": 1.862645149230957e-9,
+    "sameFrames": true
+  }
+}

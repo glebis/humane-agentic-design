@@ -1,0 +1,19 @@
+{
+  "name": "web-audio-engine",
+  "version": "1.0.0",
+  "description": "Local Tone.js interface sound workbench with reproducible WAV export",
+  "scripts": {
+    "start": "python3 -m http.server 8766 --bind 127.0.0.1",
+    "vendor": "node scripts/vendor.cjs",
+    "test": "node scripts/verify-v2.cjs && node scripts/interactions-v2.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "fflate": "0.8.2",
+    "tone": "15.1.22",
+    "wav-encoder": "1.3.0"
+  },
+  "private": true
+}

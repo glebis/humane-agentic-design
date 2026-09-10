@@ -1,0 +1,60 @@
+{
+  "schema": "humane-tone/2",
+  "name": "Layer study",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "triangle",
+    "frequency": 392,
+    "pitchEnd": -2,
+    "duration": 0.09,
+    "attack": 0.004,
+    "release": 0.2,
+    "filterFrequency": 3400,
+    "filterQ": 0.7,
+    "highpass": 120,
+    "delayMode": "echo",
+    "delayTime": 0.16,
+    "delayFeedback": 0.3,
+    "delayWet": 0.18,
+    "reverbRoom": 0.2,
+    "reverbWet": 0.08,
+    "level": -22,
+    "voiceMode": "layered",
+    "harmonicity": 3,
+    "modulationIndex": 10,
+    "layerMix": 0.55,
+    "detune": 9,
+    "chord": "fifth"
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.65,
+      "duration": 0.09
+    },
+    {
+      "time": 0.09,
+      "semitones": 7,
+      "velocity": 0.45,
+      "duration": 0.09
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 45651,
+  "duration": 1.035170068027211,
+  "peak": 0.015995396301150322,
+  "attenuation": 1,
+  "voiceCount": 4,
+  "sha256": "1837937b269784ee5a6c50b6b8639777fd59186e4becd7418067a43bb163dce5",
+  "determinism": "Preview and WAV export use the same rendered buffer; independent offline renders may differ by tiny floating-point amounts across runs or browser engines.",
+  "description": "A detuned layered voice with fifth chords and echo. A study, not a default cue.",
+  "repeatCheck": {
+    "identical": false,
+    "maxDelta": 2.3283064365386963e-9,
+    "sameFrames": true
+  }
+}

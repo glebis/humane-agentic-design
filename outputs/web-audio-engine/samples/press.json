@@ -1,0 +1,60 @@
+{
+  "schema": "humane-tone/2",
+  "name": "Press",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "triangle",
+    "frequency": 330,
+    "pitchEnd": -4,
+    "duration": 0.03,
+    "attack": 0.004,
+    "release": 0.055,
+    "filterFrequency": 1700,
+    "filterQ": 0.7,
+    "highpass": 120,
+    "delayMode": "echo",
+    "delayTime": 0.075,
+    "delayFeedback": 0.12,
+    "delayWet": 0.03,
+    "reverbRoom": 0.12,
+    "reverbWet": 0.015,
+    "level": -24,
+    "voiceMode": "basic",
+    "harmonicity": 3,
+    "modulationIndex": 10,
+    "layerMix": 0.5,
+    "detune": 0,
+    "chord": "single"
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.7,
+      "duration": 0.03
+    },
+    {
+      "time": 0.07,
+      "semitones": 7,
+      "velocity": 0.38,
+      "duration": 0.03
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 14292,
+  "duration": 0.3240816326530612,
+  "peak": 0.037028588354587555,
+  "attenuation": 1,
+  "voiceCount": 2,
+  "sha256": "88726489d942da67b72e275cf8b4a775c54487752a0de4662e5cbaa776b021dd",
+  "determinism": "Preview and WAV export use the same rendered buffer; independent offline renders may differ by tiny floating-point amounts across runs or browser engines.",
+  "description": "A low, tactile fifth cell acknowledging a committed action.",
+  "repeatCheck": {
+    "identical": true,
+    "maxDelta": 1.862645149230957e-9,
+    "sameFrames": true
+  }
+}

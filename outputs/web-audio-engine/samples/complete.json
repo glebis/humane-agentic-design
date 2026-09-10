@@ -1,0 +1,60 @@
+{
+  "schema": "humane-tone/2",
+  "name": "Complete",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "sine",
+    "frequency": 587,
+    "pitchEnd": 0,
+    "duration": 0.07,
+    "attack": 0.004,
+    "release": 0.16,
+    "filterFrequency": 3400,
+    "filterQ": 0.7,
+    "highpass": 120,
+    "delayMode": "echo",
+    "delayTime": 0.085,
+    "delayFeedback": 0.12,
+    "delayWet": 0.08,
+    "reverbRoom": 0.12,
+    "reverbWet": 0.05,
+    "level": -24,
+    "voiceMode": "fm",
+    "harmonicity": 2,
+    "modulationIndex": 5,
+    "layerMix": 0.5,
+    "detune": 0,
+    "chord": "single"
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.65,
+      "duration": 0.07
+    },
+    {
+      "time": 0.12,
+      "semitones": 7,
+      "velocity": 0.48,
+      "duration": 0.07
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 23814,
+  "duration": 0.54,
+  "peak": 0.012952377088367939,
+  "attenuation": 1,
+  "voiceCount": 2,
+  "sha256": "8348fded70cdfd67c36d8b7e5995b21f46f1d71c583b699f7f341711c1e26240",
+  "determinism": "Preview and WAV export use the same rendered buffer; independent offline renders may differ by tiny floating-point amounts across runs or browser engines.",
+  "description": "A rare FM confirmation: a bell-toned fifth cell with a longer tail.",
+  "repeatCheck": {
+    "identical": true,
+    "maxDelta": 4.656612873077393e-10,
+    "sameFrames": true
+  }
+}

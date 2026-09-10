@@ -1,0 +1,41 @@
+{
+  "schema": "humane-tone/1",
+  "name": "Settle",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "sine",
+    "frequency": 494,
+    "pitchEnd": -5,
+    "duration": 0.065,
+    "attack": 0.004,
+    "release": 0.095,
+    "filterFrequency": 3400,
+    "filterQ": 0.7,
+    "highpass": 120,
+    "delayMode": "echo",
+    "delayTime": 0.075,
+    "delayFeedback": 0.12,
+    "delayWet": 0.07,
+    "reverbRoom": 0.12,
+    "reverbWet": 0.025,
+    "level": -24
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.7
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 15807,
+  "duration": 0.35843537414965987,
+  "peak": 0.041783709079027176,
+  "attenuation": 1,
+  "sha256": "51617be98d69e783119619da0056699689cbbcd9b8cdeafccb3769be7f366625",
+  "determinism": "Fixed configuration; verified within the tested browser. Other browser engines may differ.",
+  "description": "A soft descending catch when a panel lands."
+}

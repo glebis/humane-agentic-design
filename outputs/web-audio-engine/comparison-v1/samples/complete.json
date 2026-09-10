@@ -1,0 +1,46 @@
+{
+  "schema": "humane-tone/1",
+  "name": "Complete",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "sine",
+    "frequency": 587,
+    "pitchEnd": 0,
+    "duration": 0.07,
+    "attack": 0.004,
+    "release": 0.12,
+    "filterFrequency": 3400,
+    "filterQ": 0.7,
+    "highpass": 120,
+    "delayMode": "echo",
+    "delayTime": 0.085,
+    "delayFeedback": 0.12,
+    "delayWet": 0.07,
+    "reverbRoom": 0.12,
+    "reverbWet": 0.045,
+    "level": -24
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.65
+    },
+    {
+      "time": 0.11,
+      "semitones": 5,
+      "velocity": 0.58
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 21631,
+  "duration": 0.4904988662131519,
+  "peak": 0.04221079498529434,
+  "attenuation": 1,
+  "sha256": "121b5bde0d263eb33c9b253c9ce9a07e73250a27cf2ba54e0f980ddb1e2da0f8",
+  "determinism": "Fixed configuration; verified within the tested browser. Other browser engines may differ.",
+  "description": "Two restrained notes to confirm a completed action."
+}

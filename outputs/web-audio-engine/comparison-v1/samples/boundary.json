@@ -1,0 +1,41 @@
+{
+  "schema": "humane-tone/1",
+  "name": "Boundary",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "sine",
+    "frequency": 220,
+    "pitchEnd": -2,
+    "duration": 0.08,
+    "attack": 0.004,
+    "release": 0.095,
+    "filterFrequency": 1200,
+    "filterQ": 0.7,
+    "highpass": 70,
+    "delayMode": "echo",
+    "delayTime": 0.085,
+    "delayFeedback": 0.12,
+    "delayWet": 0,
+    "reverbRoom": 0.12,
+    "reverbWet": 0.015,
+    "level": -24
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.7
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 15326,
+  "duration": 0.3475283446712018,
+  "peak": 0.04478668421506882,
+  "attenuation": 1,
+  "sha256": "e08a433b0d00933ecdbff1e660f327ea129ee5335e839e71f466a62bf6b05776",
+  "determinism": "Fixed configuration; verified within the tested browser. Other browser engines may differ.",
+  "description": "A muted low pulse when an interaction reaches its limit."
+}

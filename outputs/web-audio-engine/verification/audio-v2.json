@@ -1,0 +1,169 @@
+{
+  "browser": "152.0.7977.83",
+  "checkedAt": "2026-09-10T12:05:52.631Z",
+  "repeatChecks": [
+    {
+      "id": "hover",
+      "identical": true,
+      "maxDelta": 0,
+      "sameFrames": true
+    },
+    {
+      "id": "focus",
+      "identical": true,
+      "maxDelta": 9.313225746154785e-10,
+      "sameFrames": true
+    },
+    {
+      "id": "press",
+      "identical": true,
+      "maxDelta": 1.862645149230957e-9,
+      "sameFrames": true
+    },
+    {
+      "id": "settle",
+      "identical": true,
+      "maxDelta": 0,
+      "sameFrames": true
+    },
+    {
+      "id": "complete",
+      "identical": true,
+      "maxDelta": 4.656612873077393e-10,
+      "sameFrames": true
+    },
+    {
+      "id": "boundary",
+      "identical": true,
+      "maxDelta": 1.862645149230957e-9,
+      "sameFrames": true
+    },
+    {
+      "id": "dub-study",
+      "identical": true,
+      "maxDelta": 1.862645149230957e-9,
+      "sameFrames": true
+    },
+    {
+      "id": "fm-study",
+      "identical": true,
+      "maxDelta": 3.725290298461914e-9,
+      "sameFrames": true
+    },
+    {
+      "id": "layer-study",
+      "identical": false,
+      "maxDelta": 2.3283064365386963e-9,
+      "sameFrames": true
+    }
+  ],
+  "fmRatioAndIndex": true,
+  "polyphonicChord": true,
+  "layerMix": true,
+  "perNoteVolume": true,
+  "legacyPlayable": true,
+  "defaultVelocity": 0.65,
+  "pageErrors": [],
+  "mobileNoOverflow": true,
+  "samples": [
+    {
+      "id": "hover",
+      "duration": 0.4119954648526077,
+      "peak": 0.04195172339677811,
+      "sha256": "a54f175e94b93d80bf6a909544fa898ab3268cefd54a4b788ba5d4bb035f9757",
+      "repeatCheck": {
+        "identical": true,
+        "maxDelta": 0,
+        "sameFrames": true
+      }
+    },
+    {
+      "id": "focus",
+      "duration": 0.4156235827664399,
+      "peak": 0.037280526012182236,
+      "sha256": "2001e30b169d3ca059f01c2ff71ca009a8380d1b8a575fa040d15a99e0726352",
+      "repeatCheck": {
+        "identical": true,
+        "maxDelta": 9.313225746154785e-10,
+        "sameFrames": true
+      }
+    },
+    {
+      "id": "press",
+      "duration": 0.3240816326530612,
+      "peak": 0.037028588354587555,
+      "sha256": "88726489d942da67b72e275cf8b4a775c54487752a0de4662e5cbaa776b021dd",
+      "repeatCheck": {
+        "identical": true,
+        "maxDelta": 1.862645149230957e-9,
+        "sameFrames": true
+      }
+    },
+    {
+      "id": "settle",
+      "duration": 0.439297052154195,
+      "peak": 0.03879915922880173,
+      "sha256": "32e1e0320846e062e0f06e0c58ae194c1e0fed8ba01d07bf8dbcbc1036165d72",
+      "repeatCheck": {
+        "identical": true,
+        "maxDelta": 0,
+        "sameFrames": true
+      }
+    },
+    {
+      "id": "complete",
+      "duration": 0.54,
+      "peak": 0.012952377088367939,
+      "sha256": "8348fded70cdfd67c36d8b7e5995b21f46f1d71c583b699f7f341711c1e26240",
+      "repeatCheck": {
+        "identical": true,
+        "maxDelta": 4.656612873077393e-10,
+        "sameFrames": true
+      }
+    },
+    {
+      "id": "boundary",
+      "duration": 0.4175283446712018,
+      "peak": 0.041501060128211975,
+      "sha256": "82a4ec451f22a720ab371d066743a7978bc75967301ca7fbdef482f517a292b2",
+      "repeatCheck": {
+        "identical": true,
+        "maxDelta": 1.862645149230957e-9,
+        "sameFrames": true
+      }
+    },
+    {
+      "id": "dub-study",
+      "duration": 2.8844444444444446,
+      "peak": 0.03275195509195328,
+      "sha256": "c6c699a8dac4c51adc08a7487f6107049cb2ed4eb98a6177cb82d781d384be2b",
+      "repeatCheck": {
+        "identical": true,
+        "maxDelta": 1.862645149230957e-9,
+        "sameFrames": true
+      }
+    },
+    {
+      "id": "fm-study",
+      "duration": 1.5430839002267573,
+      "peak": 0.021283680573105812,
+      "sha256": "80fa04d6590bd79bb072058830b4a22d12b71421dc2b4a1c9a39a94676a9669c",
+      "repeatCheck": {
+        "identical": true,
+        "maxDelta": 3.725290298461914e-9,
+        "sameFrames": true
+      }
+    },
+    {
+      "id": "layer-study",
+      "duration": 1.035170068027211,
+      "peak": 0.015995396301150322,
+      "sha256": "1837937b269784ee5a6c50b6b8639777fd59186e4becd7418067a43bb163dce5",
+      "repeatCheck": {
+        "identical": false,
+        "maxDelta": 2.3283064365386963e-9,
+        "sameFrames": true
+      }
+    }
+  ]
+}

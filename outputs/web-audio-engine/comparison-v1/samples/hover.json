@@ -1,0 +1,41 @@
+{
+  "schema": "humane-tone/1",
+  "name": "Hover",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "sine",
+    "frequency": 660,
+    "pitchEnd": -1,
+    "duration": 0.045,
+    "attack": 0.004,
+    "release": 0.065,
+    "filterFrequency": 3400,
+    "filterQ": 0.7,
+    "highpass": 120,
+    "delayMode": "echo",
+    "delayTime": 0.085,
+    "delayFeedback": 0.12,
+    "delayWet": 0.06,
+    "reverbRoom": 0.12,
+    "reverbWet": 0.025,
+    "level": -24
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.7
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 14717,
+  "duration": 0.333718820861678,
+  "peak": 0.04405398666858673,
+  "attenuation": 1,
+  "sha256": "b8f5b61b64d3dba75bebd2544605cb54107f6d4de83001f420447c52152656c6",
+  "determinism": "Fixed configuration; verified within the tested browser. Other browser engines may differ.",
+  "description": "A small, rounded bleep for a newly focused surface."
+}

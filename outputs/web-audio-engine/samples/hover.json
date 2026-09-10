@@ -1,0 +1,60 @@
+{
+  "schema": "humane-tone/2",
+  "name": "Hover",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "sine",
+    "frequency": 880,
+    "pitchEnd": 0,
+    "duration": 0.04,
+    "attack": 0.004,
+    "release": 0.05,
+    "filterFrequency": 3400,
+    "filterQ": 0.7,
+    "highpass": 120,
+    "delayMode": "echo",
+    "delayTime": 0.08,
+    "delayFeedback": 0.12,
+    "delayWet": 0.06,
+    "reverbRoom": 0.12,
+    "reverbWet": 0.025,
+    "level": -24,
+    "voiceMode": "basic",
+    "harmonicity": 3,
+    "modulationIndex": 10,
+    "layerMix": 0.5,
+    "detune": 0,
+    "chord": "single"
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.65,
+      "duration": 0.04
+    },
+    {
+      "time": 0.09,
+      "semitones": 7,
+      "velocity": 0.45,
+      "duration": 0.04
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 18169,
+  "duration": 0.4119954648526077,
+  "peak": 0.04195172339677811,
+  "attenuation": 1,
+  "voiceCount": 2,
+  "sha256": "a54f175e94b93d80bf6a909544fa898ab3268cefd54a4b788ba5d4bb035f9757",
+  "determinism": "Preview and WAV export use the same rendered buffer; independent offline renders may differ by tiny floating-point amounts across runs or browser engines.",
+  "description": "A small, rounded fifth-cell bleep for a newly focused surface.",
+  "repeatCheck": {
+    "identical": true,
+    "maxDelta": 0,
+    "sameFrames": true
+  }
+}

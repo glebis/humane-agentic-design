@@ -1,0 +1,60 @@
+{
+  "schema": "humane-tone/2",
+  "name": "Settle",
+  "provider": "tonejs",
+  "providerVersion": "15.1.22",
+  "config": {
+    "waveform": "sine",
+    "frequency": 494,
+    "pitchEnd": -5,
+    "duration": 0.065,
+    "attack": 0.004,
+    "release": 0.095,
+    "filterFrequency": 3400,
+    "filterQ": 0.7,
+    "highpass": 120,
+    "delayMode": "echo",
+    "delayTime": 0.075,
+    "delayFeedback": 0.12,
+    "delayWet": 0.07,
+    "reverbRoom": 0.12,
+    "reverbWet": 0.025,
+    "level": -24,
+    "voiceMode": "basic",
+    "harmonicity": 3,
+    "modulationIndex": 10,
+    "layerMix": 0.5,
+    "detune": 0,
+    "chord": "single"
+  },
+  "events": [
+    {
+      "time": 0,
+      "semitones": 0,
+      "velocity": 0.65,
+      "duration": 0.065
+    },
+    {
+      "time": 0.09,
+      "semitones": 7,
+      "velocity": 0.45,
+      "duration": 0.065
+    }
+  ],
+  "format": "wav-pcm16",
+  "sampleRate": 44100,
+  "channels": 2,
+  "frames": 19373,
+  "duration": 0.439297052154195,
+  "peak": 0.03879915922880173,
+  "attenuation": 1,
+  "voiceCount": 2,
+  "sha256": "32e1e0320846e062e0f06e0c58ae194c1e0fed8ba01d07bf8dbcbc1036165d72",
+  "determinism": "Preview and WAV export use the same rendered buffer; independent offline renders may differ by tiny floating-point amounts across runs or browser engines.",
+  "description": "A soft descending catch when a panel lands.",
+  "repeatCheck": {
+    "identical": true,
+    "maxDelta": 0,
+    "sameFrames": true
+  }
+}

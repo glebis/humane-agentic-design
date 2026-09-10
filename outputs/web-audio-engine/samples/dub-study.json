@@ -48,7 +48,7 @@
   "description": "A longer, filtered stereo echo. An audition study, not a hover default.",
   "repeatCheck": {
     "identical": true,
-    "maxDelta": 1.862645149230957e-9,
+    "maxDelta": 9.313225746154785e-10,
     "sameFrames": true
   }
 }

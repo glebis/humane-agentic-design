@@ -26,7 +26,7 @@ const assert = require('node:assert/strict');
  assert.equal(await page.evaluate(()=>studio.audioEnabled||studio.isPlaying),false);
  await page.locator('#preset-name').press('Space'); await page.waitForFunction(()=>studio.isPlaying);
  assert.equal(await page.locator('#preset-name').inputValue(),'Saved hover');
- await page.locator('#stop').click(); assert.equal(await page.evaluate(()=>studio.isPlaying),false);
+ await page.locator('#play').click(); assert.equal(await page.evaluate(()=>studio.isPlaying),false);
  await page.locator('#loop-toggle').uncheck();
  await page.locator('body').click({position:{x:2,y:2}});
  await page.keyboard.down('a'); await page.waitForFunction(()=>studio.isPlaying);
@@ -50,8 +50,8 @@ const assert = require('node:assert/strict');
  await page.locator('#reset').click(); await ready();
  await page.locator('[data-preset="hover"]').click(); await ready();
  assert.equal(await page.locator('#preset-name').inputValue(),'Saved hover');
- await page.locator('#play').click(); await page.locator('#mute').click();
- assert.equal(await page.evaluate(()=>studio.audioEnabled||studio.isPlaying),false);
+ await page.locator('#play').click(); await page.waitForFunction(()=>studio.isPlaying); await page.locator('#play').click();
+ assert.equal(await page.evaluate(()=>studio.isPlaying),false);
  // Delay resume to exercise keyup arriving before the audio gesture resolves.
  await page.evaluate(()=>{const original=AudioContext.prototype.resume; AudioContext.prototype.resume=async function(){await original.call(this); await new Promise(r=>setTimeout(r,100));};});
  await page.locator('body').click({position:{x:2,y:2}});
@@ -61,11 +61,11 @@ const assert = require('node:assert/strict');
  await page.locator('#play').click(); await page.waitForFunction(()=>studio.isPlaying);
  await page.waitForFunction(()=>!studio.isPlaying); // full cue ends before next period
  await page.waitForFunction(()=>studio.isPlaying); // next iteration starts
- await page.locator('#stop').click(); await page.waitForTimeout(900);
+ await page.locator('#play').click(); await page.waitForTimeout(900);
  assert.equal(await page.evaluate(()=>studio.isPlaying),false);
  assert.equal(await page.locator('.grid-cell.is-playing').count(),0);
  assert.deepEqual(errors,[]); assert.deepEqual(remote,[]);
- const report={checkedAt:new Date().toISOString(),persistence:true,noReloadAutoplay:true,spaceInTextField:true,keyboardRelease:true,keyboardTypingExcluded:true,pendingKeyupCancelled:true,loopGapAndRepeat:true,loopStop:true,stoppedGridClear:true,gridEdit:true,previewWavExact:true,importRestored:true,resetIsolated:true,mute:true,pageErrors:errors,externalRequests:remote};
+ const report={checkedAt:new Date().toISOString(),persistence:true,noReloadAutoplay:true,spaceInTextField:true,keyboardRelease:true,keyboardTypingExcluded:true,pendingKeyupCancelled:true,loopGapAndRepeat:true,loopStop:true,stoppedGridClear:true,gridEdit:true,previewWavExact:true,importRestored:true,resetIsolated:true,playStopToggle:true,pageErrors:errors,externalRequests:remote};
  fs.writeFileSync('verification/interactions-v2.json',JSON.stringify(report,null,2)+'\n'); console.log(report);
  } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,12 +1,13 @@
 ---
 name: review
-description: User-invoked review that coordinates the humane review skills — layout-rules, ux-writing, nielsen-heuristics, walkthrough, design-tokens contrast — into one prioritized verdict, and marks the domains it cannot cover instead of improvising them. Supports quick and full modes. Identifies the artifact first and runs a reduced document pipeline for a README, PRD, or docs page rather than stretching a UI pipeline over it. Use when explicitly asked for a holistic review of a screen, flow, feature, product, or document. Triggers on humane review, full review, review the whole thing, holistic UI audit, cross-skill design review, "review this properly", "полный ревью".
+description: User-invoked review that coordinates the humane review skills — layout-rules, ux-writing, typography, nielsen-heuristics, walkthrough, design-tokens contrast — into one prioritized verdict, and marks the domains it cannot cover instead of improvising them. Supports quick and full modes. Identifies the artifact first and runs a reduced document pipeline for a README, PRD, or docs page rather than stretching a UI pipeline over it. Use when explicitly asked for a holistic review of a screen, flow, feature, product, or document. Triggers on humane review, full review, review the whole thing, holistic UI audit, cross-skill design review, "review this properly", "полный ревью".
 accepts:
   - from: brand-illustrate
   - from: design-frameworks
 orchestrates:
   - layout-rules
   - ux-writing
+  - typography
   - nielsen-heuristics
   - walkthrough
   - design-tokens
@@ -16,14 +17,15 @@ orchestrates:
 
 **Announce at start:** "I'm using the humane:review skill to run the review cycle and consolidate one verdict."
 
-Five separate audits stapled together is not a review — it is five reports the
+Six separate audits stapled together is not a review — it is six reports the
 reader has to reconcile. This skill runs the domains, lets each owning skill
 apply its own rules, and consolidates the evidence into one ranked verdict.
 
 **This skill owns orchestration only.** It never restates or overrides a domain
 rule. Structure and defect classes belong to `layout-rules`; wording to
 `ux-writing`; usability principles to `nielsen-heuristics`; task completion to
-`walkthrough`; color measurement to `design-tokens`. If you find yourself
+`walkthrough`; color measurement to `design-tokens`; mechanical English and
+Russian text polish to `typography`. If you find yourself
 writing a rule here, it belongs in the skill that owns it.
 
 ## 1. Identify the artifact before anything else
@@ -35,7 +37,7 @@ you are holding first, and say so in the output.
 | Artifact | What to run |
 | --- | --- |
 | Screen, flow, feature, running app, UI source | The full pipeline below |
-| **Document** — README, docs page, PRD, spec, proposal | The **document pipeline**: `ux-writing` for the prose, `layout-rules` for structure and hierarchy only (rules 1–4, 39), plus `persona-review` if the reader's objections matter more than the wording. Skip `walkthrough`, `nielsen-heuristics`, and contrast — mark them `N/A (not an interface)`, not `Clear` |
+| **Document** — README, docs page, PRD, spec, proposal | The **document pipeline**: `ux-writing` for the prose, `typography` for language-appropriate mechanics and editorial flags, `layout-rules` for structure and hierarchy only (rules 1–4, 39), plus `persona-review` if the reader's objections matter more than the wording. Skip `walkthrough`, `nielsen-heuristics`, and contrast — mark them `N/A (not an interface)`, not `Clear` |
 | **Copy in isolation** — a tagline, a hero, brand values | Not a review. Hand it to `respondent-panel`, and to `ux-writing` for the rewrite |
 | **Spec for an unbuilt interface** | `nielsen-heuristics` design-risk mode, which produces unscored risk flags. Never severity-score a thing that does not run |
 | Token set with no UI | `design-tokens contrast` alone |
@@ -99,7 +101,8 @@ Foundational failures first, so polish never hides them:
 | 2 | Usability principles | `nielsen-heuristics` | — |
 | 3 | Structure and defect classes | `layout-rules` | — |
 | 4 | Interface copy | `ux-writing` | — |
-| 5 | Color and contrast | `design-tokens` (`tokens contrast`) | The project has no token set — then report contrast **Not measured**, naming the pairs you could not check. Never substitute an eyeball estimate for a measurement |
+| 5 | Microtypography and editorial polish | `typography` | The text is not English or Russian, or language/standard is unresolved and materially changes the review |
+| 6 | Color and contrast | `design-tokens` (`tokens contrast`) | The project has no token set — then report contrast **Not measured**, naming the pairs you could not check. Never substitute an eyeball estimate for a measurement |
 
 Apply each owner's principles, but **ignore its standalone Review Output
 Format** — this skill owns the final response, and its format, severity scale,
@@ -117,7 +120,7 @@ portable, and correct for `quick` mode or a small scope.
 
 Run them **fanned out** when the scope is large enough that inline would fill the
 context before consolidation: a `full` review of a runnable interface, a driven
-walkthrough across two device tiers, or any scope where the five domains' rules
+walkthrough across two device tiers, or any scope where the six domains' rules
 plus the artifact plus the evidence will not comfortably coexist. Each domain
 runs in its own context and returns **only its findings table** — not its
 reasoning, not the artifact, not its screenshots.
@@ -153,14 +156,14 @@ Two constraints on how to fan out:
    browser across ordered steps, and its device matrix and screenshot contract
    belong to `references/driven.md`. It may be one subagent that owns the whole
    walk; it may never be split per step, and it may not run concurrently with
-   another domain that drives the same interface. The other four have no shared
+   another domain that drives the same interface. The other five have no shared
    state and fan out together once it returns.
 2. **A silent domain is `Not reviewed`, never `Clear`.** If a domain's run dies,
    returns nothing, or returns something that is not a findings table, record it
    as `Not reviewed` and name what happened. Absence of findings from a domain
    that never reported is not absence of findings.
 
-> **Claude Code extras:** launch the four independent domains as subagents in a
+> **Claude Code extras:** launch the five independent domains as subagents in a
 > single message so they run concurrently, each told to apply its owning skill
 > and return the findings table alone.
 >
@@ -175,14 +178,19 @@ If an owning skill is unavailable, mark that domain **Not reviewed**, name the
 missing skill, and continue. Do not recreate its rules from memory or substitute
 a neighboring skill.
 
-The same applies to the domains humane does not own at all — typography
-mechanics, motion, accessibility engineering, OKLCH palette construction. If
+The same applies to the domains this orchestrator does not own — advanced type
+composition, animation-library implementation, accessibility engineering,
+OKLCH palette construction. If
 `interfaces` (`better-typography`, `better-ui`, `better-accessibility`,
 `better-colors`) is installed, run it for those and attribute the findings. If
 it is not, say so:
 
-> Craft domains (typography, motion, a11y depth): **Not reviewed** — install
+> Craft domains (advanced type composition, animation implementation, a11y depth): **Not reviewed** — install
 > `interfaces@interfaces` for these.
+
+Dedicated `semantic-micro-interactions` and `narrative-scrollytelling` passes
+remain separate Humane skills. Mark them **Not reviewed** unless actually run;
+an external craft plugin does not substitute for their semantic contracts.
 
 An honest gap is worth more than a confident guess. Never claim holistic
 coverage you did not have.
@@ -228,7 +236,7 @@ outranks a well-served one.
 
 One root cause is one finding, listing every confirmed location — not a row per
 occurrence. When two skills surface the same issue, assign it to the skill that
-**owns the underlying rule** (see the repo `CLAUDE.md` ownership map) and note
+**owns the underlying rule** (see the packaged `../../AGENTS.md` ownership map) and note
 secondary effects in the Why cell. Report it once.
 
 Never pad to reach the cap. A short review, or none, is a valid result.

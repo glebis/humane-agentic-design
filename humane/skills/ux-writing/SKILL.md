@@ -33,7 +33,8 @@ contradicts the thing it documents is a `HIGH` finding, not a typo.
 
 | Adjacent concern | Owner |
 | --- | --- |
-| How copy renders — capitalization via `text-transform`, truncation, smart punctuation, measure | `layout-rules` (and `better-typography` if `interfaces` is installed) |
+| Mechanical spacing, protected pairs, punctuation and symbol cleanup, spelling/editorial polish | `typography` after the wording is settled |
+| How copy renders — capitalization via `text-transform`, truncation, wrapping, measure | `layout-rules` (and `better-typography` if `interfaces` is installed) |
 | Whether the layout has room for the translated string | `layout-rules` |
 | Error markup and announcement (`aria-invalid`, live regions) | `nielsen-heuristics` for the heuristic; `better-accessibility` for the implementation |
 | Whether the copy *lands* with strangers | `respondent-panel` |

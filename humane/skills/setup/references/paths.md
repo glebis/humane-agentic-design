@@ -37,6 +37,9 @@ Every artifact is named for the skill that made it, in one flat directory:
     specimen-headings.html         type-specimen
     board-editorial.png            brandkit
     illustration-onboarding/       brand-illustrate — a batch, so a directory
+    sound-interface/                sound-effects — palette assets and receipts
+    interaction-checkout.json       semantic-micro-interactions
+    story-method.json               narrative-scrollytelling
     walk-signup/                   walkthrough — screenshots per step per tier
     review-2026-08-09.md           review, nielsen-heuristics
 ```
@@ -65,6 +68,9 @@ a name containing `/` or starting with `.`, so a bad caller fails loudly.
 | `type-specimen` | `specimen.json`, the built specimen page | `.design/specimen-<name>.html` | `artifact_root` |
 | `brandkit` | brand boards, `direction.json`, `brand-block.draft.json` | `.design/board-<name>/` | `artifact_root` |
 | `brand-illustrate` | images, `prompts.md`, `metadata.json`, contact sheet, recipe | `.design/illustration-<batch>/` | `artifact_root` |
+| `sound-effects` | selected audio files and public JSON receipts | `.design/sound-<palette>/` | `artifact_root` |
+| `semantic-micro-interactions` | saved interaction map, when requested | `.design/interaction-<name>.json` | `artifact_root` |
+| `narrative-scrollytelling` | saved story map, when requested | `.design/story-<name>.json` | `artifact_root` |
 | `walkthrough` | `step-NN-<tier>.png` per step per tier | `.design/walk-<task>/` | `artifact_root` |
 | `review` · `nielsen-heuristics` | a saved report, **when the user asks for a file** | `.design/review-<date>.md` | `artifact_root` |
 | `design-tokens` | `tokens.css`, `DESIGN.md`, `refs.json` | **beside the token file it compiled** | the input path |

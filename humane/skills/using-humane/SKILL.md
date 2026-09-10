@@ -44,6 +44,10 @@ and has no dependencies, so it runs anywhere the plugin is checked out.
 | "pick a font", "does this font have Cyrillic" | `humane:type-specimen` | `humane:design-tokens`, until a family is chosen |
 | "generate on-brand images" | `humane:brand-illustrate` | `humane:brandkit`, which explores rather than produces |
 | "what should this button say", "rewrite this error" | `humane:ux-writing` | — |
+| "polish this text", "fix typography", "add nonbreaking spaces" | `humane:typography` | `humane:ux-writing` if the wording itself is still open |
+| "add meaningful feedback", "design this micro-interaction", "make this state change satisfying" | `humane:semantic-micro-interactions` | `humane:sound-effects`, which owns audio assets rather than the interaction meaning |
+| "turn these ideas into a scroll story", "build a scrollytelling sequence" | `humane:narrative-scrollytelling` | `humane:semantic-micro-interactions`, which owns bounded component feedback rather than narrative order |
+| "generate UI sounds", "make a feedback sound palette" | `humane:sound-effects` | `humane:semantic-micro-interactions` when the state-change meaning is still open |
 | "how does this land", "test this tagline" | `humane:respondent-panel` | `humane:persona-review` — strangers, not experts |
 | "review this PRD as an engineer / investor" | `humane:persona-review` | `humane:respondent-panel` — experts, not strangers |
 | "review this UI", "check this dashboard" | `humane:layout-rules` | — |

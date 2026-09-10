@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "humane-agentic-design",
   "metadata": {
-    "description": "Humane Agentic Design \u2014 a human-centric design method cycle for people and agents, from jobs-to-be-done to a working design system."
+    "description": "Humane Agentic Design — a human-centric design method cycle for people and agents, from jobs-to-be-done to a working design system."
   },
   "owner": {
     "name": "Gleb Kalinin",
@@ -11,8 +11,8 @@
   "plugins": [
     {
       "name": "humane",
-      "description": "A human-centric design method cycle for people and agents, plus Design Frameworks adapters that fit settled product decisions to existing design systems. Portable across agentic stacks.",
-      "version": "0.20.0",
+      "description": "21 design-method skills for people and agents: evidence, prototypes, tokens, typography, semantic interactions, scroll stories, optional sound, reviews, and framework adaptation.",
+      "version": "0.23.0",
       "author": {
         "name": "Gleb Kalinin",
         "url": "https://github.com/glebis"

@@ -29,9 +29,37 @@ What you can do with `humane` that you could not do before, newest first.
    uniqueness, descending order, and version agreement with `plugin.json` and
    `marketplace.json` — run it after any edit here.
 8. **Name skills as `humane:<skill>` and settings in backticks**, matching the
-   ownership table in `CLAUDE.md`, so a reader can jump straight to the owner.
+   ownership table in `humane/AGENTS.md`, so a reader can jump straight to the owner.
 
 ---
+
+## 0.23.0 — 2026-09-10
+
+### Use one complete 21-skill design-method package
+
+1. Start with `humane:using-humane` to choose a task-specific entry point in the
+   combined package, including the existing `humane:design-frameworks` adapter.
+2. Use `humane:typography` after wording is settled to check English or Russian
+   text mechanics; keep authorial rewrites separate from mechanical corrections.
+3. Use `humane:semantic-micro-interactions` for bounded state feedback or
+   `humane:narrative-scrollytelling` for ordered scroll stories. Their maps retain
+   reduced-motion, input-equivalent and linear fallback requirements.
+4. Add optional `humane:sound-effects` palettes through the provider adapter,
+   with injected credentials and public generation receipts. Silent operation
+   must preserve the interaction's meaning.
+5. Hand implemented changes to `humane:walkthrough`; `humane:review` now includes
+   typography where applicable and keeps framework adaptation available.
+
+### Fixed
+
+- The README now lists the full 21-skill inventory and distinguishes local
+  source, installed packages, and unverified ChatGPT runtime support.
+- Shared agent guidance ships inside the plugin; `AGENTS.md` and `CLAUDE.md`
+  load the same ownership and validation rules.
+- Interaction, story, and sound outputs resolve through the shared artifact
+  paths; the optional sound provider's secret-handling reference ships with it.
+- `before-after` documentation describes a transformation hypothesis rather
+  than treating generated copy as proof of observed improvement.
 
 ## 0.20.0 — 2026-08-21
 

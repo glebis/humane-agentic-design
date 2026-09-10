@@ -4,6 +4,10 @@ description: Sets up, validates, resolves, and exports design tokens per the DTC
 handoffs:
   - to: brand-illustrate
     when: a token set exists and assets must be produced under it
+  - to: semantic-micro-interactions
+    when: a token set exists and meaningful interface state changes need a bounded feedback contract under it
+  - to: sound-effects
+    when: an interface needs a coherent sound palette that follows the established material vocabulary
 accepts:
   - from: brandkit
   - from: layout-rules

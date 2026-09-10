@@ -1,0 +1,4 @@
+interface:
+  display_name: "Humane Typography"
+  short_description: "English and Russian microtypography"
+  default_prompt: "Use $typography to review this English or Russian text, separating mechanical typography fixes from editorial choices."

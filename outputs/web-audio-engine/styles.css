@@ -58,30 +58,6 @@ button { color: inherit; }
 }
 .skip-link:focus { transform: none; }
 
-/* ---------- masthead ---------- */
-
-.masthead {
-  height: 56px;
-  padding: 0 clamp(20px, 4vw, 64px);
-  border-bottom: 1px solid var(--hairline);
-  display: flex; align-items: center; justify-content: space-between;
-}
-
-.brand {
-  display: flex; align-items: center; gap: 10px;
-  font-family: var(--font-display); font-size: 14px; font-weight: 500; letter-spacing: .02em;
-}
-
-.brand-mark { display: flex; gap: 3px; align-items: flex-end; height: 14px; }
-.brand-mark i { display: block; width: 3px; background: var(--red); }
-.brand-mark i:nth-child(1) { height: 6px; }
-.brand-mark i:nth-child(2) { height: 14px; }
-.brand-mark i:nth-child(3) { height: 9px; }
-.masthead-note {
-  margin: 0; color: var(--muted);
-  font-family: var(--font-label); font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
-}
-
 .studio-shell {
   width: min(1220px, calc(100% - 40px));
   margin: 0 auto;
@@ -133,7 +109,7 @@ button { color: inherit; }
 .preset-list { display: grid; gap: 2px; }
 .preset {
   width: 100%; padding: 9px 10px;
-  border: 0; border-left: 2px solid transparent;
+  border: 0;
   text-align: left; background: transparent; cursor: pointer;
 }
 .preset span, .preset small { display: block; }
@@ -143,7 +119,14 @@ button { color: inherit; }
   font-family: var(--font-label); font-size: 9.5px; letter-spacing: .05em; text-transform: uppercase;
 }
 .preset:hover { background: var(--panel-2); }
-.preset.is-selected, .preset[aria-pressed="true"] { border-left-color: var(--red); background: var(--panel-2); }
+/* Selection carries by tint, a leading color dot and weight — no left-border rail
+   (layout-rules rule 1). The red is a graphic (3.6:1), never text (which would fail). */
+.preset.is-selected, .preset[aria-pressed="true"] { background: var(--panel-2); }
+.preset.is-selected span, .preset[aria-pressed="true"] span { font-weight: 560; }
+.preset.is-selected span::before, .preset[aria-pressed="true"] span::before {
+  content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 7px;
+  vertical-align: 2px; background: var(--red);
+}
 
 .import-control {
   display: block; margin: 16px 8px 0; padding-top: 14px;
@@ -220,6 +203,8 @@ button { color: inherit; }
   display: inline-block; margin-right: 7px; vertical-align: -1px;
   border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid currentColor;
 }
+/* Play/Stop toggle: the triangle becomes a square stop-glyph while playing. */
+.button-play.is-playing .play-icon { border: 0; width: 8px; height: 8px; background: currentColor; }
 .preview-trigger { margin-left: auto; }
 #status {
   flex-basis: 100%; margin: 4px 0 0; min-height: 15px;
@@ -357,7 +342,6 @@ button { color: inherit; }
 }
 
 @media (max-width: 640px) {
-  .masthead-note { display: none; }
   .control-board { grid-template-columns: 1fr; }
   .control-group, .control-group:nth-child(2n), .control-group:nth-child(2n + 1),
   .control-group:nth-child(4) { border-right: 0; border-top: 1px solid var(--hairline); }

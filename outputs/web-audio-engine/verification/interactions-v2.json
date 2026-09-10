@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-09-10T12:09:08.575Z",
+  "checkedAt": "2026-09-10T16:48:19.096Z",
   "persistence": true,
   "noReloadAutoplay": true,
   "spaceInTextField": true,
@@ -13,7 +13,7 @@
   "previewWavExact": true,
   "importRestored": true,
   "resetIsolated": true,
-  "mute": true,
+  "playStopToggle": true,
   "pageErrors": [],
   "externalRequests": []
 }

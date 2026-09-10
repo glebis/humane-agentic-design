@@ -54,7 +54,7 @@
   "description": "A muted low pulse when an interaction reaches its limit.",
   "repeatCheck": {
     "identical": true,
-    "maxDelta": 1.862645149230957e-9,
+    "maxDelta": 9.313225746154785e-10,
     "sameFrames": true
   }
 }

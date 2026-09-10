@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Shape, preview, and export short interface sounds and small jingles in the browser.">
   <title>Humane Sound Studio</title>
-  <link rel="stylesheet" href="./site-tokens.css?v=studio-5">
-  <link rel="stylesheet" href="./styles.css?v=studio-5">
+  <link rel="stylesheet" href="./site-tokens.css?v=studio-6">
+  <link rel="stylesheet" href="./styles.css?v=studio-6">
 </head>
 <body>
   <a class="skip-link" href="#controls">Skip to sound controls</a>
@@ -29,7 +29,6 @@
       <aside class="preset-rail" aria-labelledby="preset-heading">
         <div class="section-heading">
           <h2 id="preset-heading">Signal family</h2>
-          <span class="count" aria-hidden="true">09</span>
         </div>
         <div id="presets" class="preset-list" role="group" aria-label="Signal family presets"></div>
         <label class="import-control" for="import-preset">
@@ -205,7 +204,7 @@
           <button id="reset" class="text-button" type="button" title="Restore factory settings for the current sound only. Drafts of other sounds are kept; imported sounds return to their imported state.">Factory reset this sound</button>
           <div class="export-actions">
             <button id="export-preset" class="button button-quiet" type="button">Export preset</button>
-            <button id="export-pack" class="button button-quiet" type="button" title="Renders the factory signal family to WAV and JSON receipts. Edited and imported sounds are not included; export those individually.">Export factory family</button>
+            <button id="export-pack" class="button button-quiet" type="button" title="Renders the factory signal family to WAV and JSON receipts. Edited and imported sounds are not included; export those individually.">Export preset family</button>
             <button id="export-wav" class="button button-dark" type="button">Export WAV</button>
           </div>
         </footer>
@@ -217,6 +216,6 @@
   </main>
 
   <script src="./vendor/Tone.js"></script>
-  <script type="module" src="./app.js?v=studio-5"></script>
+  <script type="module" src="./app.js?v=studio-6"></script>
 </body>
 </html>

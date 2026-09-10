@@ -54,7 +54,7 @@
   "description": "A detuned layered voice with fifth chords and echo. A study, not a default cue.",
   "repeatCheck": {
     "identical": true,
-    "maxDelta": 2.7939677238464355e-9,
+    "maxDelta": 0,
     "sameFrames": true
   }
 }

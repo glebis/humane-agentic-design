@@ -1,17 +1,17 @@
 {
   "browser": "152.0.7977.83",
-  "checkedAt": "2026-09-10T16:48:13.283Z",
+  "checkedAt": "2026-09-10T17:26:58.518Z",
   "repeatChecks": [
     {
       "id": "hover",
       "identical": true,
-      "maxDelta": 1.862645149230957e-9,
+      "maxDelta": 3.725290298461914e-9,
       "sameFrames": true
     },
     {
       "id": "focus",
       "identical": true,
-      "maxDelta": 9.313225746154785e-10,
+      "maxDelta": 0,
       "sameFrames": true
     },
     {
@@ -29,19 +29,19 @@
     {
       "id": "complete",
       "identical": true,
-      "maxDelta": 4.656612873077393e-10,
+      "maxDelta": 0,
       "sameFrames": true
     },
     {
       "id": "boundary",
       "identical": true,
-      "maxDelta": 9.313225746154785e-10,
+      "maxDelta": 1.862645149230957e-9,
       "sameFrames": true
     },
     {
       "id": "dub-study",
       "identical": true,
-      "maxDelta": 9.313225746154785e-10,
+      "maxDelta": 0,
       "sameFrames": true
     },
     {
@@ -53,7 +53,7 @@
     {
       "id": "layer-study",
       "identical": true,
-      "maxDelta": 2.7939677238464355e-9,
+      "maxDelta": 0,
       "sameFrames": true
     }
   ],
@@ -73,7 +73,7 @@
       "sha256": "a54f175e94b93d80bf6a909544fa898ab3268cefd54a4b788ba5d4bb035f9757",
       "repeatCheck": {
         "identical": true,
-        "maxDelta": 1.862645149230957e-9,
+        "maxDelta": 3.725290298461914e-9,
         "sameFrames": true
       }
     },
@@ -84,7 +84,7 @@
       "sha256": "2001e30b169d3ca059f01c2ff71ca009a8380d1b8a575fa040d15a99e0726352",
       "repeatCheck": {
         "identical": true,
-        "maxDelta": 9.313225746154785e-10,
+        "maxDelta": 0,
         "sameFrames": true
       }
     },
@@ -117,7 +117,7 @@
       "sha256": "8348fded70cdfd67c36d8b7e5995b21f46f1d71c583b699f7f341711c1e26240",
       "repeatCheck": {
         "identical": true,
-        "maxDelta": 4.656612873077393e-10,
+        "maxDelta": 0,
         "sameFrames": true
       }
     },
@@ -128,7 +128,7 @@
       "sha256": "82a4ec451f22a720ab371d066743a7978bc75967301ca7fbdef482f517a292b2",
       "repeatCheck": {
         "identical": true,
-        "maxDelta": 9.313225746154785e-10,
+        "maxDelta": 1.862645149230957e-9,
         "sameFrames": true
       }
     },
@@ -139,7 +139,7 @@
       "sha256": "c6c699a8dac4c51adc08a7487f6107049cb2ed4eb98a6177cb82d781d384be2b",
       "repeatCheck": {
         "identical": true,
-        "maxDelta": 9.313225746154785e-10,
+        "maxDelta": 0,
         "sameFrames": true
       }
     },
@@ -161,7 +161,7 @@
       "sha256": "1837937b269784ee5a6c50b6b8639777fd59186e4becd7418067a43bb163dce5",
       "repeatCheck": {
         "identical": true,
-        "maxDelta": 2.7939677238464355e-9,
+        "maxDelta": 0,
         "sameFrames": true
       }
     }

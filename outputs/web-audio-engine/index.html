@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Shape, preview, and export short interface sounds and small jingles in the browser.">
   <title>Humane Sound Studio</title>
-  <link rel="stylesheet" href="./site-tokens.css?v=studio-7">
-  <link rel="stylesheet" href="./styles.css?v=studio-7">
+  <link rel="stylesheet" href="./site-tokens.css?v=studio-8">
+  <link rel="stylesheet" href="./styles.css?v=studio-8">
 </head>
 <body>
   <a class="skip-link" href="#controls">Skip to sound controls</a>
@@ -58,7 +58,7 @@
           </div>
           <div class="playback-options" aria-label="Playback options">
             <label class="toggle-control"><input id="loop-toggle" type="checkbox"> Loop</label>
-            <label class="loop-length">Loop length <input id="loop-seconds" type="number" min="0.05" max="18" step="0.05" value="1" aria-label="Loop length in seconds"> s</label>
+            <label class="loop-length"><input id="loop-seconds" type="number" min="0.05" max="18" step="0.05" value="1" aria-label="Loop length in seconds"> s</label>
             <label class="toggle-control"><input id="keyboard-toggle" type="checkbox"> Computer keyboard</label>
             <span class="key-map">A S D F G H J K · relative pitches</span>
           </div>
@@ -67,21 +67,23 @@
         <form id="controls" class="control-board" onsubmit="return false">
           <fieldset class="control-group">
             <legend>Voice</legend>
-            <label class="select-control">Waveform
-              <select data-param="waveform">
-                <option value="sine" selected>Sine</option>
-                <option value="triangle">Triangle</option>
-                <option value="square">Square</option>
-                <option value="sawtooth">Sawtooth</option>
-              </select>
-            </label>
-            <label class="select-control">Voice mode
-              <select data-param="voiceMode">
-                <option value="basic" selected>Basic</option>
-                <option value="fm">FM</option>
-                <option value="layered">Layered</option>
-              </select>
-            </label>
+            <div class="segment-control" role="radiogroup" aria-label="Waveform">
+              <span class="segment-title">Waveform</span>
+              <div class="segments">
+                <label class="segment"><input type="radio" name="waveform" data-param="waveform" value="sine" checked><span>Sine</span></label>
+                <label class="segment"><input type="radio" name="waveform" data-param="waveform" value="triangle"><span>Triangle</span></label>
+                <label class="segment"><input type="radio" name="waveform" data-param="waveform" value="square"><span>Square</span></label>
+                <label class="segment"><input type="radio" name="waveform" data-param="waveform" value="sawtooth"><span>Sawtooth</span></label>
+              </div>
+            </div>
+            <div class="segment-control" role="radiogroup" aria-label="Voice mode">
+              <span class="segment-title">Voice mode</span>
+              <div class="segments">
+                <label class="segment"><input type="radio" name="voiceMode" data-param="voiceMode" value="basic" checked><span>Basic</span></label>
+                <label class="segment"><input type="radio" name="voiceMode" data-param="voiceMode" value="fm"><span>FM</span></label>
+                <label class="segment"><input type="radio" name="voiceMode" data-param="voiceMode" value="layered"><span>Layered</span></label>
+              </div>
+            </div>
             <label class="range-control">Frequency <output data-value="frequency">880 Hz</output>
               <input data-param="frequency" type="range" min="120" max="1800" step="1" value="880">
             </label>
@@ -92,13 +94,14 @@
 
           <fieldset class="control-group">
             <legend>Synthesis</legend>
-            <label class="select-control">Chord
-              <select data-param="chord">
-                <option value="single" selected>Single</option>
-                <option value="fifth">Fifth</option>
-                <option value="triad">Triad</option>
-              </select>
-            </label>
+            <div class="segment-control" role="radiogroup" aria-label="Chord">
+              <span class="segment-title">Chord</span>
+              <div class="segments">
+                <label class="segment"><input type="radio" name="chord" data-param="chord" value="single" checked><span>Single</span></label>
+                <label class="segment"><input type="radio" name="chord" data-param="chord" value="fifth"><span>Fifth</span></label>
+                <label class="segment"><input type="radio" name="chord" data-param="chord" value="triad"><span>Triad</span></label>
+              </div>
+            </div>
             <label class="range-control">Harmonicity <output data-value="harmonicity">3.00 ×</output>
               <input data-param="harmonicity" type="range" min="0.25" max="8" step="0.05" value="3">
             </label>
@@ -144,12 +147,13 @@
 
           <fieldset class="control-group">
             <legend>Echo</legend>
-            <label class="select-control">Character
-              <select data-param="delayMode">
-                <option value="echo" selected>Echo</option>
-                <option value="dub">Dub</option>
-              </select>
-            </label>
+            <div class="segment-control" role="radiogroup" aria-label="Echo character">
+              <span class="segment-title">Character</span>
+              <div class="segments">
+                <label class="segment"><input type="radio" name="delayMode" data-param="delayMode" value="echo" checked><span>Echo</span></label>
+                <label class="segment"><input type="radio" name="delayMode" data-param="delayMode" value="dub"><span>Dub</span></label>
+              </div>
+            </div>
             <label class="range-control">Time <output data-value="delayTime">80 ms</output>
               <input data-param="delayTime" type="range" min="0.04" max="0.6" step="0.005" value="0.08">
             </label>
@@ -205,6 +209,6 @@
   </main>
 
   <script src="./vendor/Tone.js"></script>
-  <script type="module" src="./app.js?v=studio-7"></script>
+  <script type="module" src="./app.js?v=studio-8"></script>
 </body>
 </html>

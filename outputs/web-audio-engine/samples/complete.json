@@ -54,7 +54,7 @@
   "description": "A rare FM confirmation: a bell-toned fifth cell with a longer tail.",
   "repeatCheck": {
     "identical": true,
-    "maxDelta": 0,
+    "maxDelta": 4.656612873077393e-10,
     "sameFrames": true
   }
 }

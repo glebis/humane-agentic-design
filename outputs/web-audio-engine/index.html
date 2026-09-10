@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Shape, preview, and export short interface sounds and small jingles in the browser.">
   <title>Humane Sound Studio</title>
-  <link rel="stylesheet" href="./site-tokens.css?v=studio-8">
-  <link rel="stylesheet" href="./styles.css?v=studio-8">
+  <link rel="stylesheet" href="./site-tokens.css?v=studio-9">
+  <link rel="stylesheet" href="./styles.css?v=studio-9">
 </head>
 <body>
   <a class="skip-link" href="#controls">Skip to sound controls</a>
@@ -70,18 +70,18 @@
             <div class="segment-control" role="radiogroup" aria-label="Waveform">
               <span class="segment-title">Waveform</span>
               <div class="segments">
-                <label class="segment"><input type="radio" name="waveform" data-param="waveform" value="sine" checked><span>Sine</span></label>
-                <label class="segment"><input type="radio" name="waveform" data-param="waveform" value="triangle"><span>Triangle</span></label>
-                <label class="segment"><input type="radio" name="waveform" data-param="waveform" value="square"><span>Square</span></label>
-                <label class="segment"><input type="radio" name="waveform" data-param="waveform" value="sawtooth"><span>Sawtooth</span></label>
+                <label class="segment"><input type="radio" name="waveform" data-param="waveform" value="sine" checked><svg class="seg-icon" viewBox="0 0 20 10" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5 Q5.5 .5 10 5 T19 5"/></svg><span>Sine</span></label>
+                <label class="segment"><input type="radio" name="waveform" data-param="waveform" value="triangle"><svg class="seg-icon" viewBox="0 0 20 10" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8.5 L7 1.5 L13 8.5 L19 1.5"/></svg><span>Triangle</span></label>
+                <label class="segment"><input type="radio" name="waveform" data-param="waveform" value="square"><svg class="seg-icon" viewBox="0 0 20 10" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8.5 V1.5 H10 V8.5 H19 V1.5"/></svg><span>Square</span></label>
+                <label class="segment"><input type="radio" name="waveform" data-param="waveform" value="sawtooth"><svg class="seg-icon" viewBox="0 0 20 10" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8.5 L10 1.5 V8.5 L19 1.5"/></svg><span>Sawtooth</span></label>
               </div>
             </div>
             <div class="segment-control" role="radiogroup" aria-label="Voice mode">
               <span class="segment-title">Voice mode</span>
               <div class="segments">
-                <label class="segment"><input type="radio" name="voiceMode" data-param="voiceMode" value="basic" checked><span>Basic</span></label>
-                <label class="segment"><input type="radio" name="voiceMode" data-param="voiceMode" value="fm"><span>FM</span></label>
-                <label class="segment"><input type="radio" name="voiceMode" data-param="voiceMode" value="layered"><span>Layered</span></label>
+                <label class="segment"><input type="radio" name="voiceMode" data-param="voiceMode" value="basic" checked><svg class="seg-icon" viewBox="0 0 20 10" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5 Q6 .5 10 5 T18 5"/></svg><span>Basic</span></label>
+                <label class="segment"><input type="radio" name="voiceMode" data-param="voiceMode" value="fm"><svg class="seg-icon" viewBox="0 0 20 10" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5 Q2.5 1 4 5 T7 5 T10 5 T13 5 T16 5 T19 5"/></svg><span>FM</span></label>
+                <label class="segment"><input type="radio" name="voiceMode" data-param="voiceMode" value="layered"><svg class="seg-icon" viewBox="0 0 20 10" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5 Q6 0 10 3.5 T18 3.5"/><path d="M2 7 Q6 3.5 10 7 T18 7"/></svg><span>Layered</span></label>
               </div>
             </div>
             <label class="range-control">Frequency <output data-value="frequency">880 Hz</output>
@@ -97,9 +97,9 @@
             <div class="segment-control" role="radiogroup" aria-label="Chord">
               <span class="segment-title">Chord</span>
               <div class="segments">
-                <label class="segment"><input type="radio" name="chord" data-param="chord" value="single" checked><span>Single</span></label>
-                <label class="segment"><input type="radio" name="chord" data-param="chord" value="fifth"><span>Fifth</span></label>
-                <label class="segment"><input type="radio" name="chord" data-param="chord" value="triad"><span>Triad</span></label>
+                <label class="segment"><input type="radio" name="chord" data-param="chord" value="single" checked><svg class="seg-icon" viewBox="0 0 20 10" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5 H13.5"/></svg><span>Single</span></label>
+                <label class="segment"><input type="radio" name="chord" data-param="chord" value="fifth"><svg class="seg-icon" viewBox="0 0 20 10" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 H16"/><path d="M7 2.5 H13"/></svg><span>Fifth</span></label>
+                <label class="segment"><input type="radio" name="chord" data-param="chord" value="triad"><svg class="seg-icon" viewBox="0 0 20 10" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8 H15"/><path d="M6.5 5 H13.5"/><path d="M8 2 H12"/></svg><span>Triad</span></label>
               </div>
             </div>
             <label class="range-control">Harmonicity <output data-value="harmonicity">3.00 ×</output>
@@ -130,6 +130,7 @@
             <label class="range-control">Level <output data-value="level">−24 dB</output>
               <input data-param="level" type="range" min="-36" max="-12" step="1" value="-24">
             </label>
+            <canvas id="envelope" class="env-canvas" aria-label="Final envelope shape"></canvas>
           </fieldset>
 
           <fieldset class="control-group">
@@ -150,8 +151,8 @@
             <div class="segment-control" role="radiogroup" aria-label="Echo character">
               <span class="segment-title">Character</span>
               <div class="segments">
-                <label class="segment"><input type="radio" name="delayMode" data-param="delayMode" value="echo" checked><span>Echo</span></label>
-                <label class="segment"><input type="radio" name="delayMode" data-param="delayMode" value="dub"><span>Dub</span></label>
+                <label class="segment"><input type="radio" name="delayMode" data-param="delayMode" value="echo" checked><svg class="seg-icon" viewBox="0 0 20 10" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5 Q6.5 .5 11 5"/><path d="M18 1.5 V8.5"/></svg><span>Echo</span></label>
+                <label class="segment"><input type="radio" name="delayMode" data-param="delayMode" value="dub"><svg class="seg-icon" viewBox="0 0 20 10" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5 Q4 1 6.5 5"/><path d="M5 5 Q9.5 1 13 5"/><path d="M8.5 5 Q13 1 17.5 5"/><path d="M18.5 1.5 V8.5"/></svg><span>Dub</span></label>
               </div>
             </div>
             <label class="range-control">Time <output data-value="delayTime">80 ms</output>
@@ -209,6 +210,6 @@
   </main>
 
   <script src="./vendor/Tone.js"></script>
-  <script type="module" src="./app.js?v=studio-8"></script>
+  <script type="module" src="./app.js?v=studio-9"></script>
 </body>
 </html>

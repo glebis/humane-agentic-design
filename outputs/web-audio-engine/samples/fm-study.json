@@ -55,11 +55,11 @@
   "peak": 0.021283680573105812,
   "attenuation": 1,
   "voiceCount": 9,
-  "sha256": "80fa04d6590bd79bb072058830b4a22d12b71421dc2b4a1c9a39a94676a9669c",
+  "sha256": "4230d4fffd9e066f799b437b5495f4181569b44a985acab4c0e5d5eebdf66952",
   "determinism": "Preview and WAV export use the same rendered buffer; independent offline renders may differ by tiny floating-point amounts across runs or browser engines.",
   "description": "A triad arpeggio through the FM voice. A study, not a default cue.",
   "repeatCheck": {
-    "identical": true,
+    "identical": false,
     "maxDelta": 3.725290298461914e-9,
     "sameFrames": true
   }

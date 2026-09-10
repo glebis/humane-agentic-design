@@ -245,15 +245,20 @@ button { color: inherit; }
 .segment-title { display: block; color: var(--muted); font-family: var(--font-label); font-size: 10px; letter-spacing: .03em; }
 .segments { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
 .segment {
-  position: relative; padding: 6px 9px;
+  position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 7px 10px;
   border: 1px solid var(--hairline-strong); border-radius: 0;
   color: var(--muted); cursor: pointer;
-  font-family: var(--font-label); font-size: 10px;
+  font-family: var(--font-label); font-size: 10px; text-align: center;
 }
 .segment:hover { border-color: var(--silver); }
 .segment input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
-.segment:has(input:checked) { background: var(--panel-2); border-color: var(--silver); color: var(--ink); }
+/* Active is filled and inverted — unmistakable at a glance (ink on paper, 17.5:1). */
+.segment:has(input:checked) { background: var(--paper); border-color: var(--paper); color: var(--on-paper); }
 .segment:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: 1px; }
+.seg-icon { display: block; width: 20px; height: 10px; }
+/* Envelope sketch: attack → hold → release, drawn from config, no render needed. */
+.env-canvas { display: block; width: 100%; height: 34px; margin-top: 12px; border: 1px solid var(--hairline); background: var(--panel); }
 
 /* ---------- note sequence ---------- */
 

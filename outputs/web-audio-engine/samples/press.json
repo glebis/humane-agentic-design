@@ -54,7 +54,7 @@
   "description": "A low, tactile fifth cell acknowledging a committed action.",
   "repeatCheck": {
     "identical": true,
-    "maxDelta": 1.862645149230957e-9,
+    "maxDelta": 0,
     "sameFrames": true
   }
 }

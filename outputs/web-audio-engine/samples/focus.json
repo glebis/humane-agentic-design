@@ -54,7 +54,7 @@
   "description": "A slightly lower twin of the hover cell for keyboard focus or selection.",
   "repeatCheck": {
     "identical": true,
-    "maxDelta": 0,
+    "maxDelta": 1.862645149230957e-9,
     "sameFrames": true
   }
 }

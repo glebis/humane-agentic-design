@@ -9,7 +9,11 @@
   --ink: var(--color-text);
   --on-paper: var(--color-text-on-paper);
   --silver: var(--color-silver);
-  --muted: color-mix(in srgb, var(--color-silver) 78%, transparent);
+  /* tokens contrast (APCA 75 + WCAG 4.5, both surfaces): the 78% silver composite
+     (#928f88) passed WCAG 6.17:1 but failed APCA (Lc −42); #d1cec6 is the
+     lightness-only fix of that composite, hue kept. Measured on bg/panel/panel-2:
+     Lc −76.8 / −76.5 / −75.9, WCAG 12.66 / 12.10 / 11.41:1. */
+  --muted: #d1cec6;
   --hairline: color-mix(in srgb, var(--color-silver) 30%, transparent);
   --hairline-strong: color-mix(in srgb, var(--color-silver) 55%, transparent);
   --red: var(--color-red);
@@ -18,6 +22,10 @@
   --font-body: var(--type-body-font-family);
   --font-display: var(--type-display-font-family);
   --font-label: var(--type-label-font-family);
+  /* Canvas colors are tokenized so the waveform cannot drift from the palette
+     (layout-rules rule 28). --wave-axis mirrors silver at 45% for the axis line. */
+  --wave-axis: rgba(184, 181, 172, .45);
+  --wave-stroke: var(--red);
   font-family: var(--font-body);
   background: var(--bg);
   color: var(--ink);
@@ -113,6 +121,13 @@ button { color: inherit; }
   font-family: var(--font-label); font-size: 11px; font-weight: 500;
   letter-spacing: .09em; text-transform: uppercase; color: var(--silver);
 }
+/* Section headings get a real scale step (layout-rules rule 3): the old
+   11px mono caps sat 1px from the 10px h3 and below 13px body. Legends and
+   .grid-title h3 stay micro-caps on purpose — they are utility labels. */
+.section-heading h2 {
+  font-family: var(--font-body); font-size: 14px; font-weight: 500;
+  letter-spacing: -.01em; text-transform: none; color: var(--ink);
+}
 .count { color: var(--muted); font-family: var(--font-label); font-size: 10px; font-variant-numeric: tabular-nums; }
 
 .preset-list { display: grid; gap: 2px; }
@@ -194,7 +209,11 @@ button { color: inherit; }
 }
 .button:hover:not(:disabled) { border-color: var(--silver); background: var(--panel-2); }
 .button:disabled { opacity: .38; cursor: not-allowed; }
-.button-primary { border-color: var(--red); background: var(--red); color: var(--color-on-accent); }
+.button-primary { border-color: var(--red); background: var(--red);
+  /* tokens contrast: the canonical --color-on-accent pair measured Lc −70.7 on
+     red (bar 75 for the 11px caps label); #faf7ef is the lightness-only fix,
+     paper hue kept (Lc −75.3, WCAG 5.11:1). site-tokens.css stays verbatim. */
+  color: #faf7ef; }
 .button-primary:hover:not(:disabled) { border-color: var(--red); background: var(--red); filter: brightness(1.12); }
 .button-play { min-width: 118px; }
 .play-icon {

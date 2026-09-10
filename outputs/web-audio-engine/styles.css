@@ -66,7 +66,7 @@ button { color: inherit; }
 
 .intro {
   display: flex; align-items: end; justify-content: space-between; gap: 40px;
-  margin-bottom: 26px; border-bottom: 1px solid var(--hairline); padding-bottom: 22px;
+  margin-bottom: 26px;
 }
 .intro h1 {
   margin: 0; max-width: 640px;
@@ -229,7 +229,7 @@ button { color: inherit; }
 .control-group:nth-child(3n) { border-right: 0; }
 .control-group legend { float: left; width: 100%; margin-bottom: 16px; }
 .control-group legend + * { clear: both; }
-.range-control, .select-control {
+.range-control {
   display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 5px;
   margin-top: 12px;
   color: var(--muted);
@@ -239,14 +239,21 @@ button { color: inherit; }
   color: var(--ink); font-size: 10px; font-variant-numeric: tabular-nums;
 }
 .range-control input { grid-column: 1 / -1; width: 100%; height: 16px; margin: 2px 0 0; cursor: pointer; accent-color: var(--red); }
-.select-control { display: block; }
-.select-control select {
-  width: 100%; height: 30px; margin-top: 5px; padding: 0 24px 0 8px;
+/* Segmented one-click controls (native radios — keyboard arrows + Space work,
+   hidden inputs keep :focus-visible on the segment label). */
+.segment-control { margin-top: 12px; }
+.segment-title { display: block; color: var(--muted); font-family: var(--font-label); font-size: 10px; letter-spacing: .03em; }
+.segments { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.segment {
+  position: relative; padding: 6px 9px;
   border: 1px solid var(--hairline-strong); border-radius: 0;
-  background: var(--bg); color: var(--ink);
-  font-family: var(--font-label); font-size: 11px;
+  color: var(--muted); cursor: pointer;
+  font-family: var(--font-label); font-size: 10px;
 }
-.select-control select:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+.segment:hover { border-color: var(--silver); }
+.segment input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.segment:has(input:checked) { background: var(--panel-2); border-color: var(--silver); color: var(--ink); }
+.segment:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: 1px; }
 
 /* ---------- note sequence ---------- */
 

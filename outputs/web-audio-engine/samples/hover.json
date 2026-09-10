@@ -54,7 +54,7 @@
   "description": "A small, rounded fifth-cell bleep for a newly focused surface.",
   "repeatCheck": {
     "identical": true,
-    "maxDelta": 1.862645149230957e-9,
+    "maxDelta": 3.725290298461914e-9,
     "sameFrames": true
   }
 }

@@ -70,6 +70,9 @@ ARTIFACT_KINDS = {
     "type-specimen":    "specimen",
     "brandkit":         "board",
     "brand-illustrate": "illustration",
+    "sound-effects":    "sound",
+    "semantic-micro-interactions": "interaction",
+    "narrative-scrollytelling":    "story",
     "walkthrough":      "walk",
     "review":           "review",
 }

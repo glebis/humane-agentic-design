@@ -51,7 +51,10 @@ rather than restating the rule here.
 | The source wording of any user-facing string | `ux-writing` — rules 5, 8, 9, 38 defer to it on wording |
 | Whether the flow is usable at all | `nielsen-heuristics` |
 | Art direction, palette, and type choice | `design-tokens` and `brandkit` |
-| Typography mechanics, motion recipes, ARIA depth | Not covered here. If `interfaces` (`better-typography`, `better-ui`, `better-accessibility`) is installed, defer to it; otherwise say the domain was not reviewed rather than improvising |
+| English/Russian microtypography and editorial polish | `typography`; this skill still owns measure, wrapping, and truncation |
+| Meaning and feedback channels of a bounded state change | `semantic-micro-interactions` |
+| Ordered scroll-story structure and fallback | `narrative-scrollytelling` |
+| Advanced type composition, animation-library recipes, ARIA depth | Not covered here. If `interfaces` (`better-typography`, `better-ui`, `better-accessibility`) is installed, defer to it; otherwise say the domain was not reviewed rather than improvising |
 
 ## Review Output Format
 

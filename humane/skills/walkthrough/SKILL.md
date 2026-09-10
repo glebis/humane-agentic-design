@@ -10,6 +10,9 @@ accepts:
   - from: jtbd
   - from: nielsen-heuristics
   - from: prototype
+  - from: sound-effects
+  - from: semantic-micro-interactions
+  - from: narrative-scrollytelling
 ---
 
 # Walkthrough

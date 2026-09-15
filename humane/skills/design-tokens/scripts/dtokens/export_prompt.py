@@ -22,6 +22,13 @@ from . import brand_summary as _bs
 # Curated presets per image tool. gpt-image-2 gets a spread of its *unique*
 # presets so one brand yields visibly different moods; nano-banana gets the
 # shared presets it renders well, and is steered to its text/reference strengths.
+_IMAGE_TARGET_ALIASES = {"gpt-image-2.5": "gpt-image-2"}
+
+
+def _canonical_target(target):
+    return _IMAGE_TARGET_ALIASES.get(target, target)
+
+
 _GPT_IMAGE_PRESETS = ["editorial", "bauhaus", "isometric", "poster"]
 _NANO_PRESETS = ["editorial", "risograph", "brutalist"]
 
@@ -185,6 +192,7 @@ def _image_prompts(summary, name, target, presets, platform, subject):
 
 
 def to_image_prompts(resolved, name, target, presets=None, platform="square", subject=None, brand=None):
+    target = _canonical_target(target)
     if target not in _IMAGE_TARGETS:
         raise ValueError(f"unknown image target: {target}")
     summary = _bs.summarize(resolved, brand=brand)

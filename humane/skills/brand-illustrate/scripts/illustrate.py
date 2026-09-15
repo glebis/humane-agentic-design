@@ -105,8 +105,10 @@ _SKILL_ROOTS = [
 # script filename within a skill dir, and the PATH executable name
 _BACKENDS = {
     "gpt-image-2": {"script": "gpt_image_2.py", "exe": "gpt-image-2"},
+    "gpt-image-2.5": {"script": "gpt_image_2.py", "exe": "gpt-image-2.5"},
     "nano-banana": {"script": "nano_banana.py", "exe": "nano-banana"},
 }
+_BACKEND_ALIASES = {"gpt-image-2.5": "gpt-image-2"}
 
 
 def _config_value(project_dir=None):
@@ -146,7 +148,11 @@ def _env_override(project_dir=None):
     if not raw or raw == "auto":
         return None, None
     name, _, path = raw.partition(":")
-    return name.strip() or None, (path.strip() or None)
+    return _canonical_backend(name.strip()) or None, (path.strip() or None)
+
+
+def _canonical_backend(name):
+    return _BACKEND_ALIASES.get(name, name)
 
 
 def _skill_roots():
@@ -538,19 +544,20 @@ def probe_backends(project_dir=None):
 
     roots = _skill_roots()
     for name, spec in _BACKENDS.items():
-        if name in found:
+        canonical = _canonical_backend(name)
+        if canonical in found:
             continue
         # 2-3. a skill checkout under any known root
         for root in roots:
             cand = root / name / "scripts" / spec["script"]
             if cand.is_file():
-                found[name] = str(cand)
+                found[canonical] = str(cand)
                 break
         else:
             # 4. a generator installed as a plain executable
             exe = shutil.which(spec["exe"])
             if exe:
-                found[name] = exe
+                found[canonical] = exe
     return found
 
 
@@ -582,9 +589,10 @@ def pick_backend(requested, found, project_dir=None):
     if env_name:
         return env_name if env_name in found else None
     if requested and requested != "auto":
+        requested = _canonical_backend(requested)
         return requested if requested in found else None
     # auto: prefer gpt-image-2 (has a seed flag for coherence), else nano-banana
-    for pref in ("gpt-image-2", "nano-banana"):
+    for pref in ("gpt-image-2", "gpt-image-2.5", "nano-banana"):
         if pref in found:
             return pref
     return None
@@ -597,7 +605,7 @@ NO_BACKEND_MESSAGE = (
     "\n"
     "Every prompt below is final and on-brand. Paste one into any image tool you "
     "already use, or install a backend and re-run to generate them here:\n"
-    "  - gpt-image-2  (carries a real --seed; best for a coherent series)\n"
+    "  - gpt-image-2 / gpt-image-2.5  (carries a real --seed; best for a coherent series)\n"
     "  - nano-banana  (native reference-image style transfer)\n"
     "\n"
     "Point at one you already have:  HUMANE_IMAGE_BACKEND=<name>:/path/to/script\n"
@@ -683,11 +691,13 @@ def _size_was_requested(backend, platform):
     named platform, so only when the preset maps to one — `spot-ui` does not,
     and that image returns at the backend's default size.
     """
+    backend = _canonical_backend(backend)
     return backend == "gpt-image-2" or bool(platform.get("flag"))
 
 
 def build_command(script, backend, prompt, out_path, platform, size, draft,
                   seed=None, refs=None, anchor=None):
+    backend = _canonical_backend(backend)
     # A backend discovered on PATH is an executable; only a .py script needs
     # an interpreter in front of it.
     cmd = ["python3", script] if str(script).endswith(".py") else [str(script)]

@@ -52,6 +52,11 @@ def test_unknown_target_raises():
         export_prompt.to_image_prompts(RESOLVED, "Acme", "midjourney")
 
 
+def test_gpt_image_25_alias_stays_on_same_script():
+    out = export_prompt.to_image_prompts(RESOLVED, "Acme", "gpt-image-2.5")
+    assert "scripts/gpt_image_2.py" in out
+
+
 def test_custom_presets_and_platform():
     out = export_prompt.to_image_prompts(
         RESOLVED, "Acme", "gpt-image-2", presets=["poster"], platform="story"

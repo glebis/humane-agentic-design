@@ -481,7 +481,7 @@ def _build_parser():
 
     spr = sub.add_parser("prompt", help="emit generation prompts / theme from tokens")
     spr.add_argument("file")
-    spr.add_argument("--target", choices=["gpt-image-2", "nano-banana", "tufte", "all"],
+    spr.add_argument("--target", choices=["gpt-image-2", "gpt-image-2.5", "nano-banana", "tufte", "all"],
                      default="all")
     spr.add_argument("--preset", action="append",
                      help="override curated presets (image targets; repeatable)")
@@ -505,10 +505,10 @@ def _build_parser():
 
     sg = sub.add_parser(
         "generate",
-        help="actually generate on-brand images (gpt-image-2 / nano-banana), optionally with refs.json",
+        help="actually generate on-brand images (gpt-image-2 / gpt-image-2.5 / nano-banana), optionally with refs.json",
     )
     sg.add_argument("file")
-    sg.add_argument("--target", choices=["gpt-image-2", "nano-banana", "all"], default="all")
+    sg.add_argument("--target", choices=["gpt-image-2", "gpt-image-2.5", "nano-banana", "all"], default="all")
     sg.add_argument("--subject")
     sg.add_argument("--name")
     sg.add_argument("--refs", help="directory with reference images + refs.json (see `annotate`)")

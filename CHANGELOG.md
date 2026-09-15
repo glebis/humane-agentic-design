@@ -33,6 +33,12 @@ What you can do with `humane` that you could not do before, newest first.
 
 ---
 
+## 0.23.1 — 2026-09-15
+
+### Fixed
+
+- Image commands and setup checks now accept `gpt-image-2.5` as an alias for the existing `gpt-image-2` adapter. This does not add a separate model implementation.
+
 ## 0.23.0 — 2026-09-10
 
 ### Use one complete 21-skill design-method package

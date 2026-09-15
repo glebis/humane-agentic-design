@@ -14,16 +14,18 @@ Two jobs, in this order: **find out what is actually wrong**, then **fix only
 what the user agrees to fix**. Never the other way round — a setup flow that
 installs first and reports afterwards is one that installs things nobody wanted.
 
-```bash
-scripts/humane_setup.py doctor          # read-only: config + every check + the fix for each gap
-scripts/humane_setup.py config          # show resolved configuration and where each value came from
-scripts/humane_setup.py config --set language=ru [--scope project]
-scripts/humane_setup.py settings        # what each setting means
-```
+See `references/commands.md` for the command catalog and expected install flow.
+
 
 `doctor` writes nothing, installs nothing, and never asks for a key. It exits 1
 only on a genuinely blocking gap; missing optional pieces exit 0, because most
 of the cycle works without them.
+
+## Quick reference
+
+| Need | Read |
+| --- | --- |
+| Setup command catalog, install commands, and drift checks | `references/commands.md` |
 
 ## Configuration
 
@@ -121,21 +123,16 @@ questions they have no opinion on — a first-time user usually needs
 
 Then write it, naming the file and scope out loud:
 
-```bash
-scripts/humane_setup.py config --set corpus_root=~/work/jtbd --scope global
-scripts/humane_setup.py config --set language=ru --scope project
-```
+See `references/commands.md` for the command catalog and expected install flow.
+
 
 ## Step 3 — Install what they confirm
 
 The doctor prints the exact command for every gap, and `install` runs those
 same strings — never a second recipe that can drift from them:
 
-```bash
-scripts/humane_setup.py install                 # list the fixable gaps
-scripts/humane_setup.py install "browser tool"  # run one, confirming first
-scripts/humane_setup.py install --all --yes     # everything, no prompts
-```
+See `references/commands.md` for the command catalog and expected install flow.
+
 
 Each command is confirmed individually; non-interactive runs refuse without
 `--yes` rather than reading piped input as consent. Fixes that are agent slash
@@ -147,21 +144,7 @@ the installer's.
 first.** Each of these reaches outside the repo, and two of them need money or
 credentials.
 
-| Gap | Command | Note |
-| --- | --- | --- |
-| `interfaces` | `/plugin marketplace add jakubkrehel/skills` then `/plugin install interfaces@interfaces` | **Claude Code only** — see below |
-| `impeccable` | `/plugin install impeccable` | **Claude Code only** — see below |
-| humane on another agent | `npx skills add glebis/humane-agentic-design` | **interactive** — four prompts: agents, scope, method, confirmation. Choose scope deliberately (see below) |
-
-**The two companion rows are Claude Code slash commands.** `/plugin` does not
-exist on other agents, and this skill does not know a non-Claude install path for
-either companion — do not improvise one. On another agent, report the companion
-as unavailable and let the review mark those domains **Not reviewed**; a made-up
-install command is worse than a named gap.
-| image generator | install `gpt-image-2` or `nano-banana` into any skills dir | needs `OPENAI_API_KEY` or `GEMINI_API_KEY` |
-| browser tool | `npm i -g agent-browser` | enables driven walkthroughs and the mobile device tier; headless, no credentials |
-| token base | `tokens setup-edit ~/design-tokens/base.tokens.json` | runs the `design-tokens` questionnaire |
-| task export | install the `linear` or `bd` CLI | or set `task_export=none` |
+See `references/commands.md` for the gap-to-command map.
 
 **On install scope.** `npx skills add` defaults to *Project*, which puts a copy
 in `./.agents/skills`. That copy will drift from a global one, and drift between
@@ -193,6 +176,4 @@ and stop. If something still fails, say so plainly with the remaining fix —
 
 ## Tests
 
-```bash
-cd setup && python3 -m unittest discover -s tests -v
-```
+See `references/commands.md` for the command catalog and expected install flow.

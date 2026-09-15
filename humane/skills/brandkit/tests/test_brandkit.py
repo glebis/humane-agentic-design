@@ -133,6 +133,7 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(brandkit.pick_backend("auto", found), "gpt-image-2")
         self.assertEqual(brandkit.pick_backend("nano-banana", found), "nano-banana")
         self.assertIsNone(brandkit.pick_backend("missing", found))
+        self.assertEqual(brandkit.pick_backend("gpt-image-2.5", found), "gpt-image-2")
 
     def test_board_command_landscape(self):
         cmd = brandkit.build_board_command("gpt-image-2", "/g", "prompt", "/out.png")

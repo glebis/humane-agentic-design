@@ -56,6 +56,9 @@ def test_build_command_per_target():
     gpt = generate.build_command("gpt-image-2", "P", "out.png", refs=refs, draft=True)
     assert "--draft" in gpt and "-y" in gpt and gpt[-2:] == ["P", "out.png"]
     assert gpt[gpt.index("--reference") + 1] == "/refs/a.png"
+    gpt25 = generate.build_command("gpt-image-2.5", "P", "out.png", refs=refs, draft=True)
+    assert gpt25[:2] == gpt[:2]
+    assert "--platform" in gpt25
     nb = generate.build_command("nano-banana", "P", "out.png", draft=False)
     assert ["--model", "pro"] == nb[nb.index("--model"):nb.index("--model") + 2]
 
@@ -70,7 +73,9 @@ def test_generate_invokes_runner_per_target(tmp_path):
         calls.append(cmd)
         return _Proc()
 
-    results = generate.generate(TREE, RESOLVED, "Acme", ["gpt-image-2", "nano-banana"],
+    results = generate.generate(TREE, RESOLVED, "Acme", ["gpt-image-2", "gpt-image-2.5", "nano-banana"],
                                 subject="s", out_dir=tmp_path, runner=runner)
-    assert len(calls) == 2 and all(rc == 0 for _, _, rc in results)
+    assert len(calls) == 3 and all(rc == 0 for _, _, rc in results)
+    assert len(results) == 3 and all(rc == 0 for _, _, rc in results)
     assert results[0][1].endswith("acme-gpt-image-2.png")
+    assert results[1][1].endswith("acme-gpt-image-2.5.png")

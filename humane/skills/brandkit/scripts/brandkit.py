@@ -33,12 +33,21 @@ import subprocess
 import sys
 
 BRAND_EXT_KEY = "community.design-tokens.brand"
+_IMAGE_BACKEND_ALIASES = {"gpt-image-2.5": "gpt-image-2"}
+
+
+def _canonical_backend(name):
+    return _IMAGE_BACKEND_ALIASES.get(name, name)
 
 # Backend scripts live outside the plugin. Probe both the personal install and a
 # plugin-relative co-install; first hit wins. Mirrors brand-illustrate.
 _PLUGIN_ROOT = pathlib.Path(__file__).resolve().parents[3]  # .../humane
 _BACKEND_CANDIDATES = {
     "gpt-image-2": [
+        pathlib.Path("~/.claude/skills/gpt-image-2/scripts/gpt_image_2.py").expanduser(),
+        _PLUGIN_ROOT / "skills" / "gpt-image-2" / "scripts" / "gpt_image_2.py",
+    ],
+    "gpt-image-2.5": [
         pathlib.Path("~/.claude/skills/gpt-image-2/scripts/gpt_image_2.py").expanduser(),
         _PLUGIN_ROOT / "skills" / "gpt-image-2" / "scripts" / "gpt_image_2.py",
     ],
@@ -51,7 +60,7 @@ _BACKEND_CANDIDATES = {
 NO_BACKEND_MESSAGE = (
     "No image backend found. brandkit renders boards through an external generator; "
     "none is bundled. Install ONE, then re-run:\n"
-    "  - gpt-image-2 (readable in-image text, good for board labels)\n"
+    "  - gpt-image-2 / gpt-image-2.5 (readable in-image text, good for board labels)\n"
     "  - nano-banana (reference-image style transfer)\n"
     "Install channels:\n"
     "  Claude Code: place the skill under ~/.claude/skills/<name>/\n"
@@ -72,9 +81,10 @@ def probe_backends():
 
 
 def pick_backend(requested, found):
+    requested = _canonical_backend(requested)
     if requested and requested != "auto":
         return requested if requested in found else None
-    for pref in ("gpt-image-2", "nano-banana"):
+    for pref in ("gpt-image-2", "gpt-image-2.5", "nano-banana"):
         if pref in found:
             return pref
     return None
@@ -83,6 +93,7 @@ def pick_backend(requested, found):
 def build_board_command(backend, script, prompt, out_path, draft=True):
     """Thin board-render invocation. Boards are wide identity decks, so default to
     a landscape platform where the backend supports it."""
+    backend = _canonical_backend(backend)
     cmd = ["python3", script]
     if backend == "gpt-image-2":
         cmd += ["--size", "1536x1024"]  # ~3:2 landscape board

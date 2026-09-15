@@ -234,6 +234,13 @@ class ImageBackendCheckTests(unittest.TestCase):
         self.assertEqual(check["state"], "ok")
         self.assertIn("nano-banana selected", check["detail"])
 
+    def test_alias_configured_backend_is_normalized(self):
+        with unittest.mock.patch.object(
+                hs, "_probe_backends",
+                lambda project_dir=None: ({"gpt-image-2": "/g"}, "test")):
+            check = hs.check_image_backend(self._cfg("gpt-image-2.5"), self.d)
+        self.assertEqual(check["state"], "ok")
+
     def test_auto_accepts_whatever_is_installed(self):
         with unittest.mock.patch.object(
                 hs, "_probe_backends",

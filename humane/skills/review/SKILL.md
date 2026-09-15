@@ -93,6 +93,8 @@ existing system > personal taste.
 
 ## 4. Run the domains in this order
 
+See `references/fanout-eval.md` for the historical evaluation rationale before choosing fan-out.
+
 Foundational failures first, so polish never hides them:
 
 | # | Domain | Owner | Skip when |
@@ -115,62 +117,16 @@ never fold its output into a findings table.
 
 ### Inline, or fanned out
 
-Run the domains **inline** by default — one context, in the order above. Simple,
-portable, and correct for `quick` mode or a small scope.
+Run domains **inline** by default. It is usually best for `quick` mode and scoped
+reviews that fit one context without dropping evidence.
 
-Run them **fanned out** when the scope is large enough that inline would fill the
-context before consolidation: a `full` review of a runnable interface, a driven
-walkthrough across two device tiers, or any scope where the six domains' rules
-plus the artifact plus the evidence will not comfortably coexist. Each domain
-runs in its own context and returns **only its findings table** — not its
-reasoning, not the artifact, not its screenshots.
+Use **fanned out** only when the scope is truly too large for one context, such as
+`full` review over a driven multi-device flow. In fan-out mode, `walkthrough`
+runs first and alone; the five remaining domains can run in parallel and return
+findings tables only.
 
-**The rationale this mode shipped with is not supported by the one test of it.**
-
-It was introduced on an argument: a host that compacts does not fail, it
-summarizes and continues, so evidence from an early domain could be summarized
-away while the *impression* of coverage survived to consolidation — and the
-review would then report `Clear` over a domain whose evidence it no longer held.
-
-Measured, that did not happen. On a 60-pair page carrying 24 planted contrast
-defects, an inline review found **all 24**, with a position bias of 0.500 —
-perfectly even across the document, no decay toward the tail. Fanning out
-matched it and did not beat it (`evals/fanout/`, preregistered, n=1).
-
-So do not reach for fan-out expecting evidence to survive that would otherwise
-be lost. That benefit is **undemonstrated**. What the same run did show is
-narrower and partly an artifact of how the arms were set up: the fanned-out
-domains reported less outside their own lane — precision 1.00 against 0.83,
-padding 1 against 2, and routing 1.00 against 0.67, the last of which is close
-to given, since each domain agent was told which skill it was applying.
-
-Fan out when the scope is genuinely too large for one pass, or when you want
-each domain's findings kept in its own lane. Do not fan out because this file
-once claimed it rescues evidence. If a larger artifact ever does show decay,
-that is worth measuring and saying — one fixture at one size is not a general
-result, and it is the claim, not the mode, that failed here.
-
-Two constraints on how to fan out:
-
-1. **`walkthrough` runs first, and alone.** It is stateful — it drives a live
-   browser across ordered steps, and its device matrix and screenshot contract
-   belong to `references/driven.md`. It may be one subagent that owns the whole
-   walk; it may never be split per step, and it may not run concurrently with
-   another domain that drives the same interface. The other five have no shared
-   state and fan out together once it returns.
-2. **A silent domain is `Not reviewed`, never `Clear`.** If a domain's run dies,
-   returns nothing, or returns something that is not a findings table, record it
-   as `Not reviewed` and name what happened. Absence of findings from a domain
-   that never reported is not absence of findings.
-
-> **Claude Code extras:** launch the five independent domains as subagents in a
-> single message so they run concurrently, each told to apply its owning skill
-> and return the findings table alone.
->
-> **On other agents:** fan out if the host has an equivalent; otherwise run
-> inline and narrow the scope per §2 rather than letting a full review outgrow
-> one context. Say which you did — a fanned-out review and an inline one over a
-> narrowed scope are not the same claim.
+See `references/fanout-eval.md` for the historical rationale and the constraints
+before choosing fan-out.
 
 ## 5. Mark what you did not cover
 

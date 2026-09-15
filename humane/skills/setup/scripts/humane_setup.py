@@ -35,6 +35,11 @@ import sys
 
 GLOBAL_CONFIG = pathlib.Path("~/.humane/config.json")
 PROJECT_CONFIG = "humane.json"
+_IMAGE_BACKEND_ALIASES = {"gpt-image-2.5": "gpt-image-2"}
+
+
+def _canonical_image_backend(name):
+    return _IMAGE_BACKEND_ALIASES.get(name, name)
 
 # key -> (env var, built-in default, one-line meaning)
 SETTINGS = {
@@ -302,7 +307,9 @@ def check_image_backend(cfg, project_dir=None):
                         "optional — brand-illustrate writes prompts.md without one; "
                         "install gpt-image-2 or nano-banana to generate in place")
     names = ", ".join(sorted(found))
-    wanted = str(cfg["image_backend"]["value"] or "auto").split(":", 1)[0].strip()
+    wanted = _canonical_image_backend(
+        str(cfg["image_backend"]["value"] or "auto").split(":", 1)[0].strip()
+    )
     if wanted and wanted != "auto" and wanted not in found:
         return _missing(
             "image backend",

@@ -25,9 +25,15 @@ _SCRIPTS = {
     "nano-banana": "~/.claude/skills/nano-banana/scripts/nano_banana.py",
 }
 
+_IMAGE_TARGET_ALIASES = {"gpt-image-2.5": "gpt-image-2"}
+
+
+def _canonical_target(target):
+    return _IMAGE_TARGET_ALIASES.get(target, target)
+
 
 def _script(target):
-    return str(pathlib.Path(_SCRIPTS[target]).expanduser())
+    return str(pathlib.Path(_SCRIPTS[_canonical_target(target)]).expanduser())
 
 
 def compose_prompt(summary, subject, refs=None):
@@ -72,6 +78,7 @@ def load_refs(refs_dir):
 
 
 def build_command(target, prompt, out_path, refs=None, draft=True, platform="square"):
+    target = _canonical_target(target)
     cmd = ["python3", _script(target)]
     if target == "gpt-image-2":
         cmd += ["--platform", platform, "-y"]

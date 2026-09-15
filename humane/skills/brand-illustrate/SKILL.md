@@ -155,45 +155,17 @@ If the user just wants **one** on-brand image ("make me an og-image of X"), ask
 purpose's platform preset, `auto` backend, `draft` budget, de-slop negatives). The
 questionnaire must never be slower than a raw generator prompt for a single image.
 
+## Quick reference
+
+| Need | Read |
+| --- | --- |
+| Script command catalog and answers schema | `references/run-catalog.md` |
+
 ## Running it
 
 The adapter does scaffold assembly, backend probing, generation, metadata, recipe,
-and the contact sheet. Write the answers to a small JSON file and run:
-
-```bash
-# Inspect the resolved scaffold (prompt, negatives, sizes) without spending:
-scripts/illustrate.py scaffold --tokens <tokens.json> --answers answers.json
-
-# Generate the batch:
-scripts/illustrate.py run --tokens <tokens.json> --answers answers.json --out-dir <dir>
-
-# Reuse the saved recipe (Step 0):
-scripts/illustrate.py run --recipe <tokenset>.illustrate-recipe.json --out-dir <dir>
-
-# Utilities:
-scripts/illustrate.py platforms      # list size presets
-scripts/illustrate.py backends       # show which generators are installed
-scripts/illustrate.py run ... --dry-run   # print commands + write metadata, no API calls
-scripts/illustrate.py gallery --dir <dir> [-o out.html]  # one sheet of ALL versions under <dir>, grouped by batch, full-size lightbox (arrows/Esc)
-```
-
-`answers.json` shape (only `subject` is required):
-
-```json
-{
-  "subject": "a lighthouse built from interlocking grids",
-  "purpose": "og-image",
-  "style": "isotype pictograms",
-  "count": 3,
-  "variants": ["a lighthouse of grids", "a compass of grids", "an anchor of grids"],
-  "platforms": ["og-image", "square-post"],
-  "backend": "auto",
-  "budget": "draft",
-  "refs_dir": "/path/to/refs",
-  "negatives": ["no boats", "no water"],
-  "seed": 20260730
-}
-```
+and the contact sheet. For concrete command examples and the full `answers.json`
+schema, use the command catalog: `references/run-catalog.md`.
 
 ## What a batch produces
 

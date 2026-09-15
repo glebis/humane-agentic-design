@@ -195,6 +195,18 @@ class BackendResolutionTests(unittest.TestCase):
                 self.assertEqual(found["gpt-image-2"], str(script))
                 self.assertTrue(illustrate.backend_search_report()["override_valid"])
 
+    def test_env_alias_gpt_image_2_5_is_normalized(self):
+        with _no_configured_backend() as d:
+            script = d / "my_generator.py"
+            script.write_text("# stub\n")
+            env = {"HUMANE_IMAGE_BACKEND": f"gpt-image-2.5:{script}"}
+            with unittest.mock.patch.dict(illustrate.os.environ, env, clear=False):
+                found = illustrate.probe_backends()
+                self.assertEqual(found["gpt-image-2"], str(script))
+                report = illustrate.backend_search_report()
+                self.assertEqual(report["configured"], env["HUMANE_IMAGE_BACKEND"])
+                self.assertTrue(report["override_valid"])
+
     def test_env_override_pointing_nowhere_is_ignored_not_fatal(self):
         with _no_configured_backend():
             env = {"HUMANE_IMAGE_BACKEND": "gpt-image-2:/nope/missing.py"}
@@ -224,6 +236,7 @@ class BackendResolutionTests(unittest.TestCase):
         with _no_configured_backend():
             self.assertEqual(illustrate.pick_backend("auto", found), "gpt-image-2")
             self.assertEqual(illustrate.pick_backend("nano-banana", found), "nano-banana")
+            self.assertEqual(illustrate.pick_backend("gpt-image-2.5", found), "gpt-image-2")
             self.assertIsNone(illustrate.pick_backend("missing", found))
 
 

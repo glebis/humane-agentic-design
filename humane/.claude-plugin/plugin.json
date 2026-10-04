@@ -1,7 +1,7 @@
 {
   "name": "humane",
   "description": "21 design-method skills for people and agents: evidence, prototypes, tokens, typography, semantic interactions, scroll stories, optional sound, reviews, and framework adaptation.",
-  "version": "0.23.1",
+  "version": "0.24.0",
   "author": {
     "name": "Gleb Kalinin",
     "url": "https://github.com/glebis"

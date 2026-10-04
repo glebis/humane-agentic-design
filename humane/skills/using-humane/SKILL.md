@@ -94,3 +94,8 @@ reactions hand the rewrite back.
 
 > **Claude Code extras:** the skills are invoked as `humane:<skill>`. Announce
 > each one as it starts, so a multi-skill cycle narrates itself.
+>
+> **In pi:** there is no namespace prefix, so invoke a skill by its bare name —
+> `/skill:jtbd` rather than `/skill:humane:jtbd`. Keep announcing each one as it
+> starts. Install the whole package with
+> `pi install git:github.com/glebis/humane-agentic-design`.

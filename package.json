@@ -1,0 +1,39 @@
+{
+  "name": "humane-agentic-design",
+  "version": "0.24.0",
+  "description": "21 design-method skills for people and agents: evidence, prototypes, tokens, typography, semantic interactions, scroll stories, optional sound, reviews, and framework adaptation.",
+  "keywords": [
+    "pi-package",
+    "skills",
+    "design",
+    "jtbd",
+    "design-system",
+    "design-tokens"
+  ],
+  "license": "MIT",
+  "files": [
+    "humane/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "author": {
+    "name": "Gleb Kalinin",
+    "url": "https://github.com/glebis"
+  },
+  "homepage": "https://github.com/glebis/humane-agentic-design",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/glebis/humane-agentic-design.git"
+  },
+  "pi": {
+    "skills": [
+      "./humane/skills"
+    ],
+    "subagents": {
+      "agents": [
+        "./humane/agents"
+      ]
+    }
+  }
+}

@@ -55,6 +55,12 @@ your session has already read everything you know and cannot un-read it.
 > and independently. Pass the artifact verbatim plus that respondent's persona
 > brief — nothing else.
 >
+> **In pi:** the package ships the same `synthetic-respondent` agent, discovered
+> from `pi.subagents.agents`. Launch one subagent per respondent for the panel,
+> each with only its persona brief and the artifact. Separate subagent contexts
+> are what make the isolation real; a respondent you address in this session has
+> read everything you have.
+>
 > **On other agents:** run them sequentially in **fresh sessions** (or after
 > clearing context), pasting only the persona brief and the artifact. If neither
 > is possible, run one respondent and say plainly in the output that it is a

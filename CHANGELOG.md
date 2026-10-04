@@ -33,6 +33,38 @@ What you can do with `humane` that you could not do before, newest first.
 
 ---
 
+## 0.24.0 — 2026-10-04
+
+### Install the package into the pi coding agent
+
+1. Run `pi install git:github.com/glebis/humane-agentic-design`.
+2. Start pi and invoke any skill by name, for example `/skill:jtbd` or
+   `/skill:using-humane`.
+3. Use `pi list` to confirm the package is installed and `pi update` to move to a
+   newer tagged release.
+
+This is the first host where the whole package arrives in one command: the 21
+skills are declared once in `package.json` rather than copied per skill.
+
+### Run the synthetic respondent panel as a pi subagent
+
+1. Reach the panel step of `humane:respondent-panel`.
+2. Pi launches each respondent as the bundled `synthetic-respondent` subagent, one
+   context per person, instead of asking the host to start fresh sessions.
+
+`package.json` declares `humane/agents/` under `pi.subagents.agents`, which is how
+`pi-subagents` discovers package-supplied agents. Pi core reads only skills,
+prompts, themes, and extensions, so the agents declaration lives beside the
+skills one rather than inside it.
+
+### Fixed
+
+- The README claimed the repository contained v0.23.0 while the package was
+  v0.23.1; the install section now states the version it actually ships.
+- A skill name loaded from `~/.agents/skills` shadowed the same name inside an
+  installed package, because pi keeps the first discovery and warns. The README
+  now names the shadowing risk where the pi install is documented.
+
 ## 0.23.1 — 2026-09-15
 
 ### Fixed

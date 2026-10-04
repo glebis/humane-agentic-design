@@ -63,8 +63,25 @@ questions to investigate; they do not replace research with real people.
 
 ## Install and host support
 
-The repository contains the consolidated **v0.23.0** package. A local checkout
+The repository contains the consolidated **v0.24.0** package. A local checkout
 does not update installed copies or publish a release.
+
+### pi
+
+```text
+pi install git:github.com/glebis/humane-agentic-design
+```
+
+Use `pi list` to confirm the install and `pi update` to move to a newer tag. The
+package root is the repository root, because a pi `git:` source names a
+repository rather than a directory inside it; `package.json` points at
+`humane/skills/` from there. Invoke any skill by name, for example
+`/skill:jtbd`.
+
+Pi keeps the first skill it discovers for a given name and warns rather than
+failing, so a skill of the same name in a user or project directory shadows the
+packaged one. If a name resolves to an older copy, check `~/.agents/skills/`,
+`~/.pi/agent/skills/`, and the project's `.agents/skills/` for a duplicate.
 
 ### Claude Code
 
@@ -87,6 +104,10 @@ version, point the host at `humane/skills/` or install from the local checkout
 using that host's supported mechanism. Keep required scripts and references
 with each skill; some workflows also read sibling skills in the complete pack.
 In Codex, use the skill selector or `$<skill>`; other hosts determine invocation.
+
+The pi package in the same repository also works for any host that reads a
+`skills/` directory, but only pi reads the `pi` key in `package.json`; on other
+hosts point the loader at `humane/skills/` explicitly.
 
 ### ChatGPT
 

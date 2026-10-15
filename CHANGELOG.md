@@ -33,6 +33,22 @@ What you can do with `humane` that you could not do before, newest first.
 
 ---
 
+## 0.25.0 — 2026-10-12
+
+### Sketch a sequence of moves as a hand-drawn storyboard
+
+1. Ask `humane:prototype` for a storyboard — "storyboard the flow", "hand-drawn
+   sketch", "sketchy wireframe" — when the open question is what a person can
+   *do* on a canvas, map, or agent surface, move by move.
+2. Run `python3 scripts/storyboard.py new <path> --title "…"` from the skill to
+   start a self-contained file with the Caveat handwriting font embedded.
+3. Draw one numbered frame per move: solid lines for what the person owns,
+   coral dashes for what the system proposes, labels of five words or fewer.
+4. Open the file: a grid of wobbly ink frames on paper, with the question, the
+   job, and what is fake in the notes block at the bottom.
+
+`examples/storyboard-map-workflows.html` shows a finished eight-frame board.
+
 ## 0.24.0 — 2026-10-04
 
 ### Install the package into the pi coding agent

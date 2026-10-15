@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Make an idea lookable and clickable at the cheapest fidelity that answers its one open question — an ASCII sketch, an SVG click-dummy with hotspots linking screens, or a self-contained HTML file. Use when the user wants to see or try an idea before committing to structure, tokens, or copy. Triggers on prototype, wireframe, mockup, click-dummy, sketch the screens, "what would this look like", "mock this up", "show me the flow", "прототип", "макет".
+description: Make an idea lookable and clickable at the cheapest fidelity that answers its one open question — an ASCII sketch, a hand-drawn storyboard of moves, an SVG click-dummy with hotspots linking screens, or a self-contained HTML file. Use when the user wants to see or try an idea before committing to structure, tokens, or copy. Triggers on prototype, wireframe, mockup, click-dummy, sketch the screens, storyboard, hand-drawn sketch, sketchy wireframe, "draw the flow", "what would this look like", "mock this up", "show me the flow", "прототип", "макет".
 handoffs:
   - to: design-frameworks
     when: the structure has survived and must be fitted to an existing design system or component toolchain
@@ -32,6 +32,7 @@ artifact that answers that question and stops.
 | Format contracts per rung: file layout, hotspot markup, self-containment, the SVG text traps | `references/formats.md` |
 | Where the output file goes | `setup/references/paths.md` — `setup` owns the path table |
 | The editable design-file exit: availability, style archetypes, the active-document pre-flight | `references/design-file.md` |
+| Hand-drawn storyboard of moves: the look, frame rules, template, font embed | `references/storyboard.md`, `templates/storyboard.html`, `scripts/storyboard.py` |
 
 ## The one question
 
@@ -91,6 +92,16 @@ wrong costs an argument.
 
 Format contracts — file layout, hotspot markup, the self-containment rules —
 live in `references/formats.md`. Read it before producing rung 2 or 3.
+
+**Storyboard sketch** — between rungs 1 and 2. When the open question is a
+*sequence of moves* across a canvas, map, or agent surface (drag, lasso,
+connect, accept a proposal) rather than screen structure or navigation, draw
+numbered hand-drawn frames, one move each. Start it with
+`python3 scripts/storyboard.py new <path> --title "…"` (the path comes from
+`setup`, as for every prototype), which embeds the handwriting font so the file
+stays self-contained. The look, the frame rules, and why its washes may carry
+colour live in `references/storyboard.md`; a worked example is
+`examples/storyboard-map-workflows.html`.
 
 ## The editable exit: a design file
 

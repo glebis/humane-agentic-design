@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard — REPLACE</title>
+<!-- humane:prototype storyboard template. Keep <style> and <defs> unchanged; copy a <figure> per move.
+     Rules: references/storyboard.md. Self-contained: no fonts, CDNs or linked assets. -->
+<style>
+/* scripts/storyboard.py new|embed fills the marker below with the Caveat font (OFL); empty = system handwriting fallback. */
+/*@font-embed*//*@end-font-embed*/
+:root{--paper:#faf8f3;--frame:#fffdf8;--ink:#2d3f45;--soft:#8a9a9b;--accent:#d9734e;
+ --w1:#a9c8de;--w2:#c4d4a8;--w3:#f0c6a8;--w4:#d2c4e6;--w5:#e6d4ad;--w6:#b4d6cf;--w7:#eab8b8;
+ --hand:Caveat,"Bradley Hand","Segoe Print","Ink Free",Noteworthy,"Chalkboard SE",cursive}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--hand)}
+h1{font-size:44px;margin:28px 32px 4px;font-weight:700}
+.sub{margin:0 32px 18px;font-size:22px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:22px;padding:0 32px 32px}
+figure{margin:0;background:var(--frame);border:2px solid #2d3f4522;border-radius:18px;padding:12px 14px 6px;box-shadow:0 6px 30px #2d3f4510}
+figure.wide{grid-column:1/-1}
+figcaption{font-size:26px;font-weight:700;display:flex;gap:10px;align-items:baseline}
+figcaption b{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:17px;background:var(--ink);color:var(--paper);font-size:20px}
+svg{width:100%;height:auto;display:block}
+/* SVG text is styled by class only — a stylesheet rule beats a fill attribute (formats.md). */
+text.l{font-family:var(--hand);font-size:19px;fill:var(--ink)}
+text.s{font-family:var(--hand);font-size:15px;fill:var(--soft)}
+text.a{font-family:var(--hand);font-size:15px;fill:var(--accent)}
+tspan.acc-t{fill:var(--accent)}
+text.inv{font-family:var(--hand);font-size:19px;fill:var(--paper)}
+.ink{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:url(#rough)}
+.ink.acc{stroke:var(--accent)}
+.dash{stroke-dasharray:6 6}
+.blob{filter:url(#rough);stroke:#2d3f4555;stroke-width:1.5;fill-opacity:.55}
+.card{fill:var(--frame);stroke:var(--ink);stroke-width:1.5;filter:url(#rough)}
+.dot{stroke:var(--ink);stroke-width:1.5}
+.ghost{opacity:.45}
+@keyframes pulse{50%{opacity:.35}}.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes march{to{stroke-dashoffset:-24}}.march{animation:march 1.2s linear infinite}
+@media(prefers-reduced-motion:reduce){.pulse,.march{animation:none}}
+.notes{margin:0 32px 40px;padding:16px 20px;border:2px dashed #2d3f4533;border-radius:14px;font-size:19px;line-height:1.35}
+.notes dt{font-weight:700}.notes dd{margin:0 0 8px}
+@media(max-width:520px){.grid{grid-template-columns:1fr;padding:0 16px 24px}h1,.sub,.notes{margin-left:16px;margin-right:16px}}
+</style></head><body>
+<h1>REPLACE: what the thing could do</h1>
+<p class="sub">sketch · not a spec</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <!-- The wobble: one filter for strokes and blobs, never text. Scale 3.2; >4 looks broken, <2 looks precise. -->
+ <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+ <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#2d3f45" stroke-width="1.6"/></marker>
+ <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#d9734e" stroke-width="1.8"/></marker>
+ <symbol id="cursor" viewBox="0 0 20 20"><path d="M2 2 L2 16 L6 12 L9 18 L11 17 L8 11 L14 11 Z" fill="#fffdf8" stroke="#2d3f45" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div class="grid">
+
+<!-- Frame pattern A: a gesture and its result, side by side. -->
+<figure><figcaption><b>1</b> REPLACE: Verb → result</figcaption>
+<svg viewBox="0 0 460 290" role="img" aria-label="REPLACE: one-sentence description of the move">
+ <circle class="dot" cx="110" cy="120" r="7" fill="#7aa36b"/><circle class="dot" cx="170" cy="100" r="7" fill="#7aa36b"/><circle class="dot" cx="150" cy="170" r="7" fill="#d48a5c"/>
+ <path class="ink" d="M85 100 C100 60 200 60 215 110 C230 160 200 205 140 200 C90 195 65 140 85 100Z" stroke-dasharray="2 7"/>
+ <use href="#cursor" x="205" y="185" width="26" height="26"/>
+ <path class="ink" d="M250 140 L285 140" marker-end="url(#arr)"/>
+ <path class="blob" d="M300 60 C350 40 430 70 435 130 C440 190 380 240 330 225 C280 210 270 100 300 60Z" fill="var(--w6)"/>
+ <text class="l" x="330" y="105">New group</text>
+ <text class="s" x="70" y="250">≤ 5 words per label</text>
+</svg></figure>
+
+<!-- Frame pattern B: a proposal waiting for a decision (accent + marching dashes). -->
+<figure><figcaption><b>2</b> REPLACE: System proposes · you decide</figcaption>
+<svg viewBox="0 0 460 290" role="img" aria-label="REPLACE: one-sentence description of the move">
+ <circle class="dot" cx="100" cy="110" r="8" fill="#6f9ac2"/><text class="l" x="80" y="90">Item A</text>
+ <circle class="dot" cx="340" cy="120" r="8" fill="#8b77b8"/><text class="l" x="320" y="100">Item B</text>
+ <path class="ink dash acc march" d="M110 112 C190 90 260 95 330 118"/>
+ <g transform="translate(150 160)"><rect class="card" width="180" height="58" rx="10"/>
+  <text class="s" x="12" y="24">“REPLACE: reason”</text><text class="l" x="12" y="46">Y ✓    N ✗</text></g>
+ <text class="s" x="40" y="265">solid = yours · dashed = proposed</text>
+</svg></figure>
+
+</div>
+
+<!-- Mandatory notes block (SKILL.md → Output). -->
+<dl class="notes">
+ <dt>Question</dt><dd>REPLACE: the one question this storyboard answers.</dd>
+ <dt>Job</dt><dd>REPLACE: cited jtbd outcome — or “no corpus; structure is a guess”.</dd>
+ <dt>What is fake</dt><dd>Palette is placeholder; washes are category identity only. Drafted labels. Nothing is clickable. REPLACE: anything else invented.</dd>
+</dl>
+</body></html>

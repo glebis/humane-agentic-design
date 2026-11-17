@@ -17,6 +17,8 @@ orchestrates:
   - walkthrough
   - design-tokens
   - persona-review
+  - semantic-micro-interactions
+  - narrative-scrollytelling
 ---
 
 # Review the whole thing, once
@@ -111,6 +113,8 @@ Foundational failures first, so polish never hides them:
 | 4 | Interface copy | `ux-writing` | — |
 | 5 | Microtypography and editorial polish | `typography` | The text is not English or Russian, or language/standard is unresolved and materially changes the review |
 | 6 | Color and contrast | `design-tokens` (`tokens contrast`) | The project has no token set — then report contrast **Not measured**, naming the pairs you could not check. Never substitute an eyeball estimate for a measurement |
+| 7 | Interaction feedback | `semantic-micro-interactions` (review mode) | Nothing animates, transitions or makes sound on a state change — then mark it `N/A (no interaction feedback)` |
+| 8 | Scroll narrative | `narrative-scrollytelling` (review mode) | The artifact is not a scroll-driven story — then mark it `N/A (not a scroll story)` |
 
 Apply each owner's principles, but **ignore its standalone Review Output
 Format** — this skill owns the final response, and its format, severity scale,
@@ -128,7 +132,7 @@ reviews that fit one context without dropping evidence.
 
 Use **fanned out** only when the scope is truly too large for one context, such as
 `full` review over a driven multi-device flow. In fan-out mode, `walkthrough`
-runs first and alone; the five remaining domains can run in parallel and return
+runs first and alone; the remaining domains can run in parallel and return
 findings tables only.
 
 See `references/fanout-eval.md` for the historical rationale and the constraints
@@ -150,9 +154,9 @@ it is not, say so:
 > Craft domains (advanced type composition, animation implementation, a11y depth): **Not reviewed** — install
 > `interfaces@interfaces` for these.
 
-Dedicated `semantic-micro-interactions` and `narrative-scrollytelling` passes
-remain separate Humane skills. Mark them **Not reviewed** unless actually run;
-an external craft plugin does not substitute for their semantic contracts.
+Domains 7 and 8 run only when the artifact has interaction feedback or a scroll
+story. When it does and they did not run, mark them **Not reviewed**. An
+external craft plugin does not substitute for their semantic contracts.
 
 An honest gap is worth more than a confident guess. Never claim holistic
 coverage you did not have.
@@ -201,7 +205,7 @@ lives; a domain skill cites it rather than restating it.
 | `nielsen-heuristics` severity 2 (minor) | `MEDIUM` |
 | `nielsen-heuristics` severity 1 (cosmetic) | `LOW` |
 | `nielsen-heuristics` severity 0, or a design-risk flag | Not a finding. A risk flag is reported under coverage, unscored |
-| `typography`, `layout-rules`, `ux-writing`, `walkthrough` | Already `HIGH`/`MEDIUM`/`LOW`; apply the definitions above |
+| `typography`, `layout-rules`, `ux-writing`, `walkthrough`, `semantic-micro-interactions`, `narrative-scrollytelling` | Already `HIGH`/`MEDIUM`/`LOW`; apply the definitions above |
 
 Within a severity, rank by reach and leverage: a token or shared-component fix
 outranks the same symptom in one leaf. An underserved outcome in the corpus

@@ -1,6 +1,6 @@
 ---
 name: narrative-scrollytelling
-description: Turn an ordered sequence of ideas into a readable scroll-based story with canonical document order, deliberate step or progress transitions, native scrolling, and static, reduced-motion, keyboard, touch, and no-JavaScript fallbacks. Use when a method, argument, timeline, process, or visual explanation should unfold as the reader scrolls rather than behave like a slide deck. Triggers on scrollytelling, scroll story, narrative scroll, sticky story, scroll-driven narrative, scroll animation, step story, chapter reveal, pinned visual, interactive article.
+description: Turn an ordered sequence of ideas into a readable scroll-based story with canonical document order, deliberate step or progress transitions, native scrolling, and static, reduced-motion, keyboard, touch, and no-JavaScript fallbacks. Use when a method, argument, timeline, process, or visual explanation should unfold as the reader scrolls rather than behave like a slide deck, or to review an existing scroll story against those rules. Triggers on review this scroll story,  scrollytelling, scroll story, narrative scroll, sticky story, scroll-driven narrative, scroll animation, step story, chapter reveal, pinned visual, interactive article.
 handoffs:
   - to: semantic-micro-interactions
     when: the story contains a bounded control or committed state transition that needs local feedback behavior
@@ -90,6 +90,39 @@ Record observed coverage and mark the rest **Not verified**. Hand the operable
 story to `humane:walkthrough`; this skill owns the narrative mechanism, while
 `walkthrough` determines whether a reader can actually understand and complete
 the intended path.
+
+## Review mode
+
+When asked to review an existing scroll story, inspect it against the hard
+boundaries above. Do not redesign it. Rebuild the story map from the DOM: beats
+in source order, the driver each one uses, and what is sticky. A beat whose
+claim exists only inside a canvas, keyframe or transition is a finding.
+
+Severity uses the shared definitions in `humane:review` (section 7):
+
+- `HIGH` — essential content is missing with JavaScript off, under reduced
+  motion, or when the driver is unsupported; scroll is hijacked or the reader is
+  locked into a scene; sticky content hides a focused control; mandatory snap
+  makes content unreachable at zoom or a short viewport.
+- `MEDIUM` — reduced motion keeps parallax, scrubbed travel or long pinning;
+  meaning depends on an exact progress fraction; no skip-story or anchors;
+  automatic movement longer than five seconds without pause; every step is
+  announced, or focus moves on scroll.
+- `LOW` — pacing, a heavier driver than the beat needs, transition polish.
+  `full` mode only.
+
+Output follows the shared review contract in `AGENTS.md`:
+
+1. **Findings** — `Severity | Location | Before | After | Why`, where Location
+   is the beat id or selector. Cap 15, never pad.
+2. **Considered but Rejected** — 2–5 effects inspected and kept, with the reason.
+3. **Verification** — which reading modes were actually run. Mark separately
+   the checks an agent cannot perform faithfully: fast bidirectional
+   scrolling, touch inertia, and comfort under motion need a person. They are
+   **Not verified** unless one reported them.
+4. **Verdict** — exactly one of `Block`, `Needs changes`, `Approve`.
+
+Under `humane:review`, emit only the findings and let its format win.
 
 ## What this skill does not own
 

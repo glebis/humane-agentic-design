@@ -68,7 +68,7 @@ questions to investigate; they do not replace research with real people.
 
 ## Install and host support
 
-The repository contains the consolidated **v0.27.0** package. A local checkout
+The repository contains the consolidated **v0.28.0** package. A local checkout
 does not update installed copies or publish a release.
 
 ### pi

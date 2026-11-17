@@ -174,7 +174,8 @@ memory or claims holistic coverage it did not have.
 ## The shared review contract
 
 Every skill that reviews rather than produces (`layout-rules`,
-`nielsen-heuristics`, `ux-writing`, `typography`, `walkthrough`) ends with the same shape, so
+`nielsen-heuristics`, `ux-writing`, `typography`, `walkthrough`, and the review
+modes of `semantic-micro-interactions` and `narrative-scrollytelling`) ends with the same shape, so
 `review` can consolidate them. When `review` orchestrates, the domain skills hand
 it findings and let its format, severity scale, cap, and verdict win:
 

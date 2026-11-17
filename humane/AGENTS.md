@@ -8,22 +8,30 @@ repository root unless a command changes directory.
 
 ## What this repository is
 
-`humane` — a design *method* cycle packaged as a Claude Code plugin and its own
-single-entry marketplace, portable to other agents. It covers the work around an
+`humane` — a design *method* cycle packaged as two Claude Code plugins in one
+marketplace, portable to other agents: `humane` (17 core skills) and
+`humane-craft` (4 brand and asset skills, which require the core). It covers the work around an
 interface: what to build (`jtbd`), for whom (`persona-review`,
 `respondent-panel`), under which system (`design-tokens`) and constraints
 (`layout-rules`), in which words (`ux-writing`), audited (`nielsen-heuristics`)
 and expressed as transformation hypotheses (`before-after`). English/Russian
 text mechanics (`typography`), bounded feedback (`semantic-micro-interactions`),
-scroll narratives (`narrative-scrollytelling`), and optional audio (`sound-effects`)
-complete the 21-skill package. Ring 2 (`brandkit`, `brand-illustrate`) handles
-visual identity. `design-frameworks` is a separate adapter layer: it fits an
+and scroll narratives (`narrative-scrollytelling`) complete the core.
+`humane-craft` holds identity (`brandkit`), asset production (`brand-illustrate`),
+typeface selection (`type-specimen`), and optional audio (`sound-effects`). It is
+the only plugin that calls paid generators. `design-frameworks` is a separate adapter layer: it fits an
 already-decided implementation to an existing design system without becoming a
 method step or a review domain.
 
-Skills live in `humane/skills/<name>/SKILL.md`; the bundled agent is
-`humane/agents/synthetic-respondent.md`. Bump `version` in
-`humane/.claude-plugin/plugin.json` when plugin users should receive an update,
+Core skills live in `humane/skills/<name>/SKILL.md`, craft skills in
+`humane-craft/skills/<name>/SKILL.md`; the bundled agent is
+`humane/agents/synthetic-respondent.md`. This guide and its ownership table
+cover both plugins. Skill names are unique across them. A handoff or accept
+entry that crosses plugins carries `plugin: <name>`, and graph tests enforce it.
+Invoke craft skills as `humane-craft:<skill>`. The two plugins release in
+lockstep. Bump `version` in `humane/.claude-plugin/plugin.json`,
+`humane-craft/.claude-plugin/plugin.json`, both marketplace entries, and
+`package.json` together when plugin users should receive an update,
 and add the entry to `CHANGELOG.md` in the same commit — its "How to write an
 entry" section owns the format (capability heading, numbered steps, `### Fixed`
 lists, and what never gets documented).
@@ -208,9 +216,9 @@ under the ceiling, and no `/skill` invocations for skills that ship as
 ```bash
 python3 -m pytest tests/ -v
 
-cd humane/skills/type-specimen && PYTHONPATH=scripts python3 -m pytest tests/ -v
+cd humane-craft/skills/type-specimen && PYTHONPATH=scripts python3 -m pytest tests/ -v
 cd humane/skills/design-tokens && PYTHONPATH=scripts python3 -m pytest tests/ -v
-cd humane/skills/brand-illustrate && python3 -m unittest discover -s tests -v
+cd humane-craft/skills/brand-illustrate && python3 -m unittest discover -s tests -v
 cd humane/skills/jtbd && python3 -m pytest tests/ -v
 ```
 
@@ -230,6 +238,7 @@ After committing a release, build the installable archive from committed source:
 
 ```bash
 python3 scripts/package_release.py --ref HEAD --out-dir /tmp/humane-release
+python3 scripts/package_release.py --ref HEAD --out-dir /tmp/humane-release --plugin humane-craft
 ```
 
 The archive contains only the tracked plugin tree, with its manifest and skills

@@ -1,9 +1,9 @@
 """Image-backend discovery shared by brand-illustrate, brandkit and design-tokens.
 
 VENDORED: identical copies live in
-  brand-illustrate/scripts/image_backend.py
-  brandkit/scripts/image_backend.py
-  design-tokens/scripts/dtokens/image_backend.py
+  humane-craft/skills/brand-illustrate/scripts/image_backend.py
+  humane-craft/skills/brandkit/scripts/image_backend.py
+  humane/skills/design-tokens/scripts/dtokens/image_backend.py
 Skills install independently, so none may import another's code. Edit one
 copy, then copy it over the other two; tests/test_image_backend_vendored.py
 fails the build while they differ.

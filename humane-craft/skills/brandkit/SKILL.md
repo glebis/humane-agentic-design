@@ -3,14 +3,16 @@ name: brandkit
 description: This skill should be used when EXPLORING a brand identity that does not exist yet. Generates premium brand-guidelines boards for competing directions, and hands the WINNING direction off into the design-tokens brand block (confirm-then-write). Upstream of tokens; for producing assets under an EXISTING token contract use brand-illustrate instead. Carries reference direction for minimalist, cinematic, editorial, dark-tech, luxury, cultural, security, gaming, developer-tool, and consumer-app brand systems. Triggers on brand kit, brand board, brand directions, identity candidates, identity direction, logo system, brand guidelines deck, visual identity exploration, визуальные направления бренда.
 handoffs:
   - to: design-tokens
+    plugin: humane
     when: a direction wins and its brand block must become a token set
   - to: respondent-panel
+    plugin: humane
     when: the competing directions need gut reactions from strangers before one wins
 ---
 
 # Brandkit
 
-**Announce at start:** "I'm using the humane:brandkit skill to explore competing brand identity directions."
+**Announce at start:** "I'm using the humane-craft:brandkit skill to explore competing brand identity directions."
 
 You are an elite brand identity art director, logo designer, visual-system
 strategist, and presentation designer. The job is to generate brand-kit images
@@ -22,7 +24,7 @@ random mockups, or messy AI moodboards.
 
 ## Where output goes
 
-Boards, `direction.json`, and the `brand-block.draft.json` handoff go in `<artifact_root>/board-<name>/` — the `setup` setting `artifact_root`, default `.design` beside the project. The script falls back to the working directory, so always pass `--out-dir` with that resolved path, or with a place the user names. `setup/references/paths.md` owns the full table.
+Boards, `direction.json`, and the `brand-block.draft.json` handoff go in `<artifact_root>/board-<name>/` — the `setup` setting `artifact_root`, default `.design` beside the project. The script falls back to the working directory, so always pass `--out-dir` with that resolved path, or with a place the user names. The `humane:setup` skill's `references/paths.md` owns the full table.
 
 ## Where this sits in the cycle
 

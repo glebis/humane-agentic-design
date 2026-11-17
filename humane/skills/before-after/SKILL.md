@@ -1,12 +1,13 @@
 ---
 name: before-after
-description: State the felt transformation a product, lecture, or offer claims to create as a Before/After hypothesis grid, with every cell traced to corpus evidence or marked as having none. Chainable from humane:jtbd output; uses empathy mapping and first-person voice. Hands page and slide copy to humane:ux-writing and visual cards to humane:brand-illustrate. Use when the user wants to articulate the transformation their product creates, or chain a JTBD interview into a transformation claim. Triggers on before/after grid, transformation grid, "what's the transformation", transformation hypothesis, chain from JTBD.
+description: State the felt transformation a product, lecture, or offer claims to create as a Before/After hypothesis grid, with every cell traced to corpus evidence or marked as having none. Chainable from humane:jtbd output; uses empathy mapping and first-person voice. Hands page and slide copy to humane:ux-writing and visual cards to humane-craft:brand-illustrate. Use when the user wants to articulate the transformation their product creates, or chain a JTBD interview into a transformation claim. Triggers on before/after grid, transformation grid, "what's the transformation", transformation hypothesis, chain from JTBD.
 handoffs:
   - to: jtbd
     when: the transformation claim has no evidence behind it in the corpus
   - to: ux-writing
     when: grid cells are about to become landing-page, slide, or messaging copy
   - to: brand-illustrate
+    plugin: humane-craft
     when: the user wants a visual card and a token set exists to render it under
   - to: design-tokens
     when: the user wants a visual card but no token set exists to render it under
@@ -178,7 +179,7 @@ When standalone: save to `<corpus_root>/<slug>/` (ask user for slug if not obvio
 ## Visual card
 
 This skill does not generate images or choose colors. If the user wants a
-visual card and a token set exists, hand off to `humane:brand-illustrate`. Pass
+visual card and a token set exists, hand off to `humane-craft:brand-illustrate`. Pass
 the 4–5 rows with the strongest evidence, the shortest quote from each cell, and
 an icon concept per row (for example, padlock to open door for lock-in, fog to
 map for a knowledge gap). The palette, type, and image backend come from the
@@ -194,7 +195,7 @@ The grid is raw material, not shipped copy. Each row is a candidate for:
   customer's voice. Hand them to `humane:ux-writing`, which owns every string
   that ships, with each row's source attached. A row marked `no evidence` goes
   over with that label.
-- **Visual cards** — through `humane:brand-illustrate`, as above.
+- **Visual cards** — through `humane-craft:brand-illustrate`, as above.
 - **Sales conversations** — "Right now you're [BEFORE]. After this, you'll
   [AFTER]." This still stands on the evidence column.
 

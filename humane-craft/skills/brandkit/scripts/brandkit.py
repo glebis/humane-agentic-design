@@ -152,7 +152,12 @@ def write_brand_block(token_path, direction, out_dir=None):
 def _dtokens_cli():
     """Locate the sibling design-tokens CLI. Plugin-relative first (portable),
     then the personal install. Returns a path string or None."""
+    # design-tokens ships in the core `humane` plugin, beside this one: side by
+    # side in a checkout, as <name>/<version>/ in an installed plugin cache.
     candidates = [
+        _PLUGIN_ROOT.parent / "humane" / "skills" / "design-tokens" / "scripts" / "tokens",
+        *sorted(_PLUGIN_ROOT.parent.parent.glob("humane/*/skills/design-tokens/scripts/tokens"),
+                reverse=True),
         _PLUGIN_ROOT / "skills" / "design-tokens" / "scripts" / "tokens",
         pathlib.Path("~/.claude/skills/design-tokens/scripts/tokens").expanduser(),
     ]

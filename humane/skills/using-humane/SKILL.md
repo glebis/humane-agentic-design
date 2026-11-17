@@ -63,15 +63,15 @@ reaches one, rather than improvising it.
 | "what should I build", "what are people hiring this for" | `humane:jtbd` | a review skill; there is nothing to review yet |
 | "mock this up", "show me the flow", "wireframe this" | `humane:prototype` | `humane:design-tokens` — the structure is not settled yet |
 | "implement this with Astryx", "fit this to our design system" | `humane:design-frameworks` | `humane:prototype` — use the adapter after the product decision is settled enough to fit |
-| "we need a brand / an identity" | `humane:brandkit` | `humane:design-tokens` — the tokens do not exist yet |
+| "we need a brand / an identity" | `humane-craft:brandkit` | `humane:design-tokens` — the tokens do not exist yet |
 | "set up tokens", "compile to CSS", "check contrast" | `humane:design-tokens` | `humane:layout-rules`, which only flags the pair |
-| "pick a font", "does this font have Cyrillic" | `humane:type-specimen` | `humane:design-tokens`, until a family is chosen |
-| "generate on-brand images" | `humane:brand-illustrate` | `humane:brandkit`, which explores rather than produces |
+| "pick a font", "does this font have Cyrillic" | `humane-craft:type-specimen` | `humane:design-tokens`, until a family is chosen |
+| "generate on-brand images" | `humane-craft:brand-illustrate` | `humane-craft:brandkit`, which explores rather than produces |
 | "what should this button say", "rewrite this error" | `humane:ux-writing` | — |
 | "polish this text", "fix typography", "add nonbreaking spaces" | `humane:typography` | `humane:ux-writing` if the wording itself is still open |
-| "add meaningful feedback", "design this micro-interaction", "make this state change satisfying" | `humane:semantic-micro-interactions` | `humane:sound-effects`, which owns audio assets rather than the interaction meaning |
+| "add meaningful feedback", "design this micro-interaction", "make this state change satisfying" | `humane:semantic-micro-interactions` | `humane-craft:sound-effects`, which owns audio assets rather than the interaction meaning |
 | "turn these ideas into a scroll story", "build a scrollytelling sequence" | `humane:narrative-scrollytelling` | `humane:semantic-micro-interactions`, which owns bounded component feedback rather than narrative order |
-| "generate UI sounds", "make a feedback sound palette" | `humane:sound-effects` | `humane:semantic-micro-interactions` when the state-change meaning is still open |
+| "generate UI sounds", "make a feedback sound palette" | `humane-craft:sound-effects` | `humane:semantic-micro-interactions` when the state-change meaning is still open |
 | "how does this land", "test this tagline" | `humane:respondent-panel` | `humane:persona-review` — strangers, not experts |
 | "review this PRD as an engineer / investor" | `humane:persona-review` | `humane:respondent-panel` — experts, not strangers |
 | "review this UI", "check this dashboard", "usability audit", "audit this screen" | `humane:review` | a single domain skill — `review` picks the domains and marks what it cannot cover |

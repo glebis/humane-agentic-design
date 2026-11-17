@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "package.json"
 PLUGIN = ROOT / "humane" / ".claude-plugin" / "plugin.json"
-SKILLS_DIR = ROOT / "humane" / "skills"
+SKILLS_DIRS = [ROOT / "humane" / "skills", ROOT / "humane-craft" / "skills"]
 AGENTS_DIR = ROOT / "humane" / "agents"
 
 
@@ -68,14 +68,17 @@ class TestPiManifest(unittest.TestCase):
         declared = set()
         for entry in self.manifest["pi"]["skills"]:
             declared |= set(discover_skills((ROOT / entry).resolve()))
-        self.assertEqual(declared, set(discover_skills(SKILLS_DIR)))
+        shipped = set()
+        for directory in SKILLS_DIRS:
+            shipped |= set(discover_skills(directory))
+        self.assertEqual(declared, shipped)
 
     def test_every_packaged_skill_is_reachable(self):
         """A path that misses one skill silently ships a smaller package."""
         declared = set()
         for entry in self.manifest["pi"]["skills"]:
             declared |= set(discover_skills((ROOT / entry).resolve()))
-        self.assertEqual(len(declared), 21, f"expected 21 skills, the manifest reaches {len(declared)}")
+        self.assertEqual(len(declared), 21, f"expected 21 skills (17 core + 4 craft), the manifest reaches {len(declared)}")
 
     def test_declared_agent_path_exists_and_holds_the_agent(self):
         """pi-subagents reads `pi.subagents.agents`; misspelling it ships no agent."""

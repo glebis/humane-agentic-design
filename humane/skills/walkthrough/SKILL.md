@@ -19,6 +19,7 @@ accepts:
   - from: nielsen-heuristics
   - from: prototype
   - from: sound-effects
+    plugin: humane-craft
   - from: semantic-micro-interactions
   - from: narrative-scrollytelling
 ---

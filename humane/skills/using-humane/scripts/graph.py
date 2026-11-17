@@ -23,6 +23,37 @@ from pathlib import Path
 
 # scripts/ -> using-humane/ -> skills/
 SKILLS_DIR = Path(__file__).resolve().parent.parent.parent
+PLUGIN_ROOT = SKILLS_DIR.parent
+# humane ships as two plugins: `humane` (core) and `humane-craft`. A handoff to
+# a skill in the other plugin carries `plugin: <name>` in its entry. These are
+# the places the other plugin may sit beside this one: a repo checkout keeps
+# both side by side; an installed plugin cache keeps <name>/<version>/.
+SIBLING_PLUGINS = ("humane", "humane-craft")
+
+
+def package_name(root):
+    try:
+        import json
+        return json.loads((root / ".claude-plugin" / "plugin.json").read_text())["name"]
+    except (OSError, ValueError, KeyError):
+        return root.name
+
+
+def skill_dirs():
+    """This plugin's skills dir first, then any sibling humane plugin found."""
+    dirs = [(package_name(PLUGIN_ROOT), SKILLS_DIR)]
+    seen = {dirs[0][0]}
+    for name in SIBLING_PLUGINS:
+        if name in seen:
+            continue
+        candidates = [PLUGIN_ROOT.parent / name / "skills"]
+        candidates += sorted(PLUGIN_ROOT.parent.parent.glob(f"{name}/*/skills"), reverse=True)
+        for c in candidates:
+            if c.is_dir():
+                dirs.append((name, c))
+                seen.add(name)
+                break
+    return dirs
 
 
 def parse_skill(path):
@@ -41,6 +72,7 @@ def parse_skill(path):
         "handoffs": [],
         "accepts": [],
         "orchestrates": [],
+        "plugins": {},  # target skill -> plugin, for cross-plugin handoffs
     }
     section = None
     for line in match.group(1).splitlines():
@@ -62,6 +94,9 @@ def parse_skill(path):
             when = re.match(r"^\s*when:\s*(.+?)\s*$", line)
             if when and skill["handoffs"]:
                 skill["handoffs"][-1][1] = when.group(1).strip('"')
+            plugin = re.match(r"^\s*plugin:\s*(.+?)\s*$", line)
+            if plugin and skill["handoffs"]:
+                skill["plugins"][skill["handoffs"][-1][0]] = plugin.group(1)
         elif section == "accepts":
             src = re.match(r"^\s*-\s*from:\s*(.+?)\s*$", line)
             if src:
@@ -76,11 +111,21 @@ def parse_skill(path):
 
 def load():
     skills = {}
-    for path in sorted(SKILLS_DIR.glob("*/SKILL.md")):
-        parsed = parse_skill(path)
-        if parsed:
-            skills[parsed["name"]] = parsed
+    for package, directory in skill_dirs():
+        for path in sorted(directory.glob("*/SKILL.md")):
+            parsed = parse_skill(path)
+            if parsed and parsed["name"] not in skills:
+                parsed["package"] = package
+                skills[parsed["name"]] = parsed
     return skills
+
+
+def q(name, skills, via=None):
+    """`plugin:skill`, noting when the other plugin is not installed here."""
+    if name in skills:
+        return f"{skills[name]['package']}:{name}"
+    plugin = (via or {}).get(name, "humane")
+    return f"{plugin}:{name} (separate plugin, not installed here — the route ends unless it is)"
 
 
 def unknown(name, skills):
@@ -93,16 +138,16 @@ def show_from(name, skills):
         return unknown(name, skills)
     skill = skills[name]
     if skill["orchestrates"]:
-        print(f"`humane:{name}` orchestrates (calls, and consolidates the findings of):")
+        print(f"`{q(name, skills)}` orchestrates (calls, and consolidates the findings of):")
         for target in skill["orchestrates"]:
-            print(f"  humane:{target}")
+            print(f"  {q(target, skills)}")
         print()
     if not skill["handoffs"]:
-        print(f"`humane:{name}` declares no handoffs — it is a terminal step.")
+        print(f"`{q(name, skills)}` declares no handoffs — it is a terminal step.")
         return 0
-    print(f"After `humane:{name}`, hand off to:")
+    print(f"After `{q(name, skills)}`, hand off to:")
     for target, when in skill["handoffs"]:
-        print(f"  humane:{target}")
+        print(f"  {q(target, skills, skill['plugins'])}")
         print(f"      when {when}")
     return 0
 
@@ -118,14 +163,14 @@ def show_to(name, skills):
     ]
     callers = [other for other, s in skills.items() if name in s["orchestrates"]]
     if callers:
-        print(f"`humane:{name}` is orchestrated by: {', '.join('humane:' + c for c in callers)}")
+        print(f"`{q(name, skills)}` is orchestrated by: {', '.join(q(c, skills) for c in callers)}")
         print()
     if not inbound:
-        print(f"Nothing hands into `humane:{name}` — it is an entry point.")
+        print(f"Nothing hands into `{q(name, skills)}` — it is an entry point.")
         return 0
-    print(f"Hands into `humane:{name}`:")
+    print(f"Hands into `{q(name, skills)}`:")
     for other, when in sorted(inbound):
-        print(f"  humane:{other}")
+        print(f"  {q(other, skills)}")
         print(f"      when {when}")
     return 0
 
@@ -135,11 +180,11 @@ def show_all(skills):
         skill = skills[name]
         if not (skill["handoffs"] or skill["orchestrates"]):
             continue
-        print(f"humane:{name}")
+        print(q(name, skills))
         for target in skill["orchestrates"]:
-            print(f"  calls    humane:{target}")
+            print(f"  calls    {q(target, skills)}")
         for target, when in skill["handoffs"]:
-            print(f"  hands to humane:{target} — when {when}")
+            print(f"  hands to {q(target, skills, skill['plugins'])} — when {when}")
         print()
     # The router reads the graph; it is not a step in it, so it is not a
     # skill anyone is missing a route to.

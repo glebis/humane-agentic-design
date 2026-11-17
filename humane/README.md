@@ -1,18 +1,19 @@
-# Humane — 21 design-method skills
+# Humane — 17 design-method skills
 
-This directory is the complete plugin package. It contains the Claude plugin
-manifest, 21 skills with their helpers and references, the optional Claude
-synthetic-respondent agent, and the shared [agent guide](AGENTS.md).
+This directory is the core plugin package. It contains the Claude plugin
+manifest, 17 skills with their helpers and references, the optional Claude
+synthetic-respondent agent, and the shared [agent guide](AGENTS.md). Brand and
+asset skills (`brandkit`, `brand-illustrate`, `type-specimen`, `sound-effects`)
+ship separately as [`humane-craft`](../humane-craft/README.md).
 
 ## Choose the work you need
 
 - **Orient:** start every task with `using-humane`. It routes the task to a
   skill or one of six named flows. Run `setup` when something is missing.
 - **Frame and explore:** `jtbd`, `prototype`, `persona-review`, `respondent-panel`.
-- **Set the system:** `design-tokens`, `type-specimen`, `brandkit`, `brand-illustrate`.
+- **Set the system:** `design-tokens` (typeface, identity and assets: `humane-craft`).
 - **Make and refine:** `design-frameworks`, `layout-rules`, `ux-writing`,
-  `typography`, `semantic-micro-interactions`, `narrative-scrollytelling`,
-  `sound-effects`.
+  `typography`, `semantic-micro-interactions`, `narrative-scrollytelling`.
 - **Inspect and express:** `nielsen-heuristics`, `walkthrough`, `review`,
   `before-after`.
 
@@ -24,7 +25,7 @@ an automatically executed checklist.
 `ux-writing` owns wording; `typography` owns English/Russian mechanics.
 `narrative-scrollytelling` owns story order and scroll mapping;
 `semantic-micro-interactions` owns bounded state feedback. Optional sound hooks
-hand to `sound-effects`. `design-frameworks` adapts a settled decision to a
+hand to `humane-craft:sound-effects`. `design-frameworks` adapts a settled decision to a
 native system and keeps framework compliance separate from product review.
 
 `review` consolidates its domain passes, including typography where applicable,

@@ -25,7 +25,7 @@ Run:  python3 -m pytest tests/ -v
 import re
 import unittest
 
-from test_skill_frontmatter import parse_frontmatter, skill_files
+from test_skill_frontmatter import parse_frontmatter, plugin_of, skill_files
 
 # Skills a person may start at with nothing upstream. Every other skill must be
 # reachable through a declared handoff or an `orchestrates:` call, or it only
@@ -56,9 +56,8 @@ SKILL_TICK = re.compile(r"`(?:humane:)?([a-z][a-z0-9-]*)`")
 
 
 def body_of(name):
-    from test_skill_frontmatter import SKILLS_DIR
-
-    text = (SKILLS_DIR / name / "SKILL.md").read_text(encoding="utf-8")
+    path = next(p for p in skill_files() if p.parent.name == name)
+    text = path.read_text(encoding="utf-8")
     body = text.split("\n---\n", 1)[-1]
     return re.sub(r"```.*?```", "", body, flags=re.S)
 
@@ -81,8 +80,16 @@ def prose_routes(name):
 
 
 def graph():
-    """Return {skill_name: frontmatter} for every skill in the plugin."""
-    return {path.parent.name: parse_frontmatter(path) for path in skill_files()}
+    """Return {skill_name: frontmatter} for every skill in both plugins.
+
+    Each entry also carries `_plugin` and `_path`, set here, not in the file."""
+    out = {}
+    for path in skill_files():
+        data = parse_frontmatter(path)
+        data["_plugin"] = plugin_of(path)
+        data["_path"] = path
+        out[path.parent.name] = data
+    return out
 
 
 def edges(data):
@@ -268,6 +275,31 @@ class TestSkillGraph(unittest.TestCase):
                         f"`{name}` routes work to `{target}` in its prose but no "
                         f"edge connects them. Declare it in frontmatter.\n  {sentence[:160]}",
                     )
+
+    def test_cross_plugin_routes_name_the_other_plugin(self):
+        # A route into humane-craft only works when that plugin is installed.
+        # The `plugin:` key is what lets graph.py say so instead of pointing at
+        # a skill the user does not have.
+        for name, data in self.skills.items():
+            entries = [("to", e) for e in data.get("handoffs") or []]
+            entries += [("from", e) for e in data.get("accepts") or []]
+            for key, entry in entries:
+                other = entry.get(key)
+                if other not in self.skills:
+                    continue
+                theirs = self.skills[other]["_plugin"]
+                with self.subTest(edge=f"{name} {key} {other}"):
+                    if theirs == data["_plugin"]:
+                        self.assertNotIn(
+                            "plugin", entry,
+                            f"{name}: `{other}` ships in the same plugin; drop `plugin:`",
+                        )
+                    else:
+                        self.assertEqual(
+                            entry.get("plugin"), theirs,
+                            f"{name}: `{other}` ships in `{theirs}`; add `plugin: {theirs}` "
+                            "to this entry",
+                        )
 
     def test_handoffs_are_not_duplicated(self):
         for name, data in self.skills.items():

@@ -3,15 +3,19 @@ name: design-tokens
 description: Sets up, validates, resolves, and exports design tokens per the DTCG (Design Tokens Community Group) Format Module 2025.10 standard, and owns all colour contrast measurement and remediation — every text/background pair on both APCA Lc and the WCAG ratio via `tokens contrast`, with a fix that moves OKLCH lightness only. Use when the user wants to define a design token set globally or per project, compile tokens to CSS variables, layer a project's tokens over a global brand base, check whether a palette is readable, or produce an on-brand context file for other generation skills. Triggers on "set up design tokens", "create a token set", "compile tokens to CSS", "design system variables", "brand tokens", "check contrast", "WCAG", "APCA", "is this text readable", "contrast audit", "проверь контраст".
 handoffs:
   - to: brand-illustrate
+    plugin: humane-craft
     when: a token set exists and assets must be produced under it
   - to: semantic-micro-interactions
     when: a token set exists and meaningful interface state changes need a bounded feedback contract under it
   - to: sound-effects
+    plugin: humane-craft
     when: an interface needs a coherent sound palette that follows the established material vocabulary
 accepts:
   - from: brandkit
+    plugin: humane-craft
   - from: layout-rules
   - from: type-specimen
+    plugin: humane-craft
   - from: walkthrough
   - from: prototype
   - from: before-after
@@ -185,7 +189,7 @@ Four outputs beyond the token set itself. The procedures are in
 | --- | --- | --- |
 | See the tokens rendered | `tokens serve` (default for previews) | Served on localhost, not opened as a `file://` page |
 | Start from a live site | fetch or compute the CSS, then `tokens import <css>` | Extracted values are hand-curated into roles and validated before they count as a token set |
-| Feed an image generator | `tokens prompt` / `tokens generate` | Generation discovers backends through the vendored `image_backend.py`; asset batches belong to `humane:brand-illustrate` |
+| Feed an image generator | `tokens prompt` / `tokens generate` | Generation discovers backends through the vendored `image_backend.py`; asset batches belong to `humane-craft:brand-illustrate` |
 | Hand the system to agents | `tokens design-md` | A compiled render of the token set, regenerated rather than hand-edited |
 
 ## Storage convention

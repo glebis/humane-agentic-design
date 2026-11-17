@@ -10,11 +10,11 @@ Run:  python3 -m pytest tests/ -v
 
 import unittest
 
-from test_skill_frontmatter import SKILLS_DIR
+from test_skill_frontmatter import CRAFT_SKILLS_DIR, ROOT, SKILLS_DIR
 
 COPIES = [
-    SKILLS_DIR / "brand-illustrate" / "scripts" / "image_backend.py",
-    SKILLS_DIR / "brandkit" / "scripts" / "image_backend.py",
+    CRAFT_SKILLS_DIR / "brand-illustrate" / "scripts" / "image_backend.py",
+    CRAFT_SKILLS_DIR / "brandkit" / "scripts" / "image_backend.py",
     SKILLS_DIR / "design-tokens" / "scripts" / "dtokens" / "image_backend.py",
 ]
 
@@ -22,13 +22,13 @@ COPIES = [
 class TestVendoredImageBackend(unittest.TestCase):
     def test_every_copy_exists(self):
         for path in COPIES:
-            with self.subTest(copy=str(path.relative_to(SKILLS_DIR))):
+            with self.subTest(copy=str(path.relative_to(ROOT))):
                 self.assertTrue(path.is_file(), f"missing vendored copy: {path}")
 
     def test_copies_are_identical(self):
         reference = COPIES[0].read_bytes()
         for path in COPIES[1:]:
-            with self.subTest(copy=str(path.relative_to(SKILLS_DIR))):
+            with self.subTest(copy=str(path.relative_to(ROOT))):
                 self.assertEqual(
                     path.read_bytes(),
                     reference,
@@ -40,8 +40,8 @@ class TestVendoredImageBackend(unittest.TestCase):
     def test_no_other_discovery_table_survives(self):
         # The old per-skill tables hard-coded ~/.claude/skills paths, which
         # made generation Claude-only and ignored the `image_backend` setting.
-        for path in (SKILLS_DIR / "brandkit" / "scripts" / "brandkit.py",
-                     SKILLS_DIR / "brand-illustrate" / "scripts" / "illustrate.py"):
+        for path in (CRAFT_SKILLS_DIR / "brandkit" / "scripts" / "brandkit.py",
+                     CRAFT_SKILLS_DIR / "brand-illustrate" / "scripts" / "illustrate.py"):
             with self.subTest(file=path.name):
                 self.assertNotIn("_BACKEND_CANDIDATES", path.read_text(encoding="utf-8"))
 

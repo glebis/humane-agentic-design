@@ -3,12 +3,14 @@ name: brand-illustrate
 description: Turn design tokens into a coherent, on-brand illustration set through a short step-by-step questionnaire, then generate with whichever image backend is installed (gpt-image-2 / nano-banana). Assembles the prompt scaffold from the token palette + brand block, merges layout-rules de-slop negatives, requests platform preset sizes, saves a reusable recipe, and opens a contact sheet for a person to look at. Use when a project already has a token set and needs images that match it, or when an earlier batch should be re-run from its saved recipe. Triggers on brand illustrations, on-brand images, illustration set, generate images matching my brand, illustrate this section on-brand, contact sheet.
 accepts:
   - from: design-tokens
+    plugin: humane
   - from: before-after
+    plugin: humane
 ---
 
 # brand-illustrate
 
-**Announce at start:** "I'm using the humane:brand-illustrate skill to generate an on-brand illustration set from existing tokens."
+**Announce at start:** "I'm using the humane-craft:brand-illustrate skill to generate an on-brand illustration set from existing tokens."
 
 Ring-2 humane skill. It reads the on-brand contract a `design-tokens` set already
 carries (palette with roles, fonts, shape, and the `$extensions` brand block) and
@@ -45,7 +47,7 @@ searched — use it before concluding anything is missing.
 
 ## Where output goes
 
-A batch — images, `prompts.md`, `metadata.json`, the contact sheet, and the saved recipe — goes in `<artifact_root>/illustration-<batch>/` — the `setup` setting `artifact_root`, default `.design` beside the project. The script's own `--out-dir` default is the working directory, so always pass `--out-dir` with that resolved path, or with a place the user names. `setup/references/paths.md` owns the full table.
+A batch — images, `prompts.md`, `metadata.json`, the contact sheet, and the saved recipe — goes in `<artifact_root>/illustration-<batch>/` — the `setup` setting `artifact_root`, default `.design` beside the project. The script's own `--out-dir` default is the working directory, so always pass `--out-dir` with that resolved path, or with a place the user names. The `humane:setup` skill's `references/paths.md` owns the full table.
 
 ## What you need first
 

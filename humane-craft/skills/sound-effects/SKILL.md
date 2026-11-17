@@ -3,15 +3,18 @@ name: sound-effects
 description: Generate a small, coherent sound palette for interface moments through interchangeable provider adapters, beginning with ElevenLabs Sound Effects, then hand it to a walkthrough to check that the cues clarify rather than distract. Use when a product needs interaction sounds, feedback cues, micro-sound design, or a retro-futuristic audio layer. Triggers on sound effects, UI sounds, interaction audio, micro sounds, click sound, swipe sound, drag sound, ElevenLabs sound effects, audio feedback, retro-futuristic sound.
 accepts:
   - from: design-tokens
+    plugin: humane
   - from: semantic-micro-interactions
+    plugin: humane
 handoffs:
   - to: walkthrough
+    plugin: humane
     when: generated sound cues have been wired into an operable interface and need checking in context
 ---
 
 # Sound Effects
 
-**Announce at start:** "I'm using the humane:sound-effects skill to make a small, coherent sound palette for this interface."
+**Announce at start:** "I'm using the humane-craft:sound-effects skill to make a small, coherent sound palette for this interface."
 
 Sound is feedback, not wallpaper. Generate a short cue only when it acknowledges
 a change that the interface needs to make felt: a panel catching after a drag,
@@ -50,7 +53,7 @@ the skill's UI rules, prompt palette, generated files, or review handoff.
 The ElevenLabs adapter calls `POST /v1/sound-generation` with
 `ELEVENLABS_API_KEY`. The key belongs in the project's approved secret manager
 or local environment, never in `humane.json`, a prompt, source code, or a
-committed `.env` file. Read `setup/references/secrets.md` when setting up or
+committed `.env` file. Read the `humane:setup` skill's `references/secrets.md` when setting up or
 changing secret access.
 
 ```bash

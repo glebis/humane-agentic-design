@@ -199,27 +199,8 @@ teaching moment, replace it with the plain word.
 
 ## Common Mistakes
 
-| Mistake | Fix |
-| --- | --- |
-| Copy written before reading the corpus | Read `jtbd.json`; let the anxiety force shape the confirmation |
-| Invented vocabulary where the corpus has a real word | Take the noun from `evidence.quotes[]` and cite the id |
-| `OK` / `Yes` confirming a destructive action | Repeat the consequence: `Delete project` |
-| `Submit` on a form | Name what it does: `Create account`, `Send request` |
-| "Oops! Something went wrong." | Say what to do, next to the field that failed |
-| "We're having trouble…" | Direct status and next step: "Unable to load content" |
-| Error that only fires because the interaction is wrong | Report the interaction as the defect; don't reword it |
-| "No data." as the whole empty state | Orient, show the exact next action, note what still works |
-| Placeholder doing the label's job | Visible label; placeholder shows the format |
-| "Don't send read receipts" toggle | Label the ON state |
-| "Click here" / three bare "Learn more" links | Describe each destination |
-| "Continue" on step 2, "Next" on step 3 | One flow vocabulary throughout |
-| "Save Changes" beside "Discard changes" | One capitalization policy per element type |
-| `"You have " + n + " messages"` | Full templated string with pluralization |
-| A locale added "later" | Key parity from the first commit |
-| Quote translated along with the chrome | Chrome translates; captured evidence does not |
-| "Powerful", "seamless", "effortless" in a settings screen | Delete the adjective; describe the behavior |
-| Summary line restating the metrics above it | Add a conclusion or delete the line |
-| Entity named in prose but not linked | Link it to its detail view |
+The before/after table of frequent mistakes, each mapped to the principle it
+breaks, is in `references/patterns.md` under **Common Mistakes**.
 
 ## Step 2 — Test it on someone who has read none of this
 

@@ -33,6 +33,21 @@ What you can do with `humane` that you could not do before, newest first.
 
 ---
 
+## 0.28.0 — 2026-11-17
+
+### Review the motion in an interface, not just design it
+
+1. Ask `humane:semantic-micro-interactions` to "review this animation", or
+   `humane:narrative-scrollytelling` to "review this scroll story".
+2. The skill rebuilds the interaction map or story map from what it observes,
+   then checks it against its hard boundaries.
+3. You get the shared review shape: findings with severity, candidates it
+   considered and kept, what it verified, and one verdict.
+4. Audio, haptics, touch inertia and motion comfort are marked **Not verified**
+   unless a person reported them, because an agent cannot hear or feel them.
+5. `humane:review` now runs both as domains 7 and 8 whenever the interface has
+   interaction feedback or a scroll story, instead of marking them Not reviewed.
+
 ## 0.27.0 — 2026-11-17
 
 ### Start any task from one place, and follow a named flow

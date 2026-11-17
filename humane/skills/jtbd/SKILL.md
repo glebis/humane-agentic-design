@@ -3,7 +3,7 @@ name: jtbd
 description: Terminal-first JTBD engine for founders and product people. Interview fast, kill jargon, capture real switching forces (Push/Pull/Habit/Anxiety), score opportunities, and export structured artifacts (JSON + one-pager + messaging angles + GTM brief). Use when the user says "help me figure out what to build", "analyze these customer reviews", "what are people actually hiring this for", "I need messaging for my product", "turn this interview into insights", "what should I prioritize", or any variation of articulating what a project does, why it matters, who it's for, or converting interview/review/transcript signal into a decision-grade brief. Triggers on "describe my project", "JTBD", "jobs to be done", "switching forces", or "mine these reviews".
 handoffs:
   - to: ux-writing
-    when: the corpus is captured and product strings need grounding in it
+    when: the corpus is captured and product strings, or the messaging-angle seeds, need writing from it
   - to: before-after
     when: the job and its forces are captured and the felt transformation needs stating
   - to: walkthrough
@@ -322,7 +322,9 @@ only the report's headings — statements and quotes stay as captured.
    - `one-pager.md` — stakeholder-shareable summary (from `templates/one-pager.md`).
    - `messaging-angles.md` — copy angles derived from Switch forces (from `templates/messaging-angles.md`).
    - `gtm-brief.md` — positioning, channels, experiments (from `templates/gtm-brief.md`). Only generated when switch forces are fully captured (no `"unknown"` values).
-7. Report all paths.
+7. Report all paths. Say that `messaging-angles.md` and `gtm-brief.md` hold
+   copy **seeds**, not copy. Any line that will ship goes to `humane:ux-writing`,
+   which owns every user-facing string, with the angle's switch force attached.
 8. Offer the visual review: "Want to see it? `python3 scripts/graph.py <corpus_root>/<slug>` opens the graph — it also shows what's still thin." Add `--lang ru` when the session is in Russian. See **Graph Mode**.
 
 ## Downstream pipeline (superpowers integration)

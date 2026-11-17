@@ -14,6 +14,7 @@ handoffs:
     when: drafted prototype strings are about to outlive the prototype
 accepts:
   - from: jtbd
+  - from: review
 ---
 
 # Prototype

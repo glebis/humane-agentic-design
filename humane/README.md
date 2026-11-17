@@ -6,7 +6,8 @@ synthetic-respondent agent, and the shared [agent guide](AGENTS.md).
 
 ## Choose the work you need
 
-- **Orient:** `using-humane`, `setup`.
+- **Orient:** start every task with `using-humane`. It routes the task to a
+  skill or one of six named flows. Run `setup` when something is missing.
 - **Frame and explore:** `jtbd`, `prototype`, `persona-review`, `respondent-panel`.
 - **Set the system:** `design-tokens`, `type-specimen`, `brandkit`, `brand-illustrate`.
 - **Make and refine:** `design-frameworks`, `layout-rules`, `ux-writing`,
@@ -26,7 +27,7 @@ an automatically executed checklist.
 hand to `sound-effects`. `design-frameworks` adapts a settled decision to a
 native system and keeps framework compliance separate from product review.
 
-`review` consolidates six domain passes, including typography where applicable,
+`review` consolidates its domain passes, including typography where applicable,
 and reports missing coverage. Dedicated interaction/story design is not silently
 claimed as part of that review. `before-after` produces transformation hypotheses
 and messaging; improvement still needs observed evidence. Synthetic reactions

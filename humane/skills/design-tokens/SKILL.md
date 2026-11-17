@@ -14,6 +14,7 @@ accepts:
   - from: type-specimen
   - from: walkthrough
   - from: prototype
+  - from: before-after
 ---
 
 # Design Tokens

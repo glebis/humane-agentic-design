@@ -35,7 +35,7 @@ backticks and name only the handoff — never restate or override it.
 
 | Skill | Owns |
 | --- | --- |
-| `using-humane` | Routing only: which skill owns a task, and what the declared graph says comes next. Owns the graph *keys* (`handoffs`/`accepts`/`orchestrates`) and their reader, `scripts/graph.py`. Owns no method rules, and no edge — each skill declares its own. |
+| `using-humane` | Routing only: which skill owns a task, and what the declared graph says comes next. Owns the graph *keys* (`handoffs`/`accepts`/`orchestrates`) and their reader, `scripts/graph.py`, and the named flows in `references/flows.md`. Each flow step must run on a declared edge, enforced by `tests/test_flows.py`. Owns no method rules, and no edge — each skill declares its own. |
 | `setup` | Environment and configuration: the settings table, its resolution order, dependency checks, and the install commands for each gap. Owns no method rules. |
 | `jtbd` | The corpus: jobs, switch forces, ODI outcomes, evidence ledger, granularity and jargon gates. Every downstream claim cites it. |
 | `persona-review` | Expert stakeholder critique of a **document** that is meant to be studied |
@@ -118,6 +118,11 @@ Cross-boundary cases, resolved:
   anywhere else is a bug. What the mobile tier *finds* still routes to its
   owner: tap targets and horizontal scroll to `layout-rules`, contrast to
   `design-tokens`.
+- `brand-illustrate` owns image-backend discovery. `brandkit` and
+  `design-tokens generate` use the same logic through an identical vendored
+  `image_backend.py`, because skills install independently and cannot import one
+  another. Edit one copy, then copy it over the others;
+  `tests/test_image_backend_vendored.py` fails while they differ.
 - `review` never restates a rule. When it needs one, it names the owner. A rule
   written into `review` is a bug.
 - `using-humane` names the next skill; it never performs its work. It also never

@@ -33,29 +33,15 @@ import subprocess
 import sys
 
 BRAND_EXT_KEY = "community.design-tokens.brand"
-_IMAGE_BACKEND_ALIASES = {"gpt-image-2.5": "gpt-image-2"}
+# Backend discovery is shared with brand-illustrate and design-tokens through a
+# vendored, identical image_backend.py, so the `image_backend` setting, the
+# searched skill roots, and PATH executables resolve the same way everywhere.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import image_backend as _ib  # noqa: E402
+sys.path.pop(0)
 
-
-def _canonical_backend(name):
-    return _IMAGE_BACKEND_ALIASES.get(name, name)
-
-# Backend scripts live outside the plugin. Probe both the personal install and a
-# plugin-relative co-install; first hit wins. Mirrors brand-illustrate.
-_PLUGIN_ROOT = pathlib.Path(__file__).resolve().parents[3]  # .../humane
-_BACKEND_CANDIDATES = {
-    "gpt-image-2": [
-        pathlib.Path("~/.claude/skills/gpt-image-2/scripts/gpt_image_2.py").expanduser(),
-        _PLUGIN_ROOT / "skills" / "gpt-image-2" / "scripts" / "gpt_image_2.py",
-    ],
-    "gpt-image-2.5": [
-        pathlib.Path("~/.claude/skills/gpt-image-2/scripts/gpt_image_2.py").expanduser(),
-        _PLUGIN_ROOT / "skills" / "gpt-image-2" / "scripts" / "gpt_image_2.py",
-    ],
-    "nano-banana": [
-        pathlib.Path("~/.claude/skills/nano-banana/scripts/nano_banana.py").expanduser(),
-        _PLUGIN_ROOT / "skills" / "nano-banana" / "scripts" / "nano_banana.py",
-    ],
-}
+_canonical_backend = _ib.canonical_backend
+_PLUGIN_ROOT = _ib._PLUGIN_ROOT
 
 NO_BACKEND_MESSAGE = (
     "No image backend found. brandkit renders boards through an external generator; "
@@ -70,31 +56,21 @@ NO_BACKEND_MESSAGE = (
 )
 
 
-def probe_backends():
-    found = {}
-    for name, cands in _BACKEND_CANDIDATES.items():
-        for c in cands:
-            if pathlib.Path(c).exists():
-                found[name] = str(c)
-                break
-    return found
+def probe_backends(project_dir=None):
+    """{backend: script-or-executable}, resolved like brand-illustrate's."""
+    return _ib.probe_backends(project_dir)
 
 
-def pick_backend(requested, found):
-    requested = _canonical_backend(requested)
-    if requested and requested != "auto":
-        return requested if requested in found else None
-    for pref in ("gpt-image-2", "gpt-image-2.5", "nano-banana"):
-        if pref in found:
-            return pref
-    return None
+def pick_backend(requested, found, project_dir=None):
+    """A configured `image_backend` wins, then the request, then auto order."""
+    return _ib.pick_backend(requested, found, project_dir)
 
 
 def build_board_command(backend, script, prompt, out_path, draft=True):
     """Thin board-render invocation. Boards are wide identity decks, so default to
     a landscape platform where the backend supports it."""
     backend = _canonical_backend(backend)
-    cmd = ["python3", script]
+    cmd = ["python3", script] if str(script).endswith(".py") else [str(script)]
     if backend == "gpt-image-2":
         cmd += ["--size", "1536x1024"]  # ~3:2 landscape board
         cmd += ["--draft"] if draft else ["--quality", "high"]

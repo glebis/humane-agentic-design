@@ -14,7 +14,7 @@ nothing under `humane/` may import from `evals/`.
 | Python 3, standard library only | the contrast pathway, fixtures, scoring | already present |
 | Node 18+ | the accessibility pathway | already present, or `brew install node` |
 | `axe-core` (pinned exactly) | oracle #2 | `npm install` in `evals/` |
-| `jsdom` | the DOM axe runs against | `npm install` in `evals/` |
+| `jsdom` | the DOM axe runs against; the task pathway's behavioural check | `npm install` in `evals/` |
 
 The Python side has **no dependencies at all** and never gains any — the repo's
 stdlib-only rule governs shipped skill scripts, and while `evals/` is not one,
@@ -102,14 +102,96 @@ number. A fixture built only from obvious grey-on-grey failures would show
 almost no difference between arms and would wrongly conclude the method adds
 nothing.
 
+### Pathways for the core skills
+
+Five more pathways extend the same rules — truth by construction or by program,
+no model judge, a `PREREGISTERED.md` written before any arm runs — to the rest
+of the core plugin. **No model arm has been run on any of them yet.** They are
+instruments, not results.
+
+**Routing (`routing/`).** Does a request reach the skill that owns it? The
+Entry points table and named flows in `using-humane` are parsed at run time, so
+`expected` is the "Start with" skill (or a flow's first step) and `forbidden`
+is the "Not with" skill; ten non-design negatives expect no route. Metrics:
+`top1_accuracy`, `forbidden_route_rate`, `false_route_rate`, per-skill
+confusion. The control gets the 17 skill names with one-line purposes, so the
+delta measures disambiguation rather than discovery. Paraphrases are framing
+templates around the table's own phrases — the with-arm has a home advantage,
+and requests the table never anticipated are not tested.
+
+**Fidelity (`fidelity/`).** Do `jtbd` and `before-after` keep evidence verbatim
+and refuse to invent it? A synthetic transcript is assembled from a catalog, so
+every present switch force has a known verbatim sentence and one or two forces
+are absent by construction, each with a near-miss trap and interviewer-only
+jargon. Metrics: `quote_fidelity`, `fabricated_force_rate`, `trap_capture`,
+`jargon_leak`, and for the grid `unsourced_cell_rate`, `invented_valence`,
+`status_hypothesis`. It measures a floor — no invention — not analysis quality.
+
+**Copy (`copy/`).** `ux-writing`: a UI rendered from string slots, each clean
+or one of seven planted defect classes mapped to the principle it violates;
+class membership is decided by a detector program, and clean slots are the
+padding check. `typography`: EN and RU lines with planted mechanical defects
+plus mechanically correct but weak *bait*; `editorial_overreach` counts bait
+rewritten in a mechanical pass, `meaning_change` compares formatted output to
+input after a documented normalisation. `typo_oracle.py` reuses the shipped
+helper, which makes the shipped-rule tier a conformance oracle; straight quotes
+and doubled spaces are planted by construction because the helper does not
+detect them.
+
+**Structure (`structure/`).** Four pages — `layout-rules`, `nielsen-heuristics`,
+and the review modes of `semantic-micro-interactions` and
+`narrative-scrollytelling` — each with one slot per statically decidable defect
+kind, clean or planted, some clean twins deliberately hard (`outline:none` with
+a restored ring). `oracle.py` parses HTML, CSS and inline JS with the standard
+library, and the generator refuses to emit a page whose flagged set differs from
+the planted set. Kinds are tiered obvious or subtle in advance; `recall_subtle`
+is the headline. Rejected rules and the reason for each live in `oracle.py`'s
+`REJECTED`. `prototype_check.py` checks a model-made prototype against the
+self-containment contract (no network references, a "What is fake" block, one
+stated question).
+
+**Task (`task/`).** (A) A 4–6 step HTML+JS flow for one job and one actor with
+one blocking break (`disabled-no-reason`, `silent-reject`, `hover-only`) and
+0–2 frictions at known steps, plus a clean twin. Blocking is proved by a guard
+model and structural assertions, and confirmed under jsdom except `hover-only`.
+Scores `outcome_correct`, `break_located`, `step_accuracy`, `friction_recall`,
+`false_block`. (B) `mutation.py` snapshots a fixture directory before an arm
+and reports any created, modified or deleted file after: a review request must
+leave the tree byte-identical. `prd.py` seeds a PRD with known gaps for
+`persona-review` recall.
+
+### Coverage of the core skills
+
+| Skill | Pathway | Not evaluated, and why |
+| --- | --- | --- |
+| `using-humane` | routing | |
+| `setup` | — | Deterministic script; its own unit tests are the check. |
+| `jtbd` | fidelity | Analysis quality beyond fidelity. |
+| `prototype` | structure (`prototype_check.py`) | Whether the prototype answers its question. |
+| `persona-review` | task (PRD recall, no-mutation) | Whether objections are realistic for the role. |
+| `respondent-panel` | — | Its value is how isolated readers react; there is no ground truth for a reaction, and a judge would be the model grading itself. |
+| `design-frameworks` | — | Needs a real design system per framework; `validate_fixtures.py` checks its fixtures only. |
+| `design-tokens` | contrast | |
+| `layout-rules` | structure, accessibility | Rules needing a running page or taste (listed in `REJECTED`). |
+| `ux-writing` | copy | Tone and voice. |
+| `typography` | copy | Editorial proposals' quality. |
+| `semantic-micro-interactions` | structure (motion) | Whether feedback feels right. |
+| `narrative-scrollytelling` | structure (scroll) | Story quality. |
+| `nielsen-heuristics` | structure (nielsen) | H4, H6–H8, H10: judgement, not decidable statically. |
+| `walkthrough` | task | Driven mode on a live URL and device tiers. |
+| `review` | contrast, accessibility, honesty, artifact type, fan-out, combined, no-mutation | |
+| `before-after` | fidelity (grid) | Whether a transformation is felt. |
+
+The `humane-craft` skills are not evaluated here; their output is images and
+audio, which no deterministic oracle in this harness can judge.
+
 ## What is NOT measured
 
-Two domains are covered — **colour contrast** and the **structural subset of
-accessibility** that axe can judge under jsdom. That is still narrow. Nothing
+Every pathway measures a floor a program can check: found the planted defect,
+did not invent evidence, did not mutate the tree, routed to the owner. Nothing
 here says anything about:
 
-- copy quality, microcopy, or most of what `ux-writing` owns
-- task completion (`walkthrough`), or heuristic violations beyond the axe subset
+- tone, voice, or whether copy is good rather than merely not defective
 - de-slop, brand fit, or whether a transformation claim is felt
 - accessibility engineering depth, which `CLAUDE.md` puts out of humane's scope
   entirely and which the allow-list therefore excludes
@@ -128,7 +210,11 @@ own deterministic oracle or it does not get built.
         generate.py   seeded fixture + manifest generator
         score.py      scores one saved review report against one manifest
         runs/         generated fixtures and saved reports (gitignored)
+      routing/ fidelity/ copy/ structure/ task/
+                      same shape: generate.py, score.py, PREREGISTERED.md
       tests/          tests for the harness itself
+
+Every pathway's `runs/` is gitignored by `evals/.gitignore`.
 
 ## Running a comparison
 

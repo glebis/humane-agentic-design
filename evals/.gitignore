@@ -1,0 +1,3 @@
+# Generated fixtures and saved model reports. The root .gitignore lists the
+# older pathways one by one; every pathway keeps its outputs in runs/.
+*/runs/

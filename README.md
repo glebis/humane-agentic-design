@@ -15,6 +15,11 @@ judgment; the agent produces artifacts and records what it actually checked.
 
 ## Start with the task
 
+**First step, always: `using-humane`.** Describe the task, and it names the
+skill or named flow that owns it, such as "fix one bad screen" or "ship a
+landing page". If a skill reports something missing, run `setup`, which
+diagnoses the machine and then hands back.
+
 For a new idea, capture the job with `jtbd`, name an open question, and use
 `prototype` to answer it at a useful fidelity. Reuse the existing design system,
 or establish one with `design-tokens`; use `design-frameworks` when fitting the
@@ -63,7 +68,7 @@ questions to investigate; they do not replace research with real people.
 
 ## Install and host support
 
-The repository contains the consolidated **v0.26.0** package. A local checkout
+The repository contains the consolidated **v0.27.0** package. A local checkout
 does not update installed copies or publish a release.
 
 ### pi

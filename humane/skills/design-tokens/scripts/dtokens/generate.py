@@ -20,20 +20,28 @@ from . import annotate as annotate_mod
 from . import brand_summary as _bs
 from .export_prompt import _color_word, _by_role, _ROLE_ORDER, _slug
 
-_SCRIPTS = {
+from . import image_backend as _ib
+
+# Where a backend conventionally lives when discovery finds nothing. It is used
+# only to print a runnable-looking command in a dry run; a real run against it
+# fails loudly. Discovery itself is the vendored image_backend.py, shared with
+# brand-illustrate and brandkit so the `image_backend` setting applies here too.
+_FALLBACK_SCRIPTS = {
     "gpt-image-2": "~/.claude/skills/gpt-image-2/scripts/gpt_image_2.py",
     "nano-banana": "~/.claude/skills/nano-banana/scripts/nano_banana.py",
 }
 
-_IMAGE_TARGET_ALIASES = {"gpt-image-2.5": "gpt-image-2"}
-
 
 def _canonical_target(target):
-    return _IMAGE_TARGET_ALIASES.get(target, target)
+    return _ib.canonical_backend(target)
 
 
-def _script(target):
-    return str(pathlib.Path(_SCRIPTS[_canonical_target(target)]).expanduser())
+def _script(target, project_dir=None):
+    target = _canonical_target(target)
+    found = _ib.probe_backends(project_dir)
+    if target in found:
+        return found[target]
+    return str(pathlib.Path(_FALLBACK_SCRIPTS[target]).expanduser())
 
 
 def compose_prompt(summary, subject, refs=None):
@@ -79,7 +87,8 @@ def load_refs(refs_dir):
 
 def build_command(target, prompt, out_path, refs=None, draft=True, platform="square"):
     target = _canonical_target(target)
-    cmd = ["python3", _script(target)]
+    script = _script(target)
+    cmd = ["python3", script] if script.endswith(".py") else [script]
     if target == "gpt-image-2":
         cmd += ["--platform", platform, "-y"]
         cmd += ["--draft"] if draft else ["--quality", "high"]

@@ -1,6 +1,6 @@
 # Messaging Angles — {{project_name}}
 
-Derived from Switch forces. Each angle is a raw copy seed, not finished copy.
+Derived from Switch forces. Each angle is a raw copy seed, not finished copy. Before any line ships, `humane:ux-writing` rewrites it and owns the result.
 
 ## Push-driven angle (leave the pain behind)
 

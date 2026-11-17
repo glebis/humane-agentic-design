@@ -33,6 +33,47 @@ What you can do with `humane` that you could not do before, newest first.
 
 ---
 
+## 0.27.0 — 2026-11-17
+
+### Start any task from one place, and follow a named flow
+
+1. Ask `humane:using-humane` with the task in your own words.
+2. If the task matches a named flow, it names the flow and its steps:
+   - F1 fix one bad screen fast
+   - F2 redesign an existing screen
+   - F3 ship a landing page
+   - F4 localize to Russian
+   - F5 audit a competitor
+   - F6 evaluate after launch
+3. Confirm each step as it comes up. Each one runs on a declared route.
+4. Where a flow reaches a step no skill owns yet, such as translation or the
+   post-launch outcome check, you are told so instead of getting an improvised
+   answer.
+
+### Fixed
+
+- "Review this UI" went to `humane:layout-rules`, while
+  `humane:nielsen-heuristics` also claimed "usability review". Every general
+  review request now goes to `humane:review`, which picks the domains.
+- `humane:before-after` wrote invented feelings and scored them −3…+3 as if
+  measured. Every grid is now titled a hypothesis, each cell names its corpus
+  source or says `no evidence`, and valence is only ever the user's rating.
+- `humane:before-after` hard-coded colors and fonts for its visual card. Cards
+  now go to `humane:brand-illustrate` under the token set, and grid cells
+  heading for a page go to `humane:ux-writing`.
+- `humane:jtbd` messaging angles read as finished copy. They are now marked as
+  seeds for `humane:ux-writing`.
+- `humane:brandkit` and `tokens generate` ignored the `image_backend` setting
+  and looked only in `~/.claude/skills`. All three image skills now find
+  backends the same way, including other agents' skill folders and executables
+  on `PATH`.
+- `humane:type-specimen`, `humane:brandkit` and `humane:brand-illustrate` said
+  their output defaulted to `corpus_root`. They now name `artifact_root`, and
+  tell the agent to pass it, because the scripts fall back to the working
+  directory.
+- `humane:setup` ended with no next step. It now offers `humane:using-humane`
+  when the machine is ready. Both READMEs name `using-humane` as the first step.
+
 ## 0.26.0 — 2026-11-17
 
 ### Fix a reviewed screen and see the verdict move

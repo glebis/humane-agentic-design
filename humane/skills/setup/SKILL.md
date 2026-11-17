@@ -4,6 +4,8 @@ description: Get humane working on this machine — check what the cycle needs, 
 handoffs:
   - to: jtbd
     when: the corpus root is configured but no corpus exists yet
+  - to: using-humane
+    when: the machine is ready and the user has a task but no starting skill
 ---
 
 # Setup
@@ -165,7 +167,8 @@ their own secret store. This skill does not read, write, print, or pass keys.
 ## Step 4 — Re-run the doctor
 
 Verify the change rather than declaring success. Show the before/after gap count
-and stop. If something still fails, say so plainly with the remaining fix —
+and stop. If the user came here with a task, offer `humane:using-humane` to
+route it. If something still fails, say so plainly with the remaining fix —
 `doctor` exiting non-zero is a result, not a reason to keep trying commands.
 
 ## Guardrails

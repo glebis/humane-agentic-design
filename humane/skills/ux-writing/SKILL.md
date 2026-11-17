@@ -13,6 +13,7 @@ accepts:
   - from: prototype
   - from: walkthrough
   - from: persona-review
+  - from: before-after
 ---
 
 # UX Writing

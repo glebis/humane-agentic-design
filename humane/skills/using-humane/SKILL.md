@@ -1,6 +1,8 @@
 ---
 name: using-humane
 description: Route a design task to the right humane skill, and after any humane skill finishes, name the next one from the declared handoff graph instead of guessing. Reads the `handoffs:` / `accepts:` / `orchestrates:` keys in each skill's frontmatter, so the route is data, not recollection. Use at the start of design work when it is not obvious which skill owns the task, and at the end of any humane skill to find what it hands to. Not for non-design work. Triggers on where do I start, which humane skill, what comes next, what should I run after, humane cycle, design cycle order, "I finished the jtbd interview now what", "какой скилл дальше".
+accepts:
+  - from: setup
 ---
 
 # Using humane
@@ -14,22 +16,44 @@ tasks — a bug fix, a deploy, or a shell question has no humane owner, and
 routing one here is a false positive. If nothing below matches, say so and move
 on rather than stretching a design skill over a non-design task.
 
-## The two questions it answers
+## The questions it answers
 
-**"Where do I start?"** — match the intent to an entry point (table below).
+**"Where do I start?"** — first check whether the request matches a named flow
+(below). If none does, match it to an entry point (the table after that).
 
 **"I just finished X, what now?"** — do not recall the cycle from memory. Ask
-the graph:
+the graph. `<this-skill>` is the directory holding this SKILL.md. The script
+finds the other skills from its own location, so it runs from any working
+directory:
 
 ```bash
-python3 scripts/graph.py --from layout-rules   # what it hands to, and when
-python3 scripts/graph.py --to ux-writing       # who hands in here, and when
-python3 scripts/graph.py                       # the whole graph
-python3 scripts/graph.py --mermaid             # the graph as a diagram
+python3 <this-skill>/scripts/graph.py --from layout-rules   # what it hands to, and when
+python3 <this-skill>/scripts/graph.py --to ux-writing       # who hands in here, and when
+python3 <this-skill>/scripts/graph.py                       # the whole graph
+python3 <this-skill>/scripts/graph.py --mermaid             # the graph as a diagram
 ```
 
-The script reads the frontmatter of every skill in the plugin. It is stdlib-only
-and has no dependencies, so it runs anywhere the plugin is checked out.
+The script is stdlib-only and has no dependencies.
+
+## Named flows
+
+Six known sequences for common jobs live in `references/flows.md`, each with
+its trigger, steps, entry artifact and exit artifact. Every step runs on a
+declared route, and a test enforces it. When a request matches a flow's
+trigger, name the flow and its steps, then start the first step. The user can
+still run any single skill on its own.
+
+| Flow | Starts with |
+| --- | --- |
+| F1 Fix one bad screen fast | `humane:review`, with permission to fix |
+| F2 Redesign an existing screen | `humane:walkthrough` baseline |
+| F3 Ship a landing page | `humane:jtbd` |
+| F4 Localize to Russian | `humane:ux-writing` on the source strings |
+| F5 Audit a competitor | `humane:walkthrough` on their product |
+| F6 Evaluate after launch | `humane:jtbd` mining post-release evidence |
+
+Steps marked `[gap: …]` in a flow have no humane owner. Say so when the flow
+reaches one, rather than improvising it.
 
 ## Entry points
 
@@ -50,15 +74,18 @@ and has no dependencies, so it runs anywhere the plugin is checked out.
 | "generate UI sounds", "make a feedback sound palette" | `humane:sound-effects` | `humane:semantic-micro-interactions` when the state-change meaning is still open |
 | "how does this land", "test this tagline" | `humane:respondent-panel` | `humane:persona-review` — strangers, not experts |
 | "review this PRD as an engineer / investor" | `humane:persona-review` | `humane:respondent-panel` — experts, not strangers |
-| "review this UI", "check this dashboard" | `humane:layout-rules` | — |
-| "usability audit", "heuristic evaluation" | `humane:nielsen-heuristics` | — |
+| "review this UI", "check this dashboard", "usability audit", "audit this screen" | `humane:review` | a single domain skill — `review` picks the domains and marks what it cannot cover |
+| "check this against the avoid-list", "layout-rules pass" | `humane:layout-rules` | `humane:review`, when the user wants a verdict rather than one ruleset |
+| "heuristic evaluation", "Nielsen heuristics" | `humane:nielsen-heuristics` | `humane:review`, when the request is a general audit |
 | "can someone actually complete this", "test this flow" | `humane:walkthrough` | `humane:nielsen-heuristics` — attempt, not inspect |
 | "what's the transformation" | `humane:before-after` | — |
 | "review this properly", "full review", "holistic audit" | `humane:review` | any single domain skill |
 
-When more than one row matches, **`humane:review` wins** — it is the one skill
-allowed to run several domains and consolidate them into a single verdict. When
-the user names a skill explicitly, their words win over this table.
+**Every general review request goes to `humane:review`.** The domain skills are
+reached when the user names one, or when `review` runs it. `review` is the one
+skill allowed to run several domains and consolidate them into a single verdict.
+When more than one row matches, `humane:review` wins. When the user names a
+skill explicitly, their words win over this table.
 
 ## What the graph keys mean
 
@@ -82,7 +109,8 @@ reactions hand the rewrite back.
 - **A handoff is a condition, not an instruction.** Each edge carries a `when:`.
   If the condition did not occur, the cycle ends here — do not run the next
   skill for completeness. A `humane:layout-rules` pass that found no contrast
-  issue does not hand to `humane:design-tokens`.
+  issue does not hand to `humane:design-tokens`. The same holds for a step in a
+  named flow.
 - **Ask before continuing.** A handoff names what *could* come next. The user
   decides whether it runs.
 - **The graph is not coverage.** Following every edge is not a full review, and
@@ -94,7 +122,7 @@ reactions hand the rewrite back.
 
 > **Claude Code extras:** the skills are invoked as `humane:<skill>`. Announce
 > each one as it starts, so a multi-skill cycle narrates itself.
->
+
 > **In pi:** there is no namespace prefix, so invoke a skill by its bare name —
 > `/skill:jtbd` rather than `/skill:humane:jtbd`. Keep announcing each one as it
 > starts. Install the whole package with

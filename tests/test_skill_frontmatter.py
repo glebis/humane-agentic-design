@@ -107,6 +107,26 @@ class TestSkillFrontmatter(unittest.TestCase):
                     "humane skills are invoked as `humane:<skill>`",
                 )
 
+    def test_no_slash_invocations_of_humane_skills_inside_code_fences(self):
+        # The inline check above reads backticked spans only, so a usage block
+        # like "```\n/persona-review path/to/doc.md\n```" slipped through it.
+        own = {p.parent.name for p in skill_files()}
+        for path in sorted(SKILLS_DIR.glob("*/**/*.md")):
+            fences = re.findall(r"```.*?```", path.read_text(encoding="utf-8"), flags=re.S)
+            stale = {
+                m
+                for block in fences
+                for m in re.findall(r"(?m)(?:^|\s)/([a-z][a-z0-9-]*)\b", block)
+                if m in own
+            }
+            with self.subTest(file=str(path.relative_to(SKILLS_DIR))):
+                self.assertEqual(
+                    stale,
+                    set(),
+                    f"{path}: a code block invokes {sorted('/' + s for s in stale)}; "
+                    "humane skills are invoked as `humane:<skill>`",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

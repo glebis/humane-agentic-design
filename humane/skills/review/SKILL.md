@@ -1,9 +1,12 @@
 ---
 name: review
 description: User-invoked review that coordinates the humane review skills — layout-rules, ux-writing, typography, nielsen-heuristics, walkthrough, design-tokens contrast — into one prioritized verdict, and marks the domains it cannot cover instead of improvising them. Supports quick and full modes. Identifies the artifact first and runs a reduced document pipeline for a README, PRD, or docs page rather than stretching a UI pipeline over it. Use when explicitly asked for a holistic review of a screen, flow, feature, product, or document. Triggers on humane review, full review, review the whole thing, holistic UI audit, cross-skill design review, "review this properly", "полный ревью".
+handoffs:
+  - to: respondent-panel
+    when: the review turns up copy problems, or the artifact is copy in isolation, and the user confirms a panel
 accepts:
-  - from: brand-illustrate
   - from: design-frameworks
+  - from: nielsen-heuristics
 orchestrates:
   - layout-rules
   - ux-writing
@@ -11,6 +14,7 @@ orchestrates:
   - nielsen-heuristics
   - walkthrough
   - design-tokens
+  - persona-review
 ---
 
 # Review the whole thing, once
@@ -184,6 +188,19 @@ One shared scale across all domains:
   consistency.
 - `LOW` — isolated polish. `full` mode only.
 
+Domains that score on their own scale are normalized here, by these
+definitions, never by number alone. This table is the only place the mapping
+lives; a domain skill cites it rather than restating it.
+
+| Domain scale | Maps to |
+| --- | --- |
+| `nielsen-heuristics` severity 4 (catastrophe) | `HIGH` |
+| `nielsen-heuristics` severity 3 (major) | `HIGH` when it meets the `HIGH` definition above — blocks a task, misleads, hides content or controls, risks data loss, or repeats systemically; otherwise `MEDIUM` |
+| `nielsen-heuristics` severity 2 (minor) | `MEDIUM` |
+| `nielsen-heuristics` severity 1 (cosmetic) | `LOW` |
+| `nielsen-heuristics` severity 0, or a design-risk flag | Not a finding. A risk flag is reported under coverage, unscored |
+| `typography`, `layout-rules`, `ux-writing`, `walkthrough` | Already `HIGH`/`MEDIUM`/`LOW`; apply the definitions above |
+
 Within a severity, rank by reach and leverage: a token or shared-component fix
 outranks the same symptom in one leaf. An underserved outcome in the corpus
 outranks a well-served one.
@@ -211,8 +228,20 @@ If a check could not be run, label it **Not verified** and state what remains.
 ## 10. Do not mutate
 
 A review request is read-only. Do not edit source unless the user also asks for
-the fixes. When they do, keep the consolidated report as the change scope and
-re-run the relevant verification afterwards.
+the fixes. When they do, run the fix-and-re-review loop:
+
+1. Take the consolidated findings table as the whole change scope. A fix that
+   needs a finding not in the table is a new review, not part of this one.
+2. Apply each fix through the owner the finding names — wording through
+   `ux-writing`, contrast through `tokens contrast`, and so on. The owner's rule
+   governs the change; this skill only sequences it.
+3. Re-run the same mode on the same scope, with the same domains.
+4. Report the verdict before and after, the findings that cleared, any that
+   remain, and any new finding the fixes introduced. A fix that introduced a
+   finding is reported, never silently reverted.
+
+A `Block` verdict without permission to fix ends the review. Name the owners of
+the HIGH findings so the user knows where each fix goes.
 
 ## Output
 

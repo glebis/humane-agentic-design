@@ -24,7 +24,7 @@ Distilled from the JTBD Graph viewer build/audit cycle (2026-07). Each rule is a
 
 ## Color & contrast
 
-12. **Audit the faintest text token.** Anything used for text must clear WCAG 4.5:1 **and** APCA Lc 75 on BOTH themes; reserve the faintest tint for decorative lines/dots only. Small ALL-CAPS text needs the same bar as body. Don't eyeball this — if the project has a token set, run `design-tokens contrast <file>` per theme (it measures both scales and proposes a lightness-only fix that keeps the hue). WCAG alone is not enough: `#747474` on white passes 4.5:1 and still fails APCA.
+12. **Audit the faintest text token.** Every token used for text must pass `tokens contrast` at the body level on BOTH themes. `design-tokens` owns the thresholds, the measurement, and the fix; this rule only says the check must run. Reserve the faintest tint for decorative lines and dots. Small ALL-CAPS text is held to the body level, not the large-text level. Don't eyeball it: run `tokens contrast <file>` per theme, and if the project has no token set, report the pair as **Not verified**.
 13. **Labels over colored fills pick their color by luminance** (dark-on-light / white-on-dark via relative luminance), never a fixed token.
 14. **Semantic color ≠ accent.** Ramps (good→warn→bad) are consistent across all views; the interactive accent is a separate hue.
 15. **Tokenize shadows** per theme (stronger on dark); no hard-coded rgba.

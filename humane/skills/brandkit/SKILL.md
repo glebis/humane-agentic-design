@@ -4,6 +4,8 @@ description: This skill should be used when EXPLORING a brand identity that does
 handoffs:
   - to: design-tokens
     when: a direction wins and its brand block must become a token set
+  - to: respondent-panel
+    when: the competing directions need gut reactions from strangers before one wins
 ---
 
 # Brandkit

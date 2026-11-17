@@ -4,6 +4,10 @@ description: Run a formal heuristic evaluation of a design artifact against Jako
 handoffs:
   - to: walkthrough
     when: the interface passes inspection but task completion is still unproven
+  - to: review
+    when: the user wants a multi-domain audit rather than a heuristic inspection alone
+accepts:
+  - from: walkthrough
 ---
 
 # Nielsen Heuristics Validator
@@ -87,7 +91,14 @@ When they do, keep the report as the change scope and re-verify afterwards.
 
 ## Step 4 — Emit the report (choose an output format)
 
-Findings are always **grouped by heuristic** with a **max-severity rollup**, followed by **Considered but Rejected**, **Top-3 prioritized fixes**, **Verification**, and the **Verdict**. Two render targets:
+The report follows the shared humane review contract (see `AGENTS.md`), in this order:
+
+1. **Findings** — one table: `Severity | Location | Before | After | Why`. Severity is the 0–4 score, then its shared level, e.g. `3 → HIGH`, normalized by the table in `humane:review` (section 7). *Before* is the observed behavior, *After* is the concrete fix, and *Why* names the heuristic (`H5`) and the impact. One root cause is one row, listing every location. Cap at 15.
+2. **Considered but Rejected** — 2–5 candidates inspected and not reported, with the reason.
+3. **Verification** — what was inspected and how; anything unchecked is **Not verified**.
+4. **Verdict** — see below.
+
+Below the four sections, a **per-heuristic rollup** appendix lists H1–H10 with each one's max severity, `None` or `N/A`, so coverage of all ten stays visible. **Top-3 prioritized fixes** may follow. Under `humane:review`, emit only the findings and let its format win. Two render targets:
 
 - **`markdown` (default)** — emit inline using `references/report-template.md`. Use this unless the user asks for a rendered/shareable report.
 - **`tufte`** — a Tufte-style standalone HTML report. Follow `references/tufte-preset.md`: build the structured findings first, then invoke the `tufte-report` skill with that preset (which maps findings onto its strip-chart / status-strip / flyout blocks and uses `assets/jakob-nielsen.png` as the hero). Trigger when the user says "tufte report", "HTML report", "shareable report", or "make it pretty".
@@ -105,7 +116,7 @@ A single evaluator finds only ~1/3 of usability problems (Nielsen); 3–5 evalua
 
 Design-risk mode produces a **risk summary** (which heuristics are most at risk, and what to specify to de-risk them) instead of a scored verdict — there are no severities to roll up.
 
-**Mapping to the shared humane verdict.** So this composes with other review skills, also state one of: `Block` (any severity-4), `Needs changes` (anything actionable below that), or `Approve` (no actionable findings **and** the claimed coverage was verified). Keep the single-evaluator caveat attached to `Approve` — it means "clean in this inspection", never "ready to ship".
+**Mapping to the shared humane verdict.** So this composes with other review skills, also state exactly one of: `Block` (any finding that normalizes to `HIGH` — every severity 4, and a severity 3 that meets the `HIGH` definition in `humane:review`), `Needs changes` (only `MEDIUM` or `LOW` remain), or `Approve` (no actionable findings **and** the claimed coverage was verified). Standalone and under `review`, the same finding therefore produces the same verdict. Keep the single-evaluator caveat attached to `Approve` — it means "clean in this inspection", never "ready to ship".
 
 ## Step 5 — Export findings as tasks (optional)
 

@@ -12,26 +12,36 @@ The canonical output format. Keep it stable across runs — consistency is the d
 **Mode:** Evaluation · **Input type:** <screenshot | live URL | codebase>
 **Inventory examined:** <list of screens / elements / flows / files walked>
 
-## Findings by heuristic
+## Findings
 
-### H1 — Visibility of system status · rollup: <max severity, e.g. Sev 3>
-- **[Sev 3]** <finding>. *Evidence:* <locator>. *Fix:* <concrete fix>.
-- **[Sev 1]** <finding>. *Evidence:* <locator>. *Fix:* <fix>.
+| Severity | Location | Before | After | Why |
+| --- | --- | --- | --- | --- |
+| 4 → HIGH | <locator, every affected one> | <observed behavior> | <concrete fix> | H<n> — <impact> |
+| 2 → MEDIUM | <locator> | <observed> | <fix> | H<n> — <impact> |
 
-### H2 — Match between system and real world · rollup: <Sev / None / N/A>
-- <findings, or "Checked X, Y, Z — no issues.", or "N/A — <reason>">
+(Severity: the 0–4 score, then its shared level per the normalization table in `humane:review`. Cap 15; no findings is a valid result.)
 
-... (repeat H3–H10; every heuristic appears, even if None or N/A) ...
+## Considered but Rejected
+- <candidate inspected and not reported> — <why it is not a violation>
+- ... (2–5 real candidates)
 
-## Top 3 prioritized fixes
-1. **<heuristic>** — <fix> (Sev 4) — <why highest leverage>
-2. ...
-3. ...
+## Verification
+- **Checked:** <what was inspected, and how — clicked, read source, viewed at width N>
+- **Not verified:** <what could not be observed, and why — never a finding>
 
 ## Verdict
-**<Blockers present | Major issues | Minor issues only | No blockers found in heuristic inspection>**
+**<Block | Needs changes | Approve>** — scoped level: **<Blockers present | Major issues | Minor issues only | No blockers found in heuristic inspection>**
 <one-line justification>
 _Caveat: a single evaluator finds only ~1/3 of usability problems; 3–5 evaluators are recommended for confidence. This is not a "ready to ship" sign-off._
+
+## Appendix — rollup by heuristic
+| Heuristic | Max severity |
+| --- | --- |
+| H1 — Visibility of system status | <4…0 / None / N/A — reason> |
+| ... H2–H10; every heuristic appears ... | |
+
+## Top 3 prioritized fixes (optional)
+1. **<heuristic>** — <fix> (4 → HIGH) — <why highest leverage>
 ```
 
 ---

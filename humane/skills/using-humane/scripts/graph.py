@@ -3,7 +3,7 @@
 
 Claude Code's loader ignores the `handoffs:` / `accepts:` / `orchestrates:` keys
 — they exist so the cycle's shape is data rather than prose spread across
-fourteen files. This script is what turns that data back into an answer to the
+every skill file. This script is what turns that data back into an answer to the
 only question that matters mid-cycle: *I just finished X, what now?*
 
     python3 graph.py --from layout-rules   # what layout-rules hands to, and when

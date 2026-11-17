@@ -1,6 +1,9 @@
 ---
 name: persona-review
-description: Review a document from multiple stakeholder perspectives (personas), collect structured feedback, and optionally update the document. Use when a document should be stress-tested from different viewpoints before sharing — e.g., "review this PRD from an engineer's perspective", "what would a skeptical investor say about this pitch?" Triggers on persona review, review from a stakeholder perspective, what would an engineer say, stress-test this PRD, review this pitch, skeptical investor.
+description: Review a document from multiple stakeholder perspectives (personas) and collect structured feedback; the rewrite goes to ux-writing. Use when a document should be stress-tested from different viewpoints before sharing — e.g., "review this PRD from an engineer's perspective", "what would a skeptical investor say about this pitch?" Triggers on persona review, review from a stakeholder perspective, what would an engineer say, stress-test this PRD, review this pitch, skeptical investor.
+handoffs:
+  - to: ux-writing
+    when: the user accepts persona feedback and the document's prose must change
 ---
 
 # Persona Review
@@ -9,24 +12,17 @@ description: Review a document from multiple stakeholder perspectives (personas)
 
 ## Overview
 
-Takes a document and reviews it from N configurable personas. Each persona reads the document independently, provides structured feedback, then optionally the document is updated to address the feedback.
+Takes a document and reviews it from N configurable personas. Each persona reads the document independently and provides structured feedback. The feedback is the output. When the user wants the document changed, the rewrite is handed to `ux-writing`, which owns documentation prose.
 
 ## Usage
 
-```
-/persona-review [file-path] [personas]
-```
+Invoke as `humane:persona-review` with two inputs:
 
-**Arguments:**
-- `file-path` — path to the document to review (required). If omitted, ask user.
+- `file-path` — path to the document to review (required). If omitted, ask the user.
 - `personas` — comma-separated persona names or "auto" (default: auto)
 
-**Examples:**
-```
-/persona-review PRD.md engineer,designer,exec
-/persona-review "Claude-Drafts/pitch-deck-script.md" auto
-/persona-review  # will ask for file and use auto personas
-```
+Examples: a PRD reviewed by `engineer,designer,exec`; a pitch script with `auto`
+personas; no arguments, in which case ask for the file and use auto personas.
 
 ## Workflow
 
@@ -83,15 +79,18 @@ After all persona reviews, create a synthesis section:
 
 Present the full review and ask:
 
-> "Apply the top changes to the document? (all / pick / none)"
+> "Hand the top changes to ux-writing for the rewrite? (all / pick / none)"
 
-- **all** — Apply all priority changes
-- **pick** — Let user select which to apply
+- **all** — Hand off all priority changes
+- **pick** — Let user select which to hand off
 - **none** — Leave document unchanged, keep review as reference
 
-### Step 6: Apply (if requested)
+### Step 6: Hand off the rewrite (if requested)
 
-Edit the original document to address selected feedback. Keep changes minimal and targeted. After editing, show a brief diff summary of what changed.
+Do not edit the document here. Hand the selected feedback to `ux-writing` as
+the change brief: each item with its persona, the passage it concerns, and the
+objection in the persona's words. `ux-writing` owns documentation prose and
+performs the rewrite; this skill's job ends at stating what each reader needs.
 
 ### Step 7: Save Review
 

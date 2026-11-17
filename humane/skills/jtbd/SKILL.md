@@ -12,9 +12,12 @@ handoffs:
     when: the specimen must be set in the words of the people who read this interface
   - to: prototype
     when: the job is captured and a structure for it needs to be seen or clicked before a system exists
+  - to: respondent-panel
+    when: the language the corpus landed on needs checking against strangers before it ships
 accepts:
   - from: before-after
   - from: setup
+  - from: walkthrough
 ---
 
 # JTBD Project Describer

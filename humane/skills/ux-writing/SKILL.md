@@ -4,11 +4,15 @@ description: Write and review the words inside a product — button labels, erro
 handoffs:
   - to: respondent-panel
     when: rewritten copy needs reading by strangers, not by its author
+  - to: typography
+    when: the wording is settled and English or Russian mechanics need a pass
 accepts:
   - from: jtbd
   - from: layout-rules
   - from: respondent-panel
   - from: prototype
+  - from: walkthrough
+  - from: persona-review
 ---
 
 # UX Writing

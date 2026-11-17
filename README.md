@@ -1,6 +1,6 @@
 # Humane Agentic Design
 
-**21 design-method skills for people working with agents.** Frame a real job,
+**A design method for people working with agents: 17 core skills, plus 4 for brand and assets.** Frame a real job,
 make a testable interface, and keep the evidence behind the next decision.
 
 **[humane.salient.community](https://humane.salient.community/)** — method and skill guides.
@@ -31,7 +31,7 @@ Add `semantic-micro-interactions` for bounded state feedback,
 when optional audio serves a clear purpose. `walkthrough` attempts the task;
 `review` consolidates domain findings and coverage into one verdict.
 
-This is a suggested path, not a requirement to run all 21 skills. Start directly
+This is a suggested path, not a requirement to run every skill. Start directly
 with a review or another bounded task when context already exists.
 `using-humane` reads conditional handoffs from skill metadata. Those routes do
 not automatically execute the next skill.
@@ -40,7 +40,14 @@ not automatically execute the next skill.
 not proof of observed improvement. Synthetic personas and respondents can expose
 questions to investigate; they do not replace research with real people.
 
-## The 21 skills
+## The skills
+
+humane ships as two plugins from one marketplace. **`humane`** is the method:
+17 skills that run without any paid provider. **`humane-craft`** adds brand and
+asset production. It needs the core plugin and is the only part that calls
+image or audio generators.
+
+### `humane` — the core method (17)
 
 | Skill | Owns |
 | --- | --- |
@@ -51,24 +58,34 @@ questions to investigate; they do not replace research with real people.
 | `persona-review` | Synthetic stakeholder objections to a document |
 | `respondent-panel` | Isolated synthetic reactions to a user-facing artifact |
 | `design-tokens` | Token validation, aliases, CSS/brand exports, and measured contrast |
-| `type-specimen` | Typeface comparison using actual product copy |
 | `layout-rules` | Structural and interaction defects in tool/dashboard interfaces |
 | `ux-writing` | The wording of interface strings and documentation |
 | `typography` | English/Russian text mechanics, with editorial changes kept separate |
 | `semantic-micro-interactions` | Meaningful feedback for bounded state transitions |
 | `narrative-scrollytelling` | Story order, scroll mapping, and readable linear fallbacks |
-| `sound-effects` | Optional sound palettes, provider adapters, and generation receipts |
 | `nielsen-heuristics` | Evidence-located usability inspection |
 | `walkthrough` | Attempting a task, including unhappy paths and capability limits |
 | `review` | Domain orchestration, coverage, deduplication, and one verdict |
 | `before-after` | Felt transformation hypotheses and messaging grids |
+| `design-frameworks` | Native framework discovery, fit plans, and separate compliance checks |
+
+### `humane-craft` — brand and assets (4)
+
+| Skill | Owns |
+| --- | --- |
+| `type-specimen` | Typeface comparison using actual product copy |
+| `sound-effects` | Optional sound palettes, provider adapters, and generation receipts |
 | `brandkit` | Exploring identity directions before the token contract is settled |
 | `brand-illustrate` | Image batches under an existing token/brand contract |
-| `design-frameworks` | Native framework discovery, fit plans, and separate compliance checks |
+
+A core skill can offer a craft skill as its next step; for example,
+`design-tokens` offers `brand-illustrate` once a token set exists. Without
+`humane-craft` installed, that route ends there, and `using-humane`'s graph says
+so.
 
 ## Install and host support
 
-The repository contains the consolidated **v0.28.0** package. A local checkout
+The repository contains the **v0.29.0** packages. A local checkout
 does not update installed copies or publish a release.
 
 ### pi
@@ -80,8 +97,8 @@ pi install git:github.com/glebis/humane-agentic-design
 Use `pi list` to confirm the install and `pi update` to move to a newer tag. The
 package root is the repository root, because a pi `git:` source names a
 repository rather than a directory inside it; `package.json` points at
-`humane/skills/` from there. Invoke any skill by name, for example
-`/skill:jtbd`.
+`humane/skills/` and `humane-craft/skills/` from there, so pi installs both
+parts at once. Invoke any skill by name, for example `/skill:jtbd`.
 
 Pi keeps the first skill it discovers for a given name and warns rather than
 failing, so a skill of the same name in a user or project directory shadows the
@@ -93,9 +110,13 @@ packaged one. If a name resolves to an older copy, check `~/.agents/skills/`,
 ```text
 /plugin marketplace add glebis/humane-agentic-design
 /plugin install humane@humane-agentic-design
+/plugin install humane-craft@humane-agentic-design   # optional: brand and assets
 ```
 
-Invoke installed skills as `humane:<skill>`. These commands use the published
+Invoke core skills as `humane:<skill>` and craft skills as
+`humane-craft:<skill>`, for example `humane-craft:brandkit`. Upgrading from
+0.28 or earlier: the four craft skills are no longer in `humane`, so install
+`humane-craft` to keep them. These commands use the published
 repository, so unpublished local additions are not included until released.
 
 ### Codex and other Agent Skills hosts
@@ -105,7 +126,8 @@ npx skills add glebis/humane-agentic-design
 ```
 
 Choose the scope and installation method deliberately. To work with this local
-version, point the host at `humane/skills/` or install from the local checkout
+version, point the host at `humane/skills/` (and `humane-craft/skills/` for the
+craft skills) or install from the local checkout
 using that host's supported mechanism. Keep required scripts and references
 with each skill; some workflows also read sibling skills in the complete pack.
 In Codex, use the skill selector or `$<skill>`; other hosts determine invocation.

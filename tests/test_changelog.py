@@ -70,6 +70,19 @@ class TestChangelog(unittest.TestCase):
             "bump the version first, then write the entry under it",
         )
 
+    def test_every_marketplace_plugin_agrees_with_its_manifest(self):
+        # humane and humane-craft release in lockstep under one changelog, so
+        # every marketplace entry must equal its own plugin.json and the core.
+        core = json.loads(PLUGIN.read_text())["version"]
+        for entry in json.loads(MARKETPLACE.read_text())["plugins"]:
+            own = json.loads(
+                (ROOT / entry["source"] / ".claude-plugin" / "plugin.json").read_text()
+            )
+            with self.subTest(plugin=entry["name"]):
+                self.assertEqual(own["name"], entry["name"])
+                self.assertEqual(entry["version"], own["version"])
+                self.assertEqual(own["version"], core, "the plugins release in lockstep")
+
     def test_marketplace_agrees_with_plugin(self):
         plugin = json.loads(PLUGIN.read_text())["version"]
         market = json.loads(MARKETPLACE.read_text())["plugins"][0]["version"]

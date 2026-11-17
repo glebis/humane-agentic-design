@@ -5,7 +5,7 @@ ENDPOINT = "https://api.elevenlabs.io/v1/sound-generation"
 
 def generate(request):
     key = os.environ.get("ELEVENLABS_API_KEY")
-    if not key: raise SystemExit("ELEVENLABS_API_KEY is not available. Follow setup/references/secrets.md; do not paste a key into this command.")
+    if not key: raise SystemExit("ELEVENLABS_API_KEY is not available. Follow the humane:setup skill's references/secrets.md; do not paste a key into this command.")
     payload = {"text": request.text, "prompt_influence": request.influence, "model_id": "eleven_text_to_sound_v2"}
     if request.duration is not None: payload["duration_seconds"] = request.duration
     if request.loop: payload["loop"] = True

@@ -1,0 +1,11 @@
+{
+  "name": "humane-craft",
+  "description": "4 brand and asset skills for humane: identity directions, on-brand illustration, typeface specimens, and optional UI sound. Requires the humane plugin.",
+  "version": "0.29.0",
+  "author": {
+    "name": "Gleb Kalinin",
+    "url": "https://github.com/glebis"
+  },
+  "homepage": "https://github.com/glebis/humane-agentic-design",
+  "repository": "https://github.com/glebis/humane-agentic-design"
+}

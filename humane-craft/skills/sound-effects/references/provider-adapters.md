@@ -6,4 +6,4 @@
 
 Provider-specific parameters may be added to the receipt, but do not alter shared request fields or output-path behaviour. Another hosted provider or local model can therefore be added as an adapter while the palette, review workflow, and generated files stay interchangeable.
 
-Each adapter must document its required environment variable in `setup/references/secrets.md`, reject a missing secret without printing it, and return audio the target runtime can play.
+Each adapter must document its required environment variable in the `humane:setup` skill's `references/secrets.md`, reject a missing secret without printing it, and return audio the target runtime can play.

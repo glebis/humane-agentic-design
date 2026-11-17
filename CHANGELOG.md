@@ -33,6 +33,28 @@ What you can do with `humane` that you could not do before, newest first.
 
 ---
 
+## 0.29.0 — 2026-11-17
+
+### Install the method without the paid generators
+
+1. Run `/plugin install humane@humane-agentic-design` for the 17 core skills:
+   evidence, prototypes, tokens, wording, typography, interactions, scroll
+   stories, reviews, and framework fitting. None of them calls a paid provider.
+2. Add `/plugin install humane-craft@humane-agentic-design` when you need brand
+   and asset work: `brandkit`, `brand-illustrate`, `type-specimen`, and
+   `sound-effects`.
+3. Invoke craft skills as `humane-craft:<skill>`, for example
+   `humane-craft:brandkit`.
+4. When a core skill would hand off to a craft skill you have not installed,
+   `using-humane`'s graph says the route ends there instead of pointing at a
+   skill you do not have.
+
+**Upgrading from 0.28 or earlier:** the four craft skills are no longer part of
+`humane`. Install `humane-craft` to keep them, and replace `humane:brandkit`,
+`humane:brand-illustrate`, `humane:type-specimen`, and `humane:sound-effects`
+with `humane-craft:` in any saved prompts. In pi, one `pi install` still
+installs both.
+
 ## 0.28.0 — 2026-11-17
 
 ### Review the motion in an interface, not just design it

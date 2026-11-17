@@ -3,6 +3,7 @@ name: semantic-micro-interactions
 description: Define bounded interface feedback from a real state transition, including accessible visual motion, reduced-motion and input-equivalent behavior, and an optional semantic sound hook without owning audio playback. Use when a control, gesture, validation, progress state, or completion needs meaningful feedback rather than decorative animation, or to review existing interaction feedback against those rules. Triggers on review this animation,  micro-interaction, interaction motion, button feedback, state transition, drag settle, satisfying interaction, reduced motion, hover feedback, completion animation, semantic motion.
 handoffs:
   - to: sound-effects
+    plugin: humane-craft
     when: an approved interaction map contains an opt-in soundEvent that needs an audio palette and asset
   - to: walkthrough
     when: the mapped interactions have been implemented in an operable interface and need task-context verification
@@ -78,7 +79,7 @@ provider, autoplay flag, volume, preload or mixer configuration. Sound is off
 until the person opts in, silent operation preserves the same meaning, and rapid
 events are deduplicated.
 
-Hand an approved `soundEvent` to `humane:sound-effects`; that skill owns the
+Hand an approved `soundEvent` to `humane-craft:sound-effects`; that skill owns the
 palette, generated asset, receipt and playback guidance. Do not add a sound
 merely because the interface moves.
 

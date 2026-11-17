@@ -8,10 +8,12 @@ handoffs:
     when: the artifact claims a transformation and the claim needs stating as a hypothesis
 accepts:
   - from: type-specimen
+    plugin: humane-craft
   - from: ux-writing
   - from: prototype
   - from: jtbd
   - from: brandkit
+    plugin: humane-craft
   - from: review
 ---
 

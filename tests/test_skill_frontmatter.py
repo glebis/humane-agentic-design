@@ -12,7 +12,12 @@ import re
 import unittest
 from pathlib import Path
 
-SKILLS_DIR = Path(__file__).resolve().parent.parent / "humane" / "skills"
+ROOT = Path(__file__).resolve().parent.parent
+SKILLS_DIR = ROOT / "humane" / "skills"          # the core plugin
+CRAFT_SKILLS_DIR = ROOT / "humane-craft" / "skills"
+# humane ships as two plugins in one marketplace; skill names stay unique
+# across both, and a handoff between them carries `plugin: <name>`.
+PLUGIN_SKILL_DIRS = {"humane": SKILLS_DIR, "humane-craft": CRAFT_SKILLS_DIR}
 
 # Not a style budget — a ceiling. Descriptions sit in context permanently, so a
 # runaway one costs every session that never invokes the skill.
@@ -20,7 +25,19 @@ MAX_DESCRIPTION_CHARS = 1200
 
 
 def skill_files():
-    return sorted(SKILLS_DIR.glob("*/SKILL.md"))
+    return sorted(p for d in PLUGIN_SKILL_DIRS.values() for p in d.glob("*/SKILL.md"))
+
+
+def plugin_of(path):
+    """The plugin a skill file ships in."""
+    for plugin, directory in PLUGIN_SKILL_DIRS.items():
+        if directory in path.parents:
+            return plugin
+    raise AssertionError(f"{path} is in no known plugin")
+
+
+def all_markdown():
+    return sorted(p for d in PLUGIN_SKILL_DIRS.values() for p in d.glob("*/**/*.md"))
 
 
 def parse_frontmatter(path):
@@ -97,9 +114,9 @@ class TestSkillFrontmatter(unittest.TestCase):
         # the user does have as slash commands (`/tufte-report`, `/nano-banana`)
         # are deliberately not checked.
         own = {p.parent.name for p in skill_files()}
-        for path in sorted(SKILLS_DIR.glob("*/**/*.md")):
+        for path in all_markdown():
             stale = {m for m in re.findall(r"`/([a-z][a-z0-9-]*)`", path.read_text(encoding="utf-8")) if m in own}
-            with self.subTest(file=str(path.relative_to(SKILLS_DIR))):
+            with self.subTest(file=str(path.relative_to(ROOT))):
                 self.assertEqual(
                     stale,
                     set(),
@@ -111,7 +128,7 @@ class TestSkillFrontmatter(unittest.TestCase):
         # The inline check above reads backticked spans only, so a usage block
         # like "```\n/persona-review path/to/doc.md\n```" slipped through it.
         own = {p.parent.name for p in skill_files()}
-        for path in sorted(SKILLS_DIR.glob("*/**/*.md")):
+        for path in all_markdown():
             fences = re.findall(r"```.*?```", path.read_text(encoding="utf-8"), flags=re.S)
             stale = {
                 m
@@ -119,13 +136,29 @@ class TestSkillFrontmatter(unittest.TestCase):
                 for m in re.findall(r"(?m)(?:^|\s)/([a-z][a-z0-9-]*)\b", block)
                 if m in own
             }
-            with self.subTest(file=str(path.relative_to(SKILLS_DIR))):
+            with self.subTest(file=str(path.relative_to(ROOT))):
                 self.assertEqual(
                     stale,
                     set(),
                     f"{path}: a code block invokes {sorted('/' + s for s in stale)}; "
                     "humane skills are invoked as `humane:<skill>`",
                 )
+
+    def test_invocations_use_the_plugin_that_ships_the_skill(self):
+        # `humane:brandkit` stopped resolving the day brandkit moved to
+        # humane-craft. A stale prefix reads as a working invocation.
+        owner = {p.parent.name: plugin_of(p) for p in skill_files()}
+        for path in all_markdown():
+            text = path.read_text(encoding="utf-8")
+            for prefix, name in re.findall(r"\b(humane(?:-craft)?):([a-z][a-z0-9-]*)\b", text):
+                if name not in owner:
+                    continue
+                with self.subTest(file=str(path.relative_to(ROOT)), skill=name):
+                    self.assertEqual(
+                        prefix, owner[name],
+                        f"{path}: invokes `{prefix}:{name}`, but `{name}` ships in "
+                        f"`{owner[name]}`",
+                    )
 
 
 if __name__ == "__main__":

@@ -10,11 +10,16 @@ nielsen-heuristics walkthrough review before-after brandkit brand-illustrate
 design-frameworks""".split())
 
 
+CRAFT = {"brandkit", "brand-illustrate", "type-specimen", "sound-effects"}
+
+
 def test_readme_inventory_matches_complete_package():
-    actual = {p.parent.name for p in (ROOT / "humane/skills").glob("*/SKILL.md")}
+    core = {p.parent.name for p in (ROOT / "humane/skills").glob("*/SKILL.md")}
+    craft = {p.parent.name for p in (ROOT / "humane-craft/skills").glob("*/SKILL.md")}
     documented = set(re.findall(r"^\| `([\w-]+)` \|", (ROOT / "README.md").read_text(), re.M))
-    assert actual == EXPECTED
-    assert documented == actual
+    assert craft == CRAFT
+    assert core == EXPECTED - CRAFT
+    assert documented == core | craft
 
 
 def test_both_hosts_load_the_packaged_guidance():
@@ -42,5 +47,6 @@ def test_adapter_and_new_skills_are_connected():
     assert "typography" in review["orchestrates"]
     assert {"from": "design-frameworks"} in review["accepts"]
     walk = parse_frontmatter(skills / "walkthrough/SKILL.md")
+    accepted = {entry["from"] for entry in walk["accepts"]}
     for name in ("sound-effects", "semantic-micro-interactions", "narrative-scrollytelling"):
-        assert {"from": name} in walk["accepts"]
+        assert name in accepted

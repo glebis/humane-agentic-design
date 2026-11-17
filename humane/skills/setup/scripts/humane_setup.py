@@ -48,7 +48,7 @@ SETTINGS = {
     "token_base":    ("HUMANE_TOKEN_BASE",   "~/design-tokens/base.tokens.json",
                       "global brand base that projects layer over"),
     "image_backend": ("HUMANE_IMAGE_BACKEND", "auto",
-                      "generator for brand-illustrate (auto | name | name:/path)"),
+                      "generator for humane-craft image skills and tokens generate (auto | name | name:/path)"),
     "task_export":   ("HUMANE_TASK_EXPORT",  "none",
                       "where nielsen-heuristics files findings (linear | beads | none)"),
     "language":      ("HUMANE_LANGUAGE",     "en",
@@ -293,7 +293,7 @@ def check_project_tokens(project_dir=None):
 
 
 def check_image_backend(cfg, project_dir=None):
-    """Delegates to brand-illustrate's own resolver — one source of truth for
+    """Delegates to the shared image_backend resolver — one source of truth for
     where backends live, rather than a second list that drifts.
 
     The check must judge the backend the user *chose*, not merely whether any
@@ -304,7 +304,7 @@ def check_image_backend(cfg, project_dir=None):
     found, how = _probe_backends(project_dir)
     if not found:
         return _missing("image backend", "none found",
-                        "optional — brand-illustrate writes prompts.md without one; "
+                        "optional — humane-craft:brand-illustrate writes prompts.md without one; "
                         "install gpt-image-2 or nano-banana to generate in place")
     names = ", ".join(sorted(found))
     wanted = _canonical_image_backend(
@@ -324,23 +324,28 @@ def check_image_backend(cfg, project_dir=None):
 
 
 def _probe_backends(project_dir=None):
-    """Import brand-illustrate's probe if it is reachable; otherwise say so."""
+    """Probe image backends with the shared resolver, without importing a skill.
+
+    `image_backend.py` is vendored identically into design-tokens (core) and
+    the humane-craft image skills. Load the core copy by file path, so the
+    doctor works whether or not humane-craft is installed.
+    """
+    import importlib.util
+
     here = pathlib.Path(__file__).resolve()
-    candidates = [here.parents[2] / "brand-illustrate" / "scripts"]
-    for c in candidates:
-        if (c / "illustrate.py").is_file():
-            sys.path.insert(0, str(c))
-            try:
-                import illustrate  # noqa: E402
-                # Pass the directory being diagnosed. Without it, `doctor
-                # --project-dir /elsewhere` reads a humane.json from the shell's
-                # cwd and reports on a project nobody asked about.
-                return illustrate.probe_backends(project_dir), "via brand-illustrate"
-            except Exception:
-                break
-            finally:
-                sys.path.pop(0)
-    return {}, "brand-illustrate not reachable"
+    module_path = here.parents[2] / "design-tokens" / "scripts" / "dtokens" / "image_backend.py"
+    if not module_path.is_file():
+        return {}, "image_backend.py not reachable"
+    try:
+        spec = importlib.util.spec_from_file_location("humane_image_backend", module_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        # Pass the directory being diagnosed. Without it, `doctor
+        # --project-dir /elsewhere` reads a humane.json from the shell's cwd
+        # and reports on a project nobody asked about.
+        return module.probe_backends(project_dir), "via the shared image_backend resolver"
+    except Exception:
+        return {}, "image_backend.py failed to load"
 
 
 def check_task_export(cfg):
@@ -466,6 +471,12 @@ def check_humane_copies(project_dir=None, roots=None, canonical_root=None,
         return [_ok("humane copies", "canonical skills not found; skipped")]
     ours = {p.name: p for p in sorted(canonical_root.iterdir())
             if p.is_dir() and (p / "SKILL.md").is_file()}
+    # humane-craft sits beside the core plugin in a checkout; its skills drift
+    # the same way, so compare them too when the sibling is present.
+    craft_root = canonical_root.parent.parent / "humane-craft" / "skills"
+    if craft_root.is_dir() and craft_root != canonical_root:
+        ours.update({p.name: p for p in sorted(craft_root.iterdir())
+                     if p.is_dir() and (p / "SKILL.md").is_file() and p.name not in ours})
     if not ours:
         return [_ok("humane copies", "canonical skills not found; skipped")]
 

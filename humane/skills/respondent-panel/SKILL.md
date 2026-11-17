@@ -4,10 +4,15 @@ description: Run a panel of independent synthetic respondents against copy, a sl
 handoffs:
   - to: ux-writing
     when: the panel shows copy landing wrong and the rewrite is owed
+  - to: before-after
+    when: the artifact claims a transformation and the claim needs stating as a hypothesis
 accepts:
   - from: type-specimen
   - from: ux-writing
   - from: prototype
+  - from: jtbd
+  - from: brandkit
+  - from: review
 ---
 
 # Respondent Panel

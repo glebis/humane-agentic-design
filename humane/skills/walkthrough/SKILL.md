@@ -6,6 +6,14 @@ handoffs:
     when: a mobile-tier finding is a tap target or horizontal scroll
   - to: design-tokens
     when: a walkthrough finding is a contrast failure
+  - to: ux-writing
+    when: a step breaks because of wording and the rewrite is owed
+  - to: nielsen-heuristics
+    when: a break is a principle violation that needs inspecting beyond this task
+  - to: before-after
+    when: a blocked task now completes and the walk is evidence the change worked
+  - to: jtbd
+    when: the outcome is still underserved after the fix and the job itself may be wrong
 accepts:
   - from: jtbd
   - from: nielsen-heuristics

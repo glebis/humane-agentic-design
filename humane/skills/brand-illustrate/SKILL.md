@@ -1,9 +1,6 @@
 ---
 name: brand-illustrate
-description: Turn design tokens into a coherent, on-brand illustration set through a short step-by-step questionnaire, then generate with whichever image backend is installed (gpt-image-2 / nano-banana). Assembles the prompt scaffold from the token palette + brand block, merges layout-rules de-slop negatives, requests platform preset sizes, saves a reusable recipe, and hands the batch to review. Use when a project already has a token set and needs images that match it, or when an earlier batch should be re-run from its saved recipe. Triggers on brand illustrations, on-brand images, illustration set, generate images matching my brand, illustrate this section on-brand, contact sheet.
-handoffs:
-  - to: review
-    when: a generated batch needs reviewing before it ships
+description: Turn design tokens into a coherent, on-brand illustration set through a short step-by-step questionnaire, then generate with whichever image backend is installed (gpt-image-2 / nano-banana). Assembles the prompt scaffold from the token palette + brand block, merges layout-rules de-slop negatives, requests platform preset sizes, saves a reusable recipe, and opens a contact sheet for a person to look at. Use when a project already has a token set and needs images that match it, or when an earlier batch should be re-run from its saved recipe. Triggers on brand illustrations, on-brand images, illustration set, generate images matching my brand, illustrate this section on-brand, contact sheet.
 accepts:
   - from: design-tokens
 ---
@@ -64,8 +61,6 @@ plain numbered question otherwise. Never dump all seven steps at once.
 > **Claude Code extras:** use `AskUserQuestion` for the multiple-choice steps
 > (purpose, platforms, backend, budget) — it renders the presets as pickable
 > options. On other agents, list the options as plain text and read back the reply.
-> If a stale `OPENAI_API_KEY` env var shadows a keychain/SOPS key, invoke the
-> gpt-image-2 path with `OPENAI_API_KEY=""` so the backend decrypts its own.
 
 ### Step 0 — Reuse last recipe? (only if one exists)
 
@@ -176,13 +171,18 @@ A timestamped batch directory containing:
 - and, next to the **token file**, `<tokenset>.illustrate-recipe.json` — the
   resolved answers, so the next batch starts from Step 0, not from zero.
 
-## Review handoff
+## Looking at the batch
 
-After generation, offer review:
+After generation, offer a way to look at it:
 - if the `cull` CLI is available, import the batch dir for rating / shortlisting
   ("open these in Cull");
-- otherwise open the generated `contact-sheet.html` — it already follows
-  layout-rules (real headings, honest filenames, theme-aware, no eyebrow labels).
+- otherwise open the generated `contact-sheet.html`.
+
+This is a person looking at the images, not a review. No humane skill reviews
+imagery yet: `humane:review` has no image domain, so a batch sent there comes
+back **Not reviewed**. Do not describe the batch as reviewed, and do not certify
+the contact sheet against `layout-rules` here — a skill does not review its own
+output.
 
 ## Coherence, honestly
 

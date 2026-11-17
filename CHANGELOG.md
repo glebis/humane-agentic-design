@@ -33,6 +33,47 @@ What you can do with `humane` that you could not do before, newest first.
 
 ---
 
+## 0.26.0 — 2026-11-17
+
+### Fix a reviewed screen and see the verdict move
+
+1. Ask `humane:review` for a review, then say "fix them" once you have read the
+   findings.
+2. Each fix goes through the skill that owns it — wording through
+   `humane:ux-writing`, contrast through `tokens contrast`.
+3. The same mode re-runs on the same scope.
+4. You get the verdict before and after, which findings cleared, which remain,
+   and any new finding a fix introduced.
+
+### Fixed
+
+- `humane:nielsen-heuristics` reported findings grouped by heuristic, with no
+  Considered-but-Rejected or Verification section, and blocked only on severity
+  4 while `humane:review` blocked on any HIGH. It now emits the shared
+  five-column table, and both use one severity mapping owned by `humane:review`,
+  so a finding gives the same verdict either way.
+- `humane:review` ended every run with nowhere to go. It now offers
+  `humane:respondent-panel` for copy problems and runs `humane:persona-review`
+  in its document pipeline.
+- `humane:persona-review` and `humane:typography` were unreachable in the
+  handoff graph, and `humane:walkthrough` routed findings to skills its
+  frontmatter never named. `graph.py` now shows every route the skills' own text
+  describes.
+- `humane:persona-review` rewrote the reviewed document itself. It now hands the
+  rewrite to `humane:ux-writing`.
+- `humane:brand-illustrate` claimed to hand its batch to `humane:review`, which
+  has no image domain. It now says the contact sheet is for a person to look at,
+  and that no skill reviews imagery yet.
+- `humane:layout-rules` restated contrast thresholds and dropped APCA in its
+  checklist. Rule 12 now requires a `tokens contrast` pass at body level, and
+  `humane:design-tokens` is the only place thresholds live.
+- `humane:setup` repeated one placeholder line where its commands used to be,
+  and claimed the script never installs. The commands are back, and the
+  guardrail says `install` runs the doctor's printed command after a per-command
+  yes.
+- A personal design-interview file shipped inside `humane:design-tokens`. It is
+  no longer packaged.
+
 ## 0.25.0 — 2026-10-12
 
 ### Sketch a sequence of moves as a hand-drawn storyboard

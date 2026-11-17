@@ -1,6 +1,8 @@
 ---
 name: typography
 description: Review or mechanically format English and Russian text for microtypography, protected word pairs, punctuation and symbol artifacts, and spelling while keeping editorial choices separate from safe corrections. Use when polishing prose or UI copy after the wording is settled, or when an agent-generated draft contains suspicious dashes, symbols, spacing, or Markdown residue. Triggers on typography, microtypography, typographic cleanup, nonbreaking spaces, protected pairs, punctuation cleanup, spelling pass, editorial pass, LLM artifacts, smart quotes, Russian typography, английская типографика, русская типографика, неразрывные пробелы, редактура текста.
+accepts:
+  - from: ux-writing
 ---
 
 # Typography

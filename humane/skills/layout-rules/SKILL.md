@@ -30,7 +30,7 @@ A defect-class avoid-list for tool/dashboard UIs. Every rule is a bug or design 
 - [ ] Every verdict/summary line adds a conclusion or names a linked entity (rules 5, 8)
 - [ ] Every metric is informative or clickable-to-filter (rules 6–7)
 - [ ] Tables sortable + filterable, tabular-nums (rule 10)
-- [ ] Faintest text token clears 4.5:1 on both themes (rule 12)
+- [ ] Faintest text token passes `tokens contrast` at body level on both themes (rule 12)
 - [ ] Every app location has a URL; reload restores it exactly (rule 16)
 - [ ] `[hidden]{display:none}` for every display-classed component; close/reset logic before early returns in delegated handlers (rules 18–19)
 - [ ] SVG interactives: focus ring, keyboard activation, tap-tooltips (rules 22–23)

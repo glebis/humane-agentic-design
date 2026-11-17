@@ -6,6 +6,8 @@ handoffs:
     when: the transformation claim has no evidence behind it in the corpus
 accepts:
   - from: jtbd
+  - from: walkthrough
+  - from: respondent-panel
 ---
 
 # Before/After Transformation Grid

@@ -14,8 +14,11 @@ Two jobs, in this order: **find out what is actually wrong**, then **fix only
 what the user agrees to fix**. Never the other way round — a setup flow that
 installs first and reports afterwards is one that installs things nobody wanted.
 
-See `references/commands.md` for the command catalog and expected install flow.
+Everything runs through one script, starting with the diagnosis:
 
+```bash
+scripts/humane_setup.py doctor   # read-only: config, every check, and the fix for each gap
+```
 
 `doctor` writes nothing, installs nothing, and never asks for a key. It exits 1
 only on a genuinely blocking gap; missing optional pieces exit 0, because most
@@ -25,7 +28,8 @@ of the cycle works without them.
 
 | Need | Read |
 | --- | --- |
-| Setup command catalog, install commands, and drift checks | `references/commands.md` |
+| Every command, and the gap-to-install-command map | `references/commands.md` |
+| Where each skill writes its artifacts | `references/paths.md` |
 
 ## Configuration
 
@@ -123,16 +127,20 @@ questions they have no opinion on — a first-time user usually needs
 
 Then write it, naming the file and scope out loud:
 
-See `references/commands.md` for the command catalog and expected install flow.
-
+```bash
+scripts/humane_setup.py config --set corpus_root=~/work/jtbd --scope global
+scripts/humane_setup.py config --set language=ru --scope project
+```
 
 ## Step 3 — Install what they confirm
 
 The doctor prints the exact command for every gap, and `install` runs those
 same strings — never a second recipe that can drift from them:
 
-See `references/commands.md` for the command catalog and expected install flow.
-
+```bash
+scripts/humane_setup.py install                 # list the fixable gaps
+scripts/humane_setup.py install "browser tool"  # run one, confirming first
+```
 
 Each command is confirmed individually; non-interactive runs refuse without
 `--yes` rather than reading piped input as consent. Fixes that are agent slash
@@ -141,18 +149,17 @@ After running, `install` re-runs the doctor: the verdict is the doctor's, not
 the installer's.
 
 **Run installs only after the user says yes, one at a time, showing the command
-first.** Each of these reaches outside the repo, and two of them need money or
-credentials.
-
-See `references/commands.md` for the gap-to-command map.
+first.** Each one reaches outside the repo. The image generator also needs a
+paid API key. The gap-to-command map, with a note on each, is in
+`references/commands.md`.
 
 **On install scope.** `npx skills add` defaults to *Project*, which puts a copy
 in `./.agents/skills`. That copy will drift from a global one, and drift between
 copies of a skill is a known failure of this method — pick global unless the
 user genuinely wants this project pinned, and say which you chose.
 
-**Never store a key.** If a generator needs `OPENAI_API_KEY` or
-`GEMINI_API_KEY`, say which variable is missing and let the user place it in
+**Never store a key.** If a generator needs `OPENAI_API_KEY`, `GEMINI_API_KEY`,
+or `ELEVENLABS_API_KEY`, say which variable is missing and let the user place it in
 their own secret store. This skill does not read, write, print, or pass keys.
 
 ## Step 4 — Re-run the doctor
@@ -169,11 +176,15 @@ and stop. If something still fails, say so plainly with the remaining fix —
 - **Never handle secrets.** Name the missing variable; never ask for its value.
 - **Absent is a valid state.** Report a missing optional piece with what it
   would enable, not as a failure to be fixed.
-- **The script stays read-only.** `humane_setup.py` diagnoses and edits its own
-  config file — nothing else. Installs are run by the operator with the user
-  watching, because a doctor that installs silently is a doctor you stop
-  trusting.
+- **Only `install` runs commands, and only the doctor's own.** `doctor` and
+  `config` are read-only apart from the config file `config --set` names.
+  `install` executes the exact fix string the doctor printed, in a shell, after
+  a per-command `y`. `--all --yes` skips those prompts, so use it only when the
+  user has said yes to the whole printed list. A doctor that installs silently
+  is a doctor you stop trusting.
 
 ## Tests
 
-See `references/commands.md` for the command catalog and expected install flow.
+```bash
+cd humane/skills/setup && python3 -m unittest discover -s tests -v
+```

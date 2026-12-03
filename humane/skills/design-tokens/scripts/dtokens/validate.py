@@ -149,12 +149,14 @@ def contrast_warnings(resolved, spec=None):
 
 def warnings(tree):
     """All non-fatal advisories for a tree: the brand-style contract, any
-    non-DTCG dimension/duration values kept verbatim, and failing contrast
-    pairs. Best-effort — resolved checks are skipped if the tree can't resolve."""
+    non-DTCG dimension/duration values kept verbatim, failing contrast
+    pairs, and token rationale that is malformed or contradicted. Best-effort — resolved checks are skipped if the tree can't resolve."""
     resolved = _safe_resolve(tree)
+    from . import rationale as _rationale
     return (brand_warnings(tree)
             + dimension_warnings(resolved)
-            + contrast_warnings(resolved, _contrast_spec(tree)))
+            + contrast_warnings(resolved, _contrast_spec(tree))
+            + _rationale.warnings(tree, resolved))
 
 
 def _contrast_spec(tree):

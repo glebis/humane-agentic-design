@@ -79,9 +79,12 @@ alarms: most are optional, and the cycle degrades honestly without them.
   single-project user never needs one.
 - **image backend** — optional. Without it `brand-illustrate` still writes every
   prompt to `prompts.md`; it just cannot generate in place.
-- **companions** — `interfaces` and `impeccable` are separate plugins humane
-  defers to. Absent is fine; the review skills mark those domains **Not
-  reviewed** rather than improvising rules they do not own.
+- **companions** — `interfaces`, `impeccable` and `modern-web-guidance` are
+  separate plugins humane defers to. `modern-web-guidance` (Chrome, Edge,
+  Firefox and MDN teams) answers which native web API builds a pattern; it needs
+  Node 22 and the network, which is why humane never calls it from a script.
+  Absent is fine; the review skills mark those domains **Not reviewed** rather
+  than improvising rules they do not own.
 - **browser tool** — optional. Without any rung of the ladder, driven
   walkthroughs fall back to asking the user to perform the steps, and `review`
   full mode reports the mobile tier **Not reviewed**. The fix the doctor

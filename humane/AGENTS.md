@@ -151,6 +151,16 @@ to `interfaces` (`better-typography`, `better-ui`, `better-colors`,
 **Not reviewed** and names what is missing; it never improvises the rules from
 memory or claims holistic coverage it did not have.
 
+For *which native web API* builds a pattern — dialogs, popovers, anchor
+positioning, view transitions, scroll-driven animations, and their browser
+fallbacks — `prototype`, `semantic-micro-interactions`,
+`narrative-scrollytelling` and `design-frameworks` defer to
+`modern-web-guidance` (the Chrome, Edge, Firefox and MDN teams' skill) when it
+is installed. It is a companion, never a dependency: it needs Node and the
+network, so no humane script calls it, and it is guidance for building, not a
+review domain. Inside humane's scope the humane owner wins; colour and contrast
+stay with `tokens contrast` whatever a companion guide suggests.
+
 ## Authoring conventions
 
 - **Every skill announces itself.** One line after the H1 —

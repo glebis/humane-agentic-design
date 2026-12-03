@@ -66,7 +66,9 @@ def _cmd_validate(args):
     # `errors`; only the brand-contract advisories remain warnings. Otherwise
     # print the full advisory set (brand + dimension) to stderr.
     if strict:
-        for w in validate_mod.brand_warnings(tree):
+        from . import rationale as rationale_mod
+        for w in (validate_mod.brand_warnings(tree)
+                  + rationale_mod.warnings(tree, validate_mod._safe_resolve(tree))):
             print(f"warning: {w}", file=sys.stderr)
     else:
         _print_warnings(tree)

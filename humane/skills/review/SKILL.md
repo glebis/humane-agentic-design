@@ -154,6 +154,10 @@ it is not, say so:
 > Craft domains (advanced type composition, animation implementation, a11y depth): **Not reviewed** — install
 > `interfaces@interfaces` for these.
 
+`modern-web-guidance` is implementation guidance for building, not a review
+domain. Having it installed does not turn a **Not reviewed** domain into a
+reviewed one.
+
 Domains 7 and 8 run only when the artifact has interaction feedback or a scroll
 story. When it does and they did not run, mark them **Not reviewed**. An
 external craft plugin does not substitute for their semantic contracts.

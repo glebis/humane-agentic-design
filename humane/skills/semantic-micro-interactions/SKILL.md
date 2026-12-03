@@ -138,3 +138,4 @@ Under `humane:review`, emit only the findings and let its format win.
 | Sound prompts, providers, files and playback layer | `sound-effects` |
 | Task success in the working interface | `walkthrough` |
 | Framework-specific animation craft and accessibility engineering depth | `interfaces` when installed; otherwise mark the implementation depth Not reviewed |
+| Which native web API builds a transition (view transitions, enter/exit animations, top-layer dialogs and popovers) and its browser fallback | `modern-web-guidance` when installed, consulted while building; it never overrides the interaction map or the reduced-motion contract |

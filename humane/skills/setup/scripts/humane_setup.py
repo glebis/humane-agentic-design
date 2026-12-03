@@ -407,6 +407,8 @@ def check_companions():
         ("interfaces", "typography, color, a11y, motion craft",
          "/plugin marketplace add jakubkrehel/skills && /plugin install interfaces@interfaces"),
         ("impeccable", "post-build audit and polish", "/plugin install impeccable"),
+        ("modern-web-guidance", "native web API choices while building",
+         "npx modern-web-guidance@latest install"),
     ]:
         hit = _find_skill_dir(name)
         out.append(_ok(f"companion: {name}", str(hit)) if hit else

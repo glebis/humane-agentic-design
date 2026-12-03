@@ -184,6 +184,7 @@ silently assumed.
 | How the prototype lands with strangers | `respondent-panel` |
 | Whether a person can complete a task on it | `walkthrough` |
 | Fitting the settled structure to an existing design system | `design-frameworks` |
+| Native platform patterns for the HTML rung (dialog, popover, anchor positioning) | `modern-web-guidance` when installed; without it the HTML rung still ships, and the "what is fake" note says which behaviour is hand-rolled |
 
 A prototype is never reviewed by this skill. It is handed to the reviewers as a
 first-class artifact and judged there, once, by the skill that owns each rule.

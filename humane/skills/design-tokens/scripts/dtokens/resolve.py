@@ -37,6 +37,12 @@ def resolve(tree):
         desc = node.get("$description")
         if desc:
             resolved[path]["description"] = desc
+        # Same rule for the rationale block (SKILL CONVENTION, see rationale.py):
+        # the alias's own reason, never the target's.
+        ext = node.get("$extensions")
+        why = ext.get("community.design-tokens.rationale") if isinstance(ext, dict) else None
+        if isinstance(why, dict):
+            resolved[path]["rationale"] = why
         return resolved[path]
 
     for path in idx:

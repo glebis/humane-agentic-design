@@ -1,6 +1,6 @@
 ---
 name: design-tokens
-description: Sets up, validates, resolves, and exports design tokens per the DTCG (Design Tokens Community Group) Format Module 2025.10 standard, and owns all colour contrast measurement and remediation — every text/background pair on both APCA Lc and the WCAG ratio via `tokens contrast`, with a fix that moves OKLCH lightness only. Use when the user wants to define a design token set globally or per project, compile tokens to CSS variables, layer a project's tokens over a global brand base, check whether a palette is readable, or produce an on-brand context file for other generation skills. Triggers on "set up design tokens", "create a token set", "compile tokens to CSS", "design system variables", "brand tokens", "check contrast", "WCAG", "APCA", "is this text readable", "contrast audit", "проверь контраст".
+description: Sets up, validates, resolves, and exports design tokens per the DTCG (Design Tokens Community Group) Format Module 2025.10 standard, and owns all colour contrast measurement and remediation — every text/background pair on both APCA Lc and the WCAG ratio via `tokens contrast`, with a fix that moves OKLCH lightness only. Use when the user wants to define a design token set globally or per project, compile tokens to CSS variables, layer a project's tokens over a global brand base, check whether a palette is readable, or produce an on-brand context file for other generation skills. Triggers on "set up design tokens", "create a token set", "compile tokens to CSS", "design system variables", "brand tokens", "check contrast", "WCAG", "APCA", "is this text readable", "contrast audit", "why is this token this value", "token rationale", "design decisions", "проверь контраст".
 handoffs:
   - to: brand-illustrate
     plugin: humane-craft
@@ -179,6 +179,44 @@ After scaffolding a set (`setup-edit`), or when editing a set whose validate/​
 3. **avoid** — "Anything specific this brand must never show?" Brand-specific negatives (stock-photo people, glossy 3D blobs, lens flares). Store as a list; these become DON'T lines. (The generic de-slop negatives are added downstream by `brand-illustrate`, so don't restate them here.)
 
 Optionally capture `voice`, `subjects`, and a terse `negativePrompt` tail when the user offers them. Confirm existing values on edit rather than re-asking from scratch.
+
+## Token rationale: why a value is what it is
+
+A token file keeps `32px` and forgets why it was not `24px`, and when it may
+be broken. Without the reason, nobody extends the set faithfully, human or
+agent. SKILL CONVENTION, on any token node:
+
+```json
+"gutter": {
+  "$value": "32px",
+  "$extensions": {
+    "community.design-tokens.rationale": {
+      "why": "one gutter that still reads as separation at 360px",
+      "range": ["24px", "40px"],
+      "except": ["dense data tables use space.sm"],
+      "approved": {"by": "design lead", "date": "2026-12-03"}
+    }
+  }
+}
+```
+
+- **`why`** is required once the block exists; the rest is optional.
+  Rationale itself is optional, so its absence is never reported.
+- **Record it when a value was argued for**, not for every token. A rationale
+  that restates the value ("8px because 8px") is noise.
+- `validate` and `use` **warn, never fail**, when a block has no `why`, a
+  `range` that is not `[min, max]`, or a value outside its own range.
+- **A unit mismatch is not a violation.** A `2rem` value against a `px` range,
+  or a `clamp()` value, is reported as *not checked (unmeasured)*: converting
+  needs a root size the file does not declare, and a guessed conversion would
+  turn a verification gap into a finding.
+- An alias carries its own rationale, never its target's.
+- DESIGN.md renders every block with a `why` as a **Decisions** table, so an
+  agent reading it knows what may move and what may not.
+
+Change the value outside its range only with a new `why`. An agent that
+needs to break a recorded decision says so and asks; it does not widen the
+range to make the warning go away.
 
 ## Previews, extraction, prompts, and DESIGN.md
 

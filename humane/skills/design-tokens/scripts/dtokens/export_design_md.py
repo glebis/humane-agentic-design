@@ -365,6 +365,14 @@ def to_design_md(resolved, name, description=None, brand=None, rich=False,
     if motion:
         lines += ["", "## Motion", ""]
         lines += _table(["Name", "Value", "Token", "Role"], motion)
+    # Decisions: why a value was chosen, its allowed range and exceptions, so
+    # an agent extending the set knows when it may move (rationale.py).
+    from . import rationale as _rationale
+    decisions = _rationale.rows(resolved)
+    if decisions:
+        lines += ["", "## Decisions", ""]
+        lines += _table(["Token", "Value", "Why", "Range", "Exceptions", "Approved"],
+                        decisions)
     lines += _brand_direction(brand or {})
     if rich:
         lines += _rich_sections(brand or {}, resolved)

@@ -89,6 +89,11 @@ version, or source locator is not safe evidence. Preserve native fields the
 adapter does not understand; for DTCG tokens, never infer type or purpose from a
 group name and never discard unknown extensions.
 
+When the system has no component for a need, check whether the web platform
+provides it natively (`modern-web-guidance`, when installed) before reporting
+the conflict. A native element goes into the fit plan as a candidate with its
+browser support stated; it still needs approval like any other write.
+
 ## 4. Produce a fit plan before a patch
 
 Map the implementation brief to native resources and return:

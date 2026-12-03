@@ -33,6 +33,31 @@ What you can do with `humane` that you could not do before, newest first.
 
 ---
 
+## 0.30.0 — 2026-12-03
+
+### Record why a token has its value, and when it may move
+
+1. On any token, add `$extensions["community.design-tokens.rationale"]` with a
+   `why`, and optionally a `range`, `except` list and `approved` (who, when).
+2. Run `tokens validate <file>`. It warns, never fails, when a rationale has no
+   `why`, a malformed `range`, or a value outside its own range. A value in a
+   different unit from its range is reported as not checked, not as a breach.
+3. Regenerate DESIGN.md. Every token with a `why` appears in a **Decisions**
+   table, so an agent extending the set knows what may move and what may not.
+
+### Build with native web APIs, via `modern-web-guidance`
+
+1. Install the Chrome, Edge, Firefox and MDN teams' skill:
+   `npx modern-web-guidance@latest install`.
+2. Run `humane:setup`. The doctor now lists it as a companion next to
+   `interfaces` and `impeccable`.
+3. `humane:prototype`, `humane:semantic-micro-interactions`,
+   `humane:narrative-scrollytelling` and `humane:design-frameworks` consult it
+   for which native API builds a dialog, popover, view transition or
+   scroll-driven animation, and for its browser fallback.
+4. It stays guidance for building: humane owners still win inside their scope,
+   and `humane:review` never counts it as a reviewed domain.
+
 ## 0.29.0 — 2026-11-17
 
 ### Install the method without the paid generators

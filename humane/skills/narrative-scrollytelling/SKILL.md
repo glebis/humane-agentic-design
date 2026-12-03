@@ -134,3 +134,4 @@ Under `humane:review`, emit only the findings and let its format win.
 | Sound generation, assets and playback | `sound-effects`, reached through the micro-interaction hook |
 | Task success and contextual verification | `walkthrough` |
 | Framework-specific scroll-animation craft and accessibility engineering depth | `interfaces` when installed; otherwise mark the implementation depth Not reviewed |
+| Which native web API builds a scroll effect (scroll-driven animations, view transitions) and its browser fallback | `modern-web-guidance` when installed, consulted while building; it never overrides the story map, the fallbacks above, or the reduced-motion contract |

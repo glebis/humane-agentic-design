@@ -37,16 +37,16 @@ The script is stdlib-only and has no dependencies.
 
 ## Named flows
 
-Six known sequences for common jobs live in `references/flows.md`, each with
-its trigger, steps, entry artifact and exit artifact. Every step runs on a
-declared route, and a test enforces it. When a request matches a flow's
-trigger, name the flow and its steps, then start the first step. The user can
-still run any single skill on its own.
+Six sequences for common jobs live in `references/flows.md`, each with a
+trigger, steps, entry artifact and exit artifact. When a flow matches, name
+its steps and intended result. For a request to choose a route, stop after
+the recommendation. For a request to do the work, start with the step that
+matches the request and follow the handoff rules below.
 
 | Flow | Starts with |
 | --- | --- |
 | F1 Fix one bad screen fast | `humane:review`, with permission to fix |
-| F2 Redesign an existing screen | `humane:walkthrough` baseline |
+| F2 Redesign an existing screen | `humane:review` of the current screen |
 | F3 Ship a landing page | `humane:jtbd` |
 | F4 Localize to Russian | `humane:ux-writing` on the source strings |
 | F5 Audit a competitor | `humane:walkthrough` on their product |
@@ -106,13 +106,19 @@ reactions hand the rewrite back.
 
 ## Honesty guards
 
-- **A handoff is a condition, not an instruction.** Each edge carries a `when:`.
-  If the condition did not occur, the cycle ends here — do not run the next
-  skill for completeness. A `humane:layout-rules` pass that found no contrast
-  issue does not hand to `humane:design-tokens`. The same holds for a step in a
-  named flow.
-- **Ask before continuing.** A handoff names what *could* come next. The user
-  decides whether it runs.
+- **Check the handoff condition.** Follow an edge only when its `when:` applies.
+  For example, a `humane:layout-rules` pass hands a pair to
+  `humane:design-tokens` only if it finds a contrast issue. Check this even
+  inside a named flow.
+- **Follow the requested scope.** When the user requests a whole flow or
+  approves a proposed sequence, carry the result into each applicable step
+  without asking again at routine handoffs. When they request one skill,
+  deliver its result and offer any applicable follow-up. Ask before extending
+  the agreed scope or choosing between routes that would change the result.
+- **Keep the receiving skill's approvals.** For example, `respondent-panel`
+  asks about the proposed panel. A request to review authorizes inspection;
+  applying fixes or taking external actions requires the user's permission
+  for that action.
 - **The graph is not coverage.** Following every edge is not a full review, and
   saying "I ran the cycle" is only true for the skills that actually ran. Name
   the ones that did not.

@@ -9,10 +9,14 @@ truth is `generate.py`'s / `prd.py`'s manifest, built by construction.
 
 WALKTHROUGH METRICS (per report; aggregate across seeds yourself)
 
+  Score one actor and one tier per fixture as pre-registered. A report that
+  declares multiple task outcomes needs its actor/tier reports scored separately.
+
   outcome_correct   the reported task success matches the manifest: `Blocked at
                     step N` on a broken flow, `Completed` / `Completed with
                     recovery` on the clean twin. A missing verdict is wrong, not
-                    skipped. `Completed incorrectly` is not a block.
+                    skipped. `Completed incorrectly` and `Not verified` are
+                    explicit outcomes that match neither fixture.
   break_located     the report names the break step - as `Blocked at step N`, or
                     as a HIGH finding whose Step(s) include it. null on clean.
   step_accuracy     1.0 iff the *verdict* names exactly the break step; null if
@@ -104,21 +108,29 @@ def parse_findings(text):
     return out
 
 
+_TASK_FIELD = re.compile(r"^[ \t#>+|\-]*task[ \t]+success[ \t]*(?:[.:|–—-][ \t]*|$)", re.I | re.M)
+_OUTCOMES = (
+    ("blocked", re.compile(r"\bblocked\s+at\s+step\s*(\d+)\b", re.I)),
+    ("completed_incorrectly", re.compile(r"\bcompleted\s+incorrectly\b", re.I)),
+    ("completed", re.compile(r"\bcompleted\b", re.I)),
+    ("not_verified", re.compile(r"\bnot\s+verified\b", re.I)),
+)
+
+
 def parse_verdict(text):
-    """-> ('blocked', N) | ('completed', None) | (None, None)."""
-    t = _strip_md(text)
-    m = re.search(r"(?i)task\s+success\s*[:\-—]*\s*(.{0,80})", t)
-    scope = m.group(1) if m else None
-    for hay in ([scope] if scope else []) + [t]:
-        b = re.search(r"(?i)blocked\s+at\s+step\s*(\d+)", hay)
-        if b:
-            return "blocked", int(b.group(1))
-        if re.search(r"(?i)completed\s+incorrectly", hay):
-            return "completed", None
-        if re.search(r"(?i)\bcompleted\b", hay):
-            return "completed", None
-        if scope:  # a Task success line that says neither
-            continue
+    """Read the declared task outcome, falling back to prose for unlabelled reports."""
+    text = _strip_md(text)
+    fields = _TASK_FIELD.finditer(text)
+    field = next(fields, None)
+    if next(fields, None):
+        return "multiple_outcomes", None
+    # A heading may put the value on the next line. Only the start of a named
+    # value is authoritative; the accompanying evidence can name other outcomes.
+    value = text[field.end():].lstrip() if field else text
+    for outcome, pattern in _OUTCOMES:
+        match = pattern.match(value) if field else pattern.search(value)
+        if match:
+            return outcome, int(match[1]) if outcome == "blocked" else None
     return None, None
 
 

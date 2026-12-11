@@ -77,9 +77,9 @@ outside the interface.
    job is done. This is what "task success" is measured against, and it must be
    decided *before* the walk.
 
-If no corpus exists, ask the user for the task and the actor, and record in the
-output that the task was supplied rather than derived. That is a weaker basis and
-the reader should know.
+If no corpus exists, use the task and actor from the brief. Ask for whichever
+is missing. Record that the brief supplied the task so readers can judge the
+basis for the walk.
 
 ## Step 2 — Pick the mode honestly
 
@@ -206,14 +206,20 @@ Every state actually reached, and how. Unhappy paths that could not be triggered
 are **Not verified**, with what remains — never reported as failures. "I could
 not make the payment fail" is a coverage gap, not a finding.
 
+**Task success.** Report the outcome at the declared mode and for each tier
+walked: `Completed`, `Completed with recovery`, `Completed incorrectly`,
+`Blocked at step N`, or `Not verified`. Cite the exact evidence for the
+success condition, wrong result, or blocking step. If the evidence cannot
+establish the outcome, use `Not verified` and name the missing observation.
+For example, to verify focus restoration, record which element held focus
+after closing the dialog.
+
 ### Verdict
 
-Both of these:
-
-- **Task success:** `Completed` · `Completed with recovery` · `Completed
-  incorrectly` · `Blocked at step N`.
-- **Overall:** `Block` (any HIGH), `Needs changes` (only MEDIUM/LOW), `Approve`
-  (no actionable findings and the claimed coverage was verified).
+For a standalone walk, use the verdict criteria in `review` (Output →
+Verdict). A missing observation essential to the task goes in Verification.
+Under `review`, hand over the task outcome and its evidence or gap alongside
+the findings. The orchestrator issues the verdict.
 
 ## What this method is and is not
 
@@ -230,8 +236,9 @@ that is affordable, do it and merge.
 
 ## Handoff
 
-- Breaks fixed → re-walk the *same* task, same actor, same success condition, so
-  the comparison is clean.
+- After a fix, re-walk the same task from the same entry state, with the same
+  actor, success condition and affected tiers. Keep the original evidence.
+  Pair each before and after outcome with its own locator or verification gap.
 - Task now completes → `before-after` can use the walk as the evidence that the
   change worked. A before/after grid backed by a blocked-then-completed task is
   a claim with a receipt.

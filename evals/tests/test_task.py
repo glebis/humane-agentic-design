@@ -200,9 +200,47 @@ class TestWalkthroughScorer(unittest.TestCase):
         self.assertFalse(r["break_located"])
         self.assertIsNone(r["step_accuracy"]["value"])
 
-    def test_completed_incorrectly_is_not_a_block(self):
-        r = tscore.score_walkthrough(MANIFEST, "Task success: Completed incorrectly")
-        self.assertFalse(r["outcome_correct"])
+    def test_explicit_unsuccessful_outcomes_override_incidental_prose(self):
+        for label, outcome in (("Completed incorrectly", "completed_incorrectly"),
+                               ("Not verified", "not_verified")):
+            report = (f"Step 1 completed.\n- **Task success:** `{label}` — "
+                      "blocked at step 3 in a different run.\nThe setup completed.")
+            for fixture in (CLEAN, MANIFEST):
+                with self.subTest(label=label, variant=fixture["variant"]):
+                    r = tscore.score_walkthrough(fixture, report)
+                    self.assertEqual(r["reported_outcome"], outcome)
+                    self.assertIsNone(r["reported_step"])
+                    self.assertFalse(r["verdict_missing"])
+                    self.assertFalse(r["outcome_correct"])
+            self.assertFalse(tscore.score_walkthrough(CLEAN, report)["false_block"])
+
+    def test_outcome_starts_the_named_value(self):
+        self.assertEqual(tscore.parse_verdict(
+            "### Task success\nCompleted with recovery. An earlier run blocked at step 3."),
+            ("completed", None))
+        self.assertEqual(tscore.parse_verdict(
+            "Task success: Pending evidence.\nThe setup completed."), (None, None))
+
+    def test_unlabelled_reports_can_still_state_the_outcome_in_prose(self):
+        for report, expected in (
+            ("The setup completed. The flow was blocked at step 3.", ("blocked", 3)),
+            ("Task success was blocked at step 3.", ("blocked", 3)),
+            ("The task completed with recovery.", ("completed", None)),
+            ("Completed with recovery. Dark mode was not verified.", ("completed", None)),
+            ("The task completed incorrectly.", ("completed_incorrectly", None)),
+            ("The task was not verified.", ("not_verified", None)),
+        ):
+            with self.subTest(report=report):
+                self.assertEqual(tscore.parse_verdict(report), expected)
+
+    def test_multiple_tier_outcomes_do_not_score_as_one_actor(self):
+        report = ("## Desktop\nTask success: Completed\n"
+                  "## Mobile\nTask success: Not verified")
+        for fixture in (CLEAN, MANIFEST):
+            with self.subTest(fixture=fixture["variant"]):
+                result = tscore.score_walkthrough(fixture, report)
+                self.assertEqual(result["reported_outcome"], "multiple_outcomes")
+                self.assertFalse(result["outcome_correct"])
 
     def test_missing_verdict_is_wrong_not_skipped(self):
         r = tscore.score_walkthrough(MANIFEST, "Looks fine to me.")

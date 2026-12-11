@@ -115,12 +115,12 @@ _TASK_FIELD = re.compile(r"^[ \t#>+\-]*(?:\d+[.)][ \t]+)?task[ \t]+success\b[ \t
                          r"(?:\((?P<scope>[^)\n]+)\)[ \t]*)?"
                          r"(?:[.:–—-][ \t]*|$)", re.I | re.M)
 _TIER = r"(?:desktop|mobile|phone|tablet|laptop)"
-_TIER_FIELD = re.compile(rf"\b({_TIER})(?:[ \t]+(?:tier|only))?[ \t]*[:–—-]\s*", re.I)
+_TIER_FIELD = re.compile(rf"\b({_TIER})(?:[ \t-]+(?:tier|only))?[ \t]*[:–—-]\s*", re.I)
 _TIER_SUFFIX = re.compile(rf"[ \t]+(?:\(\s*|on[ \t]+(?:a[ \t]+)?)({_TIER})\b", re.I)
 _HEADINGS = re.compile(r"^(#{1,6})[ \t]+(.+)$", re.M)
 _RESULT_COLUMNS = {"task success", "task outcome"}
 _TIER_COLUMNS = {"tier", "device"}
-_TIER_TITLE = re.compile(rf"{_TIER}(?:[ \t]+(?:tier|only))?", re.I)
+_TIER_TITLE = re.compile(rf"{_TIER}(?:[ \t-]+(?:tier|only))?", re.I)
 _LIST_MARKER = re.compile(r"^(?:[-+>]|\d+[.)])[ \t]+")
 _TASK_SUBJECT = re.compile(r"\b(?:task|flow)(?:\s+success)?\s+"
                            r"(?:(?:was|is|has been|could)\s+)?", re.I)

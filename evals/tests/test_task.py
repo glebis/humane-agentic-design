@@ -284,7 +284,7 @@ class TestWalkthroughScorer(unittest.TestCase):
         for manifest in (current, legacy):
             for value in ("Task success: Desktop: Completed", "Task success: Completed (desktop).",
                           "Task success (desktop): Completed", "## Desktop\nTask success: Completed",
-                          "## Desktop\nCompleted",
+                          "## Desktop\nCompleted", "## Desktop-only\nCompleted",
                           "| Device | Outcome |\n|---|---|\n| Desktop | Completed |"):
                 with self.subTest(current=manifest is current, value=value):
                     result = tscore.score_walkthrough(manifest, value)

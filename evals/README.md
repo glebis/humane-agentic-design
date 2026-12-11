@@ -165,6 +165,29 @@ and reports any created, modified or deleted file after: a review request must
 leave the tree byte-identical. `prd.py` seeds a PRD with known gaps for
 `persona-review` recall.
 
+**F2 plain HTML browser regression.** With `agent-browser` and Chromium
+installed (`agent-browser install`), run from the repo root:
+
+```sh
+python3 evals/task/redesign.py --out evals/task/runs/f2-reference
+```
+
+Use a new output directory for each run. The test opens the same local project
+page before and after the accepted redesign. On desktop and at phone size it
+checks that the baseline blocks the pickup lookup and that the redesigned
+disclosure reveals Cedar's locker and code while Willow's details stay closed.
+Each phase saves its screenshots and browser command log. A successful run
+writes both outcomes to `report.json`.
+
+To evaluate an implementer's work, give them a copy of
+`task/fixtures/redesign/baseline.html` and the adjacent `brief.txt`. Run the
+same command with `--candidate /path/to/index.html` to check their standalone
+HTML instead of the bundled reference. The candidate must use the accepted
+prototype's `Cedar pickup details` label. The browser check uses pointer input
+at both sizes. It measures the implemented task outcome. Evaluating whether an
+agent followed the F2 handoffs or reported its own evidence requires an actual
+agent run.
+
 ### Coverage of the core skills
 
 | Skill | Pathway | Not evaluated, and why |

@@ -1,0 +1,13 @@
+A returning library member has two items awaiting pickup. They start on the
+reservations page with all details closed and need Cedar's locker and pickup code.
+
+| Reservation | Locker | Pickup code |
+| --- | --- | --- |
+| Cedar | C-17 | 4826 |
+| Willow | B-04 | 9173 |
+
+The accepted prototype has one disclosure per reservation, with the locker and
+pickup code grouped together inside. Label Cedar's disclosure “Cedar pickup details”.
+Implement the prototype in index.html and repeat the same task on desktop and
+at phone size. The task succeeds when Cedar, Locker C-17 and Pickup code 4826
+are visible together after opening Cedar's disclosure.

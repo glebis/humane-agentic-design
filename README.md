@@ -31,10 +31,10 @@ Add `semantic-micro-interactions` for bounded state feedback,
 when optional audio serves a clear purpose. `walkthrough` attempts the task;
 `review` consolidates domain findings and coverage into one verdict.
 
-This is a suggested path, not a requirement to run every skill. Start directly
-with a review or another bounded task when context already exists.
-`using-humane` reads conditional handoffs from skill metadata. Those routes do
-not automatically execute the next skill.
+You can ask for one skill or a whole flow. A single-skill request ends with
+its result and any suggested follow-up. If you request or accept a flow,
+the agent continues through the steps whose conditions apply. Each skill
+still asks for the decisions it needs, such as approval of a proposed panel.
 
 `before-after` expresses a transformation hypothesis or messaging grid. It is
 not proof of observed improvement. Synthetic personas and respondents can expose
@@ -85,8 +85,7 @@ so.
 
 ## Install and host support
 
-The repository contains the **v0.29.0** packages. A local checkout
-does not update installed copies or publish a release.
+See the [changelog](CHANGELOG.md) for the version in this checkout and its changes.
 
 ### pi
 

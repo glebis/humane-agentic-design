@@ -1,21 +1,22 @@
 # Named flows
 
-A flow is a known sequence of skills for a common job, built only from routes the
-graph already declares. Offer the flow when a request matches its trigger. Then
-run it one step at a time, and ask before each step, as with any handoff.
+A flow describes a route from an entry artifact to a result. Offer it when the
+request matches its trigger. Once the user requests or accepts the sequence,
+carry each result forward under the [handoff rules](../SKILL.md#honesty-guards).
 
-How the **Steps** line reads, and how `tests/test_flows.py` checks it:
+Each **Steps** line describes one route. When a flow has alternatives, follow
+the line that matches the project. `tests/test_flows.py` checks each route.
 
 - `skill` — a humane skill. Each skill after the first must be reachable from an
   **earlier** step in the same flow: the earlier step hands off to it or
   orchestrates it.
-- `skill*` — the user enters this skill directly. No earlier step routes to it,
-  so it carries the asterisk instead of a declared edge.
+- `skill*` — the user enters this skill directly, including by requesting a
+  flow that calls for it after work outside Humane.
 - `[gap: …]` — a step no humane skill owns yet. Say so when the flow reaches
   it. Do not improvise the step from memory.
 
-A flow is not coverage. If a step was skipped or did not apply, the report says
-so.
+Report which steps ran, which were skipped and why. If a missing input blocks
+a later step, name the input and the step that needs it.
 
 ---
 
@@ -27,20 +28,40 @@ so.
 **Out:** the verdict before and after, the findings that cleared, and the
 changed files.
 
-Run `review` in `quick` mode. When the user gives permission to fix, run its
-fix-and-re-review loop. That loop is part of `review`, so no other step is
-needed.
+Run `review` in `quick` mode. If the request includes fixes, continue into
+its fix-and-re-review loop. A review-only request ends with the findings and
+verdict.
 
 ## F2 — Redesign an existing screen
 
 **Trigger:** "redesign this", "this flow needs rethinking", "rebuild this screen".
-**Steps:** `walkthrough*` → `nielsen-heuristics` → `review` → `prototype` → `design-frameworks` → `review`
-**In:** a live screen, and one job from the `jtbd` corpus.
-**Out:** a fitted implementation, with the verdict before and after.
+**Steps:** `review` → `prototype` → `design-frameworks` → `review` (framework fit)
 
-The first `walkthrough` records the baseline: the same task, actor and success
-condition that the final `review` re-walks. When the first `review` shows the
-structure itself is wrong, it hands to `prototype`, and patching stops.
+**Steps:** `review` → `prototype` → [gap: project implementation] → `review*` (no framework fit needed)
+**In:** a live screen and a job for a specific actor, from the corpus or brief.
+**Out:** a baseline verdict. For an implemented change, include the new verdict
+and the before and after task evidence.
+
+Start with one `review` of the current screen. Its `walkthrough` captures the
+baseline and its `nielsen-heuristics` pass inspects the interface. If the
+structure supports the job, report the findings and use the review's
+fix-and-re-review loop for any local fixes the user requested.
+
+When the findings show that the job calls for a different structure, hand the
+open design question to `prototype`. Once the structure is accepted, carry the
+prototype and baseline task evidence into the applicable route.
+
+- If the structure needs fitting to an existing design system, use
+  `design-frameworks` and its operation preview. Its fallback for an
+  unmatched preset stays read-only.
+- If no framework fit is needed, as with a plain HTML screen, give the
+  accepted prototype and baseline to the project implementer. An
+  agent asked to implement can make the authorized project changes itself.
+  If the request ends at design, deliver the handoff and stop there.
+
+Once an implementation is available, give `review` the changed screen and the
+baseline evidence. For a requested end-to-end flow, resume directly and
+re-walk the same task on that screen.
 
 ## F3 — Ship a landing page
 

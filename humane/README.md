@@ -18,9 +18,9 @@ ship separately as [`humane-craft`](../humane-craft/README.md).
   `before-after`.
 
 For new work, frame the job, prototype an open question, fit the surviving
-structure to the system, and verify the important task. Existing work can enter
-at any relevant skill. The graph declares conditional ownership handoffs, not
-an automatically executed checklist.
+structure to the system, and verify the important task. Ask for one skill to
+get its result, or request a whole flow to continue through the applicable
+handoffs. Each skill retains its own approval steps.
 
 `ux-writing` owns wording; `typography` owns English/Russian mechanics.
 `narrative-scrollytelling` owns story order and scroll mapping;

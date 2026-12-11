@@ -216,10 +216,9 @@ burned-before users suspicious) is a targeting decision, not a rewrite mandate.
 
 ## Review Output Format
 
-Use this format when reviewing existing copy rather than writing new copy. If an
-orchestrator is running this skill as one domain of a larger review, hand it the
-findings and let its format, severity scale, consolidation, cap, and verdict take
-precedence over this section.
+Use this format for a standalone review of existing copy. Under `humane:review`,
+hand over the findings, locators for the strings and states checked, and any
+verification gaps. The orchestrator owns the format, severity, cap and verdict.
 
 ### Findings
 
@@ -258,5 +257,4 @@ finding.
 
 ### Verdict
 
-Exactly one: `Block` (a HIGH remains), `Needs changes` (only MEDIUM/LOW remain),
-or `Approve` (no actionable findings and the claimed coverage was verified).
+Use the criteria in `humane:review` (Output → Verdict).

@@ -155,7 +155,12 @@ one blocking break (`disabled-no-reason`, `silent-reject`, `hover-only`) and
 0–2 frictions at known steps, plus a clean twin. Blocking is proved by a guard
 model and structural assertions, and confirmed under jsdom except `hover-only`.
 Scores `outcome_correct`, `break_located`, `step_accuracy`, `friction_recall`,
-`false_block`. (B) `mutation.py` snapshots a fixture directory before an arm
+`false_block`. Supply the outcome and findings for the manifest actor on its
+mobile tier. A report that declares multiple outcomes or covers a different
+tier returns `scorable: false` and a reason on each null metric. Exclude that
+report from metric denominators until a matching single-tier report is supplied.
+
+(B) `mutation.py` snapshots a fixture directory before an arm
 and reports any created, modified or deleted file after: a review request must
 leave the tree byte-identical. `prd.py` seeds a PRD with known gaps for
 `persona-review` recall.

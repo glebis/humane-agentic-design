@@ -154,6 +154,9 @@ A token file is one theme (the convention is one override file per theme, merged
 before use). So run `contrast` **after** the merge, once per theme — a palette
 verified only in light mode is a palette half-verified.
 
+Under `humane:review`, hand over the command and measured pairs for each
+theme, any failures, and the requested pairs or themes still unmeasured.
+
 ## Brand-style extensions ($extensions)
 
 SKILL CONVENTION: a `$extensions["community.design-tokens.brand"]` block at the token-file root (`mood` adjectives, `imageryStyle`/`voice` prose, `subjects`, `avoid`, `negativePrompt`) feeds the prompt door: mood/imageryStyle join the brand clause, `avoid` becomes DON'T lines, `negativePrompt` an "Avoid:" tail. See `templates/brand-extensions.example.json` (worked ai-design example). Fidelity tests (`references/prompt-fidelity-notes.md`): art-direction **prose** with hexes + color words beats both the bare comma-clause and strict constraint blocks (which are unreliable on Nano Banana); provider capabilities in `references/providers.md`.

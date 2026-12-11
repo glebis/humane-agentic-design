@@ -195,7 +195,8 @@ Every skill that reviews rather than produces (`layout-rules`,
 `nielsen-heuristics`, `ux-writing`, `typography`, `walkthrough`, and the review
 modes of `semantic-micro-interactions` and `narrative-scrollytelling`) ends with the same shape, so
 `review` can consolidate them. When `review` orchestrates, the domain skills hand
-it findings and let its format, severity scale, cap, and verdict win:
+it findings and coverage as specified in `review`. Its format, severity scale,
+cap, and verdict apply:
 
 1. **Findings** — one table: Severity | Location | Before | After | Why. One
    root cause is one row, listing every affected location. Cite
@@ -208,7 +209,7 @@ it findings and let its format, severity scale, cap, and verdict win:
    with the reason. Not filler.
 3. **Verification** — what was actually checked, and how. Anything unchecked is
    **Not verified**, never a finding.
-4. **Verdict** — exactly one of `Block`, `Needs changes`, `Approve`.
+4. **Verdict** — use the criteria in `review` (Output → Verdict) to select exactly one of `Block`, `Needs changes`, `Approve`.
 
 Reviews are read-only unless the user also asked for the fixes to be applied.
 

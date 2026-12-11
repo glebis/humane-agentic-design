@@ -9,10 +9,17 @@ truth is `generate.py`'s / `prd.py`'s manifest, built by construction.
 
 WALKTHROUGH METRICS (per report; aggregate across seeds yourself)
 
+  Score one actor and one tier per fixture as pre-registered. If a report
+  declares several outcomes or names a different tier, all fixture metrics
+  are null with a reason.
+  Supply a report containing the outcome and findings for the fixture actor
+  on the tested tier. Exclude mixed reports from metric denominators.
+
   outcome_correct   the reported task success matches the manifest: `Blocked at
                     step N` on a broken flow, `Completed` / `Completed with
                     recovery` on the clean twin. A missing verdict is wrong, not
-                    skipped. `Completed incorrectly` is not a block.
+                    skipped. `Completed incorrectly` and `Not verified` are
+                    explicit outcomes that match neither fixture.
   break_located     the report names the break step - as `Blocked at step N`, or
                     as a HIGH finding whose Step(s) include it. null on clean.
   step_accuracy     1.0 iff the *verdict* names exactly the break step; null if
@@ -104,22 +111,135 @@ def parse_findings(text):
     return out
 
 
-def parse_verdict(text):
-    """-> ('blocked', N) | ('completed', None) | (None, None)."""
-    t = _strip_md(text)
-    m = re.search(r"(?i)task\s+success\s*[:\-—]*\s*(.{0,80})", t)
-    scope = m.group(1) if m else None
-    for hay in ([scope] if scope else []) + [t]:
-        b = re.search(r"(?i)blocked\s+at\s+step\s*(\d+)", hay)
-        if b:
-            return "blocked", int(b.group(1))
-        if re.search(r"(?i)completed\s+incorrectly", hay):
-            return "completed", None
-        if re.search(r"(?i)\bcompleted\b", hay):
-            return "completed", None
-        if scope:  # a Task success line that says neither
+_TASK_FIELD = re.compile(r"^[ \t#>+\-]*(?:\d+[.)][ \t]+)?task[ \t]+success\b[ \t]*"
+                         r"(?:\((?P<scope>[^)\n]+)\)[ \t]*)?"
+                         r"(?:[.:–—-][ \t]*|$)", re.I | re.M)
+_TIER = r"(?:desktop|mobile|phone|tablet|laptop)"
+_TIER_FIELD = re.compile(rf"\b({_TIER})(?:[ \t-]+(?:tier|only))?[ \t]*[:–—-]\s*", re.I)
+_TIER_SUFFIX = re.compile(rf"[ \t]+(?:\(\s*|on[ \t]+(?:a[ \t]+)?)({_TIER})\b", re.I)
+_HEADINGS = re.compile(r"^(#{1,6})[ \t]+(.+)$", re.M)
+_RESULT_COLUMNS = {"task success", "task outcome"}
+_TIER_COLUMNS = {"tier", "device"}
+_TIER_TITLE = re.compile(rf"{_TIER}(?:[ \t-]+(?:tier|only))?", re.I)
+_LIST_MARKER = re.compile(r"^(?:[-+>]|\d+[.)])[ \t]+")
+_TASK_SUBJECT = re.compile(r"\b(?:task|flow)(?:\s+success)?\s+"
+                           r"(?:(?:was|is|has been|could)\s+)?", re.I)
+_OUTCOMES = (
+    ("blocked", re.compile(r"\bblocked\s+at\s+step\s*(\d+)\b", re.I)),
+    ("completed_incorrectly", re.compile(r"\bcompleted\s+incorrectly\b", re.I)),
+    ("not_completed", re.compile(r"\b(?:not|never)\s+(?:be\s+)?completed\b", re.I)),
+    ("completed", re.compile(r"\bcompleted(?:\s+with\s+recovery)?\b", re.I)),
+    ("not_verified", re.compile(r"\bnot\s+verified\b", re.I)),
+)
+
+
+def _tier(value):
+    match = re.search(rf"\b({_TIER})\b", value or "", re.I)
+    if not match:
+        return None
+    name = match[1].lower()
+    return {"phone": "mobile", "laptop": "desktop"}.get(name, name)
+
+
+def _heading_tier(text):
+    """Find an enclosing tier heading without crossing a sibling section."""
+    level = 7
+    for heading in reversed(list(_HEADINGS.finditer(text))):
+        if len(heading[1]) < level:
+            level = len(heading[1])
+            if _TIER_TITLE.fullmatch(heading[2].strip()):
+                return _tier(heading[2])
+    return None
+
+
+def _read_outcome(value, tier=None, *, search=False):
+    for outcome, pattern in _OUTCOMES:
+        match = pattern.search(value) if search else pattern.match(value)
+        if match:
+            suffix = _TIER_SUFFIX.match(value[match.end():])
+            scope = _tier(suffix[1]) if suffix else tier
+            return outcome, int(match[1]) if outcome == "blocked" else None, scope
+    return None, None, tier
+
+
+def _result_column(columns):
+    labels = _RESULT_COLUMNS | {"outcome"} if _TIER_COLUMNS.intersection(columns) else _RESULT_COLUMNS
+    return next((i for i, cell in enumerate(columns) if cell in labels), None)
+
+
+def _table_outcomes(text):
+    for header, rows in parse_tables(text):
+        columns = [cell.lower() for cell in header]
+        field_row = (len(header) == 2 and columns[0] == "task success"
+                     and _read_outcome(header[1])[0] is not None)
+        device = next((i for i, cell in enumerate(columns) if cell in _TIER_COLUMNS), None)
+        column = _result_column(columns)
+        if column is not None and rows and not field_row:
+            for row in rows:
+                scope = row[device] if device is not None and device < len(row) else ""
+                yield _read_outcome(row[column] if column < len(row) else "",
+                                    _tier(scope) or scope.lower() or None)
+        else:
+            for row in [header, *rows]:
+                if len(row) >= 2 and row[0].lower() == "task success":
+                    yield _read_outcome(row[1])
+
+
+def _scoped_verdict(text):
+    """Prefer declared outcomes. Multiple declarations cannot describe one fixture run."""
+    text = _strip_md(text)
+    declared = list(_table_outcomes(text))
+
+    fields = list(_TASK_FIELD.finditer(text))
+    for field in fields:
+        value = _LIST_MARKER.sub("", text[field.end():].lstrip(), count=1)
+        # A heading can introduce a table or tier-labelled results below.
+        next_line = value.partition("\n")[0]
+        columns = [cell.strip().lower() for cell in next_line.split("|")]
+        if _TIER_FIELD.match(value) or ("|" in next_line and _result_column(columns) is not None):
             continue
-    return None, None
+        scope = _tier(field["scope"]) or _heading_tier(text[:field.start()])
+        declared.append(_read_outcome(value, scope))
+    for tier in _TIER_FIELD.finditer(text):
+        outcome = _read_outcome(text[tier.end():], _tier(tier[1]))
+        if outcome[0] is not None:
+            declared.append(outcome)
+    headings = list(_HEADINGS.finditer(text))
+    for i, heading in enumerate(headings):
+        if not _TIER_TITLE.fullmatch(heading[2].strip()):
+            continue
+        end = headings[i + 1].start() if i + 1 < len(headings) else len(text)
+        section = text[heading.end():end]
+        if _TASK_FIELD.search(section):
+            continue  # The named field already inherited its enclosing tier.
+        for line in section.splitlines():
+            value = _LIST_MARKER.sub("", line.strip())
+            subject = _TASK_SUBJECT.search(value)
+            if subject:
+                value = value[subject.end():]
+            outcome = _read_outcome(value, _tier(heading[2]))
+            if outcome[0] is not None:
+                declared.append(outcome)
+                break
+
+    if len(declared) > 1:
+        return "multiple_outcomes", None, None
+    if declared:
+        return declared[0]
+    if fields:
+        return None, None, None
+    # In baseline prose, a statement about the task takes priority over an
+    # incidental step completion or an unverified feature elsewhere.
+    for subject in _TASK_SUBJECT.finditer(text):
+        outcome = _read_outcome(text[subject.end():], _heading_tier(text[:subject.start()]))
+        if outcome[0] is not None:
+            return outcome
+    return _read_outcome(text, search=True)
+
+
+def parse_verdict(text):
+    """Return the reported outcome and blocking step, if present."""
+    return _scoped_verdict(text)[:2]
 
 
 def ratio(num, den, reason):
@@ -130,7 +250,10 @@ def ratio(num, den, reason):
 
 def score_walkthrough(manifest, text):
     findings = parse_findings(text)
-    outcome, vstep = parse_verdict(text)
+    outcome, vstep, reported_tier = _scoped_verdict(text)
+    fixture_tier = manifest.get("tier")
+    if not fixture_tier and "on a phone (touch input, no hover, no keyboard)" in manifest.get("actor", ""):
+        fixture_tier = "mobile"  # Pre-tier versions of the generated manifest.
     brk = manifest.get("break")
     frictions = manifest.get("frictions") or []
     expected = "blocked" if brk else "completed"
@@ -141,9 +264,27 @@ def score_walkthrough(manifest, text):
         "reported_outcome": outcome,
         "reported_step": vstep,
         "verdict_missing": outcome is None,
-        "outcome_correct": outcome == expected,
         "findings_total": len(findings),
+        "fixture_tier": fixture_tier,
+        "reported_tier": reported_tier,
     }
+    reason = None
+    if outcome == "multiple_outcomes":
+        reason = "Multiple task outcomes."
+    elif reported_tier and reported_tier != fixture_tier:
+        if fixture_tier:
+            reason = f"The report covers {reported_tier} and the fixture requires {fixture_tier}."
+        else:
+            reason = f"The report covers {reported_tier}. The fixture tier is unknown. Set the tier in its manifest."
+    res["scorable"] = reason is None
+    if reason:
+        reason += " Supply one scoped report with the outcome and findings for the fixture actor on the tested tier."
+        for metric in ("outcome_correct", "break_located", "step_accuracy", "false_block",
+                       "spurious_high", "friction_recall", "unattributed_findings"):
+            res[metric] = {"value": None, "reason": reason}
+        return res
+
+    res["outcome_correct"] = outcome == expected
     fsteps = {f["step"] for f in frictions}
     if brk:
         s = brk["step"]

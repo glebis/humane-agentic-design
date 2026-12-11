@@ -132,8 +132,12 @@ reviews that fit one context without dropping evidence.
 
 Use **fanned out** only when the scope is truly too large for one context, such as
 `full` review over a driven multi-device flow. In fan-out mode, `walkthrough`
-runs first and alone; the remaining domains can run in parallel and return
-findings tables only.
+runs first and returns its task outcome and supporting evidence or gap, even
+when it found no defects. The remaining domains can then run in parallel.
+Each domain returns findings, locators for the evidence it inspected, and
+any checks it could not complete. Include coverage even when there are zero
+findings. If a worker returns an empty table alone, obtain its coverage before
+marking the domain clear.
 
 See `references/fanout-eval.md` for the historical rationale and the constraints
 before choosing fan-out.
@@ -240,15 +244,18 @@ If a check could not be run, label it **Not verified** and state what remains.
 A review request is read-only. Do not edit source unless the user also asks for
 the fixes. When they do, run the fix-and-re-review loop:
 
-1. Take the consolidated findings table as the whole change scope. A fix that
-   needs a finding not in the table is a new review, not part of this one.
-2. Apply each fix through the owner the finding names — wording through
+1. Select the findings covered by the user's request to make changes. For
+   “review everything, fix only the mobile target,” retain the full review
+   and change only the mobile target. Keep the other findings open.
+2. Apply each authorized fix through the owner the finding names — wording through
    `ux-writing`, contrast through `tokens contrast`, and so on. The owner's rule
    governs the change; this skill only sequences it.
-3. Re-run the same mode on the same scope, with the same domains.
-4. Report the verdict before and after, the findings that cleared, any that
-   remain, and any new finding the fixes introduced. A fix that introduced a
-   finding is reported, never silently reverted.
+3. Re-run the same mode on the same scope, with the same domains. For a task
+   walked before the fixes, use `walkthrough`'s re-walk handoff.
+4. In Verification, record the earlier verdict and the before and after evidence
+   for each finding claimed as cleared. Identify remaining findings, checks
+   still needed, and new findings introduced by the fixes. Give the current
+   verdict once in Verdict.
 
 A `Block` verdict without permission to fix ends the review. Name the owners of
 the HIGH findings so the user knows where each fix goes.
@@ -264,7 +271,10 @@ itself. Then:
 
 | Domain | Evidence inspected | Result |
 | --- | --- | --- |
-| Task completion | Task walked, states reached | Findings count · `Clear` · `Not reviewed` · `N/A` |
+| Task completion | Task and success condition, walkthrough mode, outcome by tier, exact evidence locator or verification gap | Findings count · `Clear` · `Not reviewed` · `N/A` |
+
+On a re-walk, include the before and after task outcomes and their evidence in
+this row. A zero findings count alone cannot establish task completion.
 
 List every domain, including the ones humane does not own. The four results are
 not interchangeable, and collapsing them is how a review overstates itself:
@@ -306,7 +316,12 @@ passed from what is **Not verified**.
 Exactly one:
 
 - `Block` — one or more `HIGH` findings remain.
-- `Needs changes` — only `MEDIUM` or `LOW` remain.
+- `Needs changes` — no confirmed `HIGH` remains, but there are actionable
+  findings or the evidence needed to answer the requested review question is
+  missing. In the latter case, name the check in Verification. For example,
+  if checkout was blocked on mobile and the fix was tried only on desktop,
+  report “repeat mobile checkout” and leave the mobile finding's resolution
+  unverified. Checks outside the agreed scope do not affect the verdict.
 - `Approve` — nothing actionable remains **and** the claimed coverage was
   verified.
 

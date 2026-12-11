@@ -136,10 +136,10 @@ For a standalone review, use the repository's shared review contract:
    left alone.
 3. **Verification** — what was actually checked; name any missing dictionary,
    house guide, language boundary, or runtime rendering check.
-4. **Verdict** — exactly `Block`, `Needs changes`, or `Approve`.
+4. **Verdict** — apply the criteria in `humane:review` (Output → Verdict).
 
-Under `humane:review`, return only findings in the orchestrator's required
-shape; its severity scale, consolidation, cap, and verdict win.
+Under `humane:review`, return findings in its format, the text and standards
+inspected, and any verification gaps. The orchestrator issues the verdict.
 
 When the user asked for a review, remain read-only. When the user asked to apply
 fixes, apply the mechanical section only, then pause on unresolved authorial

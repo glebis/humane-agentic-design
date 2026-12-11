@@ -481,6 +481,7 @@ def manifest(plan, step_line, proof):
         "variant": "clean" if plan["clean"] else "broken",
         "job": JOB,
         "actor": ACTOR,
+        "tier": "mobile",
         "success_condition": SUCCESS,
         "steps": [{"index": i, "kind": k, "title": TITLES[k], "line": step_line[i]}
                   for i, k in enumerate(kinds, 1)],

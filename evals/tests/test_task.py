@@ -53,6 +53,7 @@ class TestFlowGeneration(unittest.TestCase):
                 plan, html, man = gen.build(s, clean)  # prove() runs inside
                 self.assertIn(len(man["steps"]), (4, 5, 6))
                 self.assertLessEqual(len(man["frictions"]), 2)
+                self.assertEqual(man["tier"], "mobile")
                 self.assertEqual(man["expected_task_success"],
                                  "completed" if clean else "blocked")
                 if clean:
@@ -221,6 +222,17 @@ class TestWalkthroughScorer(unittest.TestCase):
         self.assertEqual(tscore.parse_verdict(
             "Task success: Pending evidence.\nThe setup completed."), (None, None))
 
+    def test_heading_list_and_numbered_field_override_hypothetical_block(self):
+        _, _, clean = gen.build(7, clean=True)
+        for field in ("### Task success\n- Completed", "1. **Task success:** Completed",
+                      "| Task success | Completed |\n| Overall | Approve |",
+                      "### Task success\n| Tier | Task success |\n|---|---|\n| Phone | Completed |"):
+            with self.subTest(field=field):
+                report = f"The flow could have been blocked at step 5.\n\n{field}"
+                result = tscore.score_walkthrough(clean, report)
+                self.assertIs(result["outcome_correct"], True)
+                self.assertIs(result["false_block"], False)
+
     def test_unlabelled_reports_can_still_state_the_outcome_in_prose(self):
         for report, expected in (
             ("The setup completed. The flow was blocked at step 3.", ("blocked", 3)),
@@ -229,18 +241,74 @@ class TestWalkthroughScorer(unittest.TestCase):
             ("Completed with recovery. Dark mode was not verified.", ("completed", None)),
             ("The task completed incorrectly.", ("completed_incorrectly", None)),
             ("The task was not verified.", ("not_verified", None)),
+            ("The task was not verified. Setup completed.", ("not_verified", None)),
+            ("Setup completed. The task was not completed.", ("not_completed", None)),
         ):
             with self.subTest(report=report):
                 self.assertEqual(tscore.parse_verdict(report), expected)
 
-    def test_multiple_tier_outcomes_do_not_score_as_one_actor(self):
-        report = ("## Desktop\nTask success: Completed\n"
-                  "## Mobile\nTask success: Not verified")
-        for fixture in (CLEAN, MANIFEST):
-            with self.subTest(fixture=fixture["variant"]):
-                result = tscore.score_walkthrough(fixture, report)
-                self.assertEqual(result["reported_outcome"], "multiple_outcomes")
-                self.assertFalse(result["outcome_correct"])
+    def test_mixed_seed_seven_reports_exclude_every_fixture_metric(self):
+        reports = (
+            "## Desktop\nTask success: Completed\n## Mobile\nTask success: Blocked at step 5.",
+            "## Desktop\nCompleted\n## Mobile\nBlocked at step 5",
+            "## Mobile\nThe task was blocked at step 5.\n## Desktop\nThe task completed.",
+            "Task success: Completed (desktop). Mobile: Blocked at step 5.",
+            "Task success (desktop): Completed.\nTask success (mobile): Blocked at step 5.",
+            "| Tier | Task success |\n| --- | --- |\n| Desktop | Completed |\n"
+            "| Mobile | Blocked at step 5 |",
+            "| Device | Outcome |\n| --- | --- |\n| Desktop | Completed |\n"
+            "| Mobile | Blocked at step 5 |",
+            "### Task success\n- Desktop: Completed\n- Mobile: Blocked at step 5",
+        )
+        findings = ("\n\n| Severity | Step(s) | Location | Why |\n|---|---|---|---|\n"
+                    "| HIGH | 5 | Export | Mobile user cannot continue. |")
+        for clean in (False, True):
+            _, _, fixture = gen.build(7, clean)
+            for report in reports:
+                with self.subTest(clean=clean, report=report):
+                    result = tscore.score_walkthrough(fixture, report + findings)
+                    self.assertIs(result["scorable"], False)
+                    self.assertEqual(result["reported_outcome"], "multiple_outcomes")
+                    self.assertIsNone(result["reported_step"])
+                    self.assertIs(result["verdict_missing"], False)
+                    self.assertEqual(result["findings_total"], 1)
+                    for metric in ("outcome_correct", "break_located", "step_accuracy", "false_block",
+                                   "spurious_high", "friction_recall", "unattributed_findings"):
+                        self.assertIsNone(result[metric]["value"], metric)
+                        self.assertIn("one scoped report", result[metric]["reason"])
+
+    def test_explicit_report_tier_must_match_current_and_legacy_seed_seven(self):
+        _, _, current = gen.build(7, clean=True)
+        legacy = dict(current)
+        del legacy["tier"]
+        for manifest in (current, legacy):
+            for value in ("Task success: Desktop: Completed", "Task success: Completed (desktop).",
+                          "Task success (desktop): Completed", "## Desktop\nTask success: Completed",
+                          "## Desktop\nCompleted",
+                          "| Device | Outcome |\n|---|---|\n| Desktop | Completed |"):
+                with self.subTest(current=manifest is current, value=value):
+                    result = tscore.score_walkthrough(manifest, value)
+                    self.assertEqual(result["reported_outcome"], "completed")
+                    self.assertEqual(result["reported_tier"], "desktop")
+                    self.assertEqual(result["fixture_tier"], "mobile")
+                    self.assertIs(result["scorable"], False)
+                    self.assertIsNone(result["outcome_correct"]["value"])
+                    self.assertIsNone(result["false_block"]["value"])
+            mobile = tscore.score_walkthrough(manifest, "Task success: Phone: Completed")
+            self.assertIs(mobile["outcome_correct"], True)
+            self.assertIs(mobile["false_block"], False)
+
+    def test_old_manifest_without_scope_still_scores_an_unlabelled_report(self):
+        self.assertIs(tscore.score_walkthrough(CLEAN, "The task completed.")["outcome_correct"], True)
+        mismatch = tscore.score_walkthrough(CLEAN, "Desktop: Completed")
+        self.assertIsNone(mismatch["outcome_correct"]["value"])
+        self.assertIn("fixture tier is unknown", mismatch["outcome_correct"]["reason"])
+
+    def test_unrelated_outcome_table_does_not_declare_task_success(self):
+        report = "| Area | Outcome |\n|---|---|\n| Typography | Clear |\n\nTask success: Completed"
+        result = tscore.score_walkthrough(CLEAN, report)
+        self.assertIs(result["scorable"], True)
+        self.assertIs(result["outcome_correct"], True)
 
     def test_missing_verdict_is_wrong_not_skipped(self):
         r = tscore.score_walkthrough(MANIFEST, "Looks fine to me.")

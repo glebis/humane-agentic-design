@@ -31,8 +31,8 @@ Heuristic evaluation is an inspection of an *interface*. Some inputs have one to
 - **Live URL** — drive it to observe states and flows, following
   `walkthrough`'s `references/driven.md` for the tool ladder, device matrix,
   and screenshot evidence contract (that file is the single owner of the
-  driving procedure). A heuristic only observable on a tier that was not
-  driven is **N/A at that tier**, not silently assessed from desktop.
+  driving procedure). If a check needs a device tier you could not drive,
+  record it as **Not verified** for that tier.
 - **Codebase / HTML page** — grep and read the UI source.
 
 **Design-risk review mode** (interface described but not built → findings are UNSCORED risk flags):
@@ -58,7 +58,7 @@ Load `references/heuristics.md` for the definition, "what to look for" probes, c
 1. Produce **zero or more findings** (not exactly one — real evaluations have zero for some heuristics and several for others).
 2. **Every finding MUST cite an evidence locator.** Unevidenced findings are disallowed. A locator is one of: a described screenshot region, a DOM element/CSS selector, a `file:line` reference, a quoted sentence from the spec, or the specific URL interaction performed.
 3. In evaluation mode, assign a **severity 0–4** per finding. In design-risk mode, mark each as an **unscored risk flag** ("potential, unverified").
-4. If a heuristic is **not assessable** from this artifact (e.g., undo/redo on a static screenshot), mark it **N/A** and state why.
+4. If a heuristic is **not assessable** from this artifact (e.g., undo/redo on a static screenshot), mark it **N/A** in the per-artifact rollup and state why. If the requested question depends on that behavior, also name the missing observation in Verification.
 5. If a heuristic has **no findings**, state **what was checked** ("checked X, Y, Z — no issues") — never silently bless it.
 
 ## Step 3b — Restraint, caps, and what you could not check
@@ -98,7 +98,7 @@ The report follows the shared humane review contract (see `AGENTS.md`), in this 
 3. **Verification** — what was inspected and how; anything unchecked is **Not verified**.
 4. **Verdict** — see below.
 
-Below the four sections, a **per-heuristic rollup** appendix lists H1–H10 with each one's max severity, `None` or `N/A`, so coverage of all ten stays visible. **Top-3 prioritized fixes** may follow. Under `humane:review`, emit only the findings and let its format win. Two render targets:
+Below the four sections, a **per-heuristic rollup** appendix lists H1–H10 with each one's max severity, `None` or `N/A`, so coverage of all ten stays visible. **Top-3 prioritized fixes** may follow. Under `humane:review`, hand over findings with their original scores, locators for what was inspected, and any verification gaps. The orchestrator issues the verdict. Two render targets for standalone reports:
 
 - **`markdown` (default)** — emit inline using `references/report-template.md`. Use this unless the user asks for a rendered/shareable report.
 - **`tufte`** — a Tufte-style standalone HTML report. Follow `references/tufte-preset.md`: build the structured findings first, then invoke the `tufte-report` skill with that preset (which maps findings onto its strip-chart / status-strip / flyout blocks and uses `assets/jakob-nielsen.png` as the hero). Trigger when the user says "tufte report", "HTML report", "shareable report", or "make it pretty".
@@ -107,16 +107,13 @@ Select the format from the user's request; if ambiguous and they only said "repo
 
 ## Verdict (scoped — never "ready to ship")
 
-A single evaluator finds only ~1/3 of usability problems (Nielsen); 3–5 evaluators are recommended for confidence. The verdict must carry this caveat and use these defined levels (evaluation mode):
-
-- **Blockers present** — one or more severity-4 findings.
-- **Major issues** — one or more severity-3, none at 4.
-- **Minor issues only** — nothing above severity-2.
-- **No blockers found in heuristic inspection** — clean pass, with the explicit single-evaluator caveat.
+For a standalone evaluation, normalize the 0–4 scores using section 7 of
+`humane:review`, then use its criteria (Output → Verdict). Keep the original
+scores in the heuristic rollup. Keep the single-evaluator caveat with the
+verdict. A single evaluator finds only ~1/3 of usability problems (Nielsen),
+who recommends 3–5 evaluators for confidence.
 
 Design-risk mode produces a **risk summary** (which heuristics are most at risk, and what to specify to de-risk them) instead of a scored verdict — there are no severities to roll up.
-
-**Mapping to the shared humane verdict.** So this composes with other review skills, also state exactly one of: `Block` (any finding that normalizes to `HIGH` — every severity 4, and a severity 3 that meets the `HIGH` definition in `humane:review`), `Needs changes` (only `MEDIUM` or `LOW` remain), or `Approve` (no actionable findings **and** the claimed coverage was verified). Standalone and under `review`, the same finding therefore produces the same verdict. Keep the single-evaluator caveat attached to `Approve` — it means "clean in this inspection", never "ready to ship".
 
 ## Step 5 — Export findings as tasks (optional)
 

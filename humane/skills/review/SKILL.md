@@ -134,8 +134,10 @@ Use **fanned out** only when the scope is truly too large for one context, such 
 `full` review over a driven multi-device flow. In fan-out mode, `walkthrough`
 runs first and returns its task outcome and supporting evidence or gap, even
 when it found no defects. The remaining domains can then run in parallel.
-Each domain returns findings and the evidence inspected or gaps for its
-coverage row.
+Each domain returns findings, locators for the evidence it inspected, and
+any checks it could not complete. Include coverage even when there are zero
+findings. If a worker returns an empty table alone, obtain its coverage before
+marking the domain clear.
 
 See `references/fanout-eval.md` for the historical rationale and the constraints
 before choosing fan-out.
@@ -242,9 +244,10 @@ If a check could not be run, label it **Not verified** and state what remains.
 A review request is read-only. Do not edit source unless the user also asks for
 the fixes. When they do, run the fix-and-re-review loop:
 
-1. Take the consolidated findings table as the whole change scope. A fix that
-   needs a finding not in the table is a new review, not part of this one.
-2. Apply each fix through the owner the finding names — wording through
+1. Select the findings covered by the user's request to make changes. For
+   “review everything, fix only the mobile target,” retain the full review
+   and change only the mobile target. Keep the other findings open.
+2. Apply each authorized fix through the owner the finding names — wording through
    `ux-writing`, contrast through `tokens contrast`, and so on. The owner's rule
    governs the change; this skill only sequences it.
 3. Re-run the same mode on the same scope, with the same domains. For a task

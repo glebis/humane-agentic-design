@@ -81,6 +81,9 @@ never pad — no findings is a valid result. Then:
   real browser screenshot on both themes; rule 30 means an empty dataset too.
   Anything unchecked is listed as **Not verified**, never converted into a
   finding.
-- **Verdict** — `Block`, `Needs changes`, or `Approve`.
+- **Verdict** — apply the criteria in `humane:review` (Output → Verdict).
+
+Under `humane:review`, return findings in its format with locators for the
+states and viewports inspected and any verification gaps.
 
 Reviews are read-only unless the user also asked for the fixes to be applied.

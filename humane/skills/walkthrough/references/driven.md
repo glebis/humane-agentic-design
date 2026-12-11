@@ -25,6 +25,11 @@ limitation. Leave other people's sessions running.
 > Claude-in-Chrome extension beats every rung above. Use it for that case only,
 > with the user's confirmation, and say so in the basis.
 
+For the CLI, choose one unused session name for each device tier. Pass it
+explicitly on every command, including navigation, actions, screenshots and
+log reads. In these examples, set `walk_session` to that name in each shell
+invocation. Open the target with `agent-browser --session "$walk_session" open "$target_url"`.
+
 ## The device matrix
 
 Emulate devices, not just widths — a narrow window has desktop UA, mouse
@@ -33,9 +38,9 @@ breaks. With `agent-browser`:
 
 | Tier | Command | When |
 | --- | --- | --- |
-| **Mobile** | `agent-browser set device "iPhone 14"` | **Mandatory** whenever the walk feeds a `review` full-mode pass, and whenever the corpus actor's entry state names a phone |
-| **Desktop** | `agent-browser set viewport 1440 900` | Always |
-| Tablet | `agent-browser set device "iPad"` | Only when the product targets tablets — do not claim a tier you did not walk |
+| **Mobile** | `agent-browser --session "$walk_session" set device "iPhone 14"` | **Mandatory** whenever the walk feeds a `review` full-mode pass, and whenever the corpus actor's entry state names a phone |
+| **Desktop** | `agent-browser --session "$walk_session" set viewport 1440 900` | Always |
+| Tablet | `agent-browser --session "$walk_session" set device "iPad"` | Only when the product targets tablets — do not claim a tier you did not walk |
 
 On a rung without device emulation, the degraded substitute is a bare
 390×844 viewport — usable, but findings that depend on touch, UA, or DPR are
@@ -58,9 +63,9 @@ For example, with `walk_dir` set to the absolute directory for this run:
 
 ```bash
 mkdir -p "$walk_dir"
-agent-browser screenshot "$walk_dir/step-03-mobile.png"
-agent-browser errors
-agent-browser console
+agent-browser --session "$walk_session" screenshot "$walk_dir/step-03-mobile.png"
+agent-browser --session "$walk_session" errors --json
+agent-browser --session "$walk_session" console --json
 ```
 
 Name the evidence directory once and cite individual filenames in the walk

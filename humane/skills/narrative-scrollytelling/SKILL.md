@@ -120,9 +120,10 @@ Output follows the shared review contract in `AGENTS.md`:
    the checks an agent cannot perform faithfully: fast bidirectional
    scrolling, touch inertia, and comfort under motion need a person. They are
    **Not verified** unless one reported them.
-4. **Verdict** — exactly one of `Block`, `Needs changes`, `Approve`.
+4. **Verdict** — apply the criteria in `humane:review` (Output → Verdict).
 
-Under `humane:review`, emit only the findings and let its format win.
+Under `humane:review`, return findings in its format with evidence for the
+reading modes exercised and any verification gaps.
 
 ## What this skill does not own
 

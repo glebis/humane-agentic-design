@@ -15,20 +15,17 @@ from test_skill_graph import edges, graph
 from test_skill_frontmatter import SKILLS_DIR
 
 FLOWS = SKILLS_DIR / "using-humane" / "references" / "flows.md"
-STEP = re.compile(r"`([a-z][a-z0-9-]*)(\*?)`|\[gap:[^\]]+\]")
+STEP = re.compile(r"`[a-z][a-z0-9-]*\*?`|\[gap:[^\]]+\]")
 
 
 def flows():
-    """Yield (heading, [(skill|None, entered_directly)]) for each flow."""
+    """Yield every route, preserving its direct-entry and gap markers."""
     heading = None
     for line in FLOWS.read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
             heading = line[3:].strip()
         elif line.startswith("**Steps:**") and heading:
-            steps = []
-            for m in STEP.finditer(line):
-                steps.append((m.group(1), m.group(2) == "*") if m.group(1) else (None, False))
-            yield heading, steps
+            yield heading, [step.strip("`") for step in STEP.findall(line)]
 
 
 class TestFlows(unittest.TestCase):
@@ -45,19 +42,21 @@ class TestFlows(unittest.TestCase):
 
     def test_every_flow_skill_exists(self):
         for heading, steps in self.flows:
-            for skill, _ in steps:
-                if skill is None:
+            for step in steps:
+                if step.startswith("[gap:"):
                     continue
+                skill = step.rstrip("*")
                 with self.subTest(flow=heading, skill=skill):
                     self.assertIn(skill, self.skills, f"{heading}: `{skill}` is not a skill")
 
     def test_every_step_is_reachable_from_an_earlier_step(self):
         for heading, steps in self.flows:
             earlier = []
-            for i, (skill, entered) in enumerate(steps):
-                if skill is None:
+            for i, step in enumerate(steps):
+                if step.startswith("[gap:"):
                     continue
-                if i > 0 and not entered and skill in self.skills:
+                skill = step.rstrip("*")
+                if i > 0 and not step.endswith("*") and skill in self.skills:
                     with self.subTest(flow=heading, step=skill):
                         sources = [s for s in earlier if skill in self.reach(s)]
                         self.assertTrue(
@@ -67,6 +66,13 @@ class TestFlows(unittest.TestCase):
                             "if the user enters it directly.",
                         )
                 earlier.append(skill)
+
+    def test_redesign_returns_both_implementations_to_review(self):
+        routes = [steps for heading, steps in self.flows if heading.startswith("F2 ")]
+        self.assertCountEqual(routes, [
+            ["review", "prototype", "design-frameworks", "review"],
+            ["review", "prototype", "[gap: project implementation]", "review*"],
+        ])
 
 
 if __name__ == "__main__":

@@ -75,6 +75,10 @@ After all persona reviews, create a synthesis section:
 **Priority changes:** [Top 3 changes ranked by impact]
 ```
 
+In the `humane:review` document pipeline, hand the orchestrator the stakeholder
+objections with their passages, the sections inspected and any coverage gaps.
+The standalone workflow continues below.
+
 ### Step 5: Ask User
 
 Present the full review and ask:

@@ -30,8 +30,8 @@ The canonical output format. Keep it stable across runs — consistency is the d
 - **Not verified:** <what could not be observed, and why — never a finding>
 
 ## Verdict
-**<Block | Needs changes | Approve>** — scoped level: **<Blockers present | Major issues | Minor issues only | No blockers found in heuristic inspection>**
-<one-line justification>
+**<Block | Needs changes | Approve>**
+<one-line justification using the verdict criteria in humane:review and the evidence above>
 _Caveat: a single evaluator finds only ~1/3 of usability problems; 3–5 evaluators are recommended for confidence. This is not a "ready to ship" sign-off._
 
 ## Appendix — rollup by heuristic

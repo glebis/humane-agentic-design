@@ -33,6 +33,20 @@ What you can do with `humane` that you could not do before, newest first.
 
 ---
 
+## 0.30.1 — 2026-12-11
+
+### Start a redesign with one baseline review
+
+1. Ask to redesign an existing screen and describe the job the person needs to complete.
+2. `humane:review` records the baseline walkthrough and heuristic findings in one pass. Structural findings lead to a prototype. Local fixes use the existing review loop when the request includes them.
+3. After implementation, compare the same task on each affected device tier.
+
+### Fixed
+
+- `humane:using-humane` now carries a user's approval through the applicable steps of a requested flow. An optional handoff beyond the request still needs a decision.
+- `humane:walkthrough` now uses the project's configured evidence directory even without a research corpus, preserves baseline captures, and checks both page exceptions and console messages.
+- `humane:review` now reports whether the actor reached the success condition on each tier. After a fix, it pairs the earlier outcome with the re-walk evidence and identifies any missing observation.
+
 ## 0.30.0 — 2026-12-03
 
 ### Record why a token has its value, and when it may move

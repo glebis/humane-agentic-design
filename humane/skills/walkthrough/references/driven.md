@@ -8,13 +8,13 @@ below are the same in all three.
 ## The tool ladder
 
 Resolve the browser tool in this order and **name the rung you are on** in the
-output. `setup` detects the first rung and prints the install command when it
-is missing.
+output. Try opening the target in a dedicated session. If a browser cannot
+start or its profile is busy, use the next available rung and record the
+limitation. Leave other people's sessions running.
 
 1. **`agent-browser` CLI** (default) — a plain command-line tool, callable from
    any agent's shell. Install: `npm i -g agent-browser`. Headless by default.
-2. **Playwright MCP** — when the host already runs it and `agent-browser` is
-   absent. MCP-capable hosts only.
+2. **Playwright MCP** — when the host provides it and the CLI is unavailable. MCP-capable hosts only.
 3. **The host's own browser tools** — whatever the agent ships. Usually no
    device emulation; see the degraded matrix below.
 4. **The user drives** — ask them to perform each step and describe or
@@ -48,25 +48,27 @@ general one.
 
 ## The evidence contract
 
-One screenshot per step per tier walked, captured **before moving to the next
-step**, saved to:
+Capture one screenshot per step and device tier before moving to the next
+step. Use the walkthrough directory that `setup` resolves for the project
+under review (`references/paths.md` in the setup skill). This also applies
+when the project has no JTBD corpus. Give each run its own directory so a
+re-walk preserves the baseline.
 
-```
-.design/walk-<date>-<task-slug>/step-NN-<tier>.png
-```
-
-(No corpus? Use `./walks/…` in the project and say so.) With `agent-browser`:
+For example, with `walk_dir` set to the absolute directory for this run:
 
 ```bash
-agent-browser screenshot walks/2026-08-08-close-shift/step-03-mobile.png
-agent-browser screenshot --full ...   # when the break is below the fold
-agent-browser screenshot --annotate ... # numbered interactive elements, when "will they notice?" is the question
+mkdir -p "$walk_dir"
+agent-browser screenshot "$walk_dir/step-03-mobile.png"
+agent-browser errors
+agent-browser console
 ```
 
-The filename **is** the evidence locator in the findings table — the same role
-`path:line` plays in a code review. After each step also run
-`agent-browser errors`; a console error during a step is evidence for Q4
-(silent failure) and gets quoted in the row.
+Name the evidence directory once and cite individual filenames in the walk
+and findings. For each step record new page exceptions and relevant console
+messages, or that neither appeared. The two commands inspect separate logs.
+When using another browser tool, record which logs it exposes. An unavailable
+log is a verification gap. If a message coincides with a failed action,
+describe what the actor saw.
 
 ## The mode gate
 
@@ -75,7 +77,7 @@ A claimed mode is only as strong as the evidence behind it. Before writing
 
 | Claim | Requires | Not sufficient |
 | --- | --- | --- |
-| Driven | A step-NN screenshot for every step, at every tier claimed, plus the console check | "I navigated through it"; screenshots of only the breaks; a desktop-only walk presented as covering mobile |
+| Driven | A step-NN screenshot for every step, at every tier claimed, plus page-error and console checks | "I navigated through it"; screenshots of only the breaks; a desktop-only walk presented as covering mobile |
 | Prototype | An ordered artifact for every transition claimed | A verbal description of the prototype |
 | Static | The screenshots themselves | Someone else's description of them |
 | Code | The files read, cited `file:line` | — (weakest already) |

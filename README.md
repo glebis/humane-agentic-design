@@ -13,6 +13,11 @@ tokens, contrast, typography, interaction maps, and story maps. It is not a UI
 framework or an automatic workflow engine. The person supplies context and
 judgment; the agent produces artifacts and records what it actually checked.
 
+[Open the interactive skill map and art direction example](humane/skills/art-direction/assets/overview.html)
+locally. Compare two workshop listings and inspect the rule and CSS behind them.
+The [reference atlas](outputs/reference-atlas/index.html) includes seven more
+interactive studies with source images, draft tokens and standalone examples.
+
 ## Start with the task
 
 **First step, always: `using-humane`.** Describe the task, and it names the
@@ -55,7 +60,7 @@ image or audio generators.
 | `setup` | Configuration, dependency checks, artifact paths, and copy-drift diagnosis |
 | `jtbd` | Jobs, switching forces, outcomes, and the evidence corpus |
 | `prototype` | A cheap artifact answering an open design question |
-| `art-direction` | Interface composition, colour intent and rendered visual alternatives |
+| `art-direction` | [Visual critique](humane/skills/art-direction/references/critique.md), [reference extraction](humane/skills/art-direction/references/extract.md), composition and colour studies |
 | `persona-review` | Synthetic stakeholder objections to a document |
 | `respondent-panel` | Isolated synthetic reactions to a user-facing artifact |
 | `design-tokens` | Token validation, aliases, CSS/brand exports, and measured contrast |

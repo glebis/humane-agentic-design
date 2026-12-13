@@ -6,6 +6,10 @@ synthetic-respondent agent, and the shared [agent guide](AGENTS.md). Brand and
 asset skills (`brandkit`, `brand-illustrate`, `type-specimen`, `sound-effects`)
 ship separately as [`humane-craft`](../humane-craft/README.md).
 
+[Explore the skill map and art direction example](skills/art-direction/assets/overview.html).
+Ask `art-direction` to critique a supplied design, extract a technique from
+references, or compose alternatives on the current screen.
+
 ## Choose the work you need
 
 - **Orient:** start every task with `using-humane`. It routes the task to a

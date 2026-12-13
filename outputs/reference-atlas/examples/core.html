@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Protect the centre</title><style>
+:root { --study-core: 4.5rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+</style>
+<style>div{display:grid;grid-template-columns:1fr var(--study-core) 1fr;align-items:center;margin:2em auto}div:before,div:after{content:"";background:#922645;height:3rem;width:var(--level,50%);border-radius:1.5rem}div:before{justify-self:end}output{font-size:1.5em}</style>
+<div><output id="level">50</output></div>
+<label>Recording level<input type="range" value="50" oninput="level.value=value;document.body.style.setProperty('--level',value+'%')"></label>

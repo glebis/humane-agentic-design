@@ -1,0 +1,13 @@
+<style>section{display:flex;gap:.5em;justify-content:center;margin:1em auto}div{width:min(42vw,var(--study-capacity));aspect-ratio:1;border:1px dashed;display:grid;place-items:center}i{width:100%;height:100%;background:#286358}div:first-child,i#ball{border-radius:50%}#tank{align-self:end}</style>
+<section><div><i id="ball"></i></div><div><i id="tank"></i></div></section>
+<output id="used"></output><label>Storage used<input type="range" value="25"></label>
+<script>
+const range=document.querySelector('input')
+function render(){
+ const p=+range.value
+ ball.style.transform='scale('+Math.sqrt(p/100)+')'
+ tank.style.height=p+'%'
+ used.value=p+'%'
+}
+range.oninput=render;render()
+</script>

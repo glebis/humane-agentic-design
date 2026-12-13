@@ -1,0 +1,178 @@
+{
+  "Thump": [
+    {
+      "file": "images/thump1.jpeg",
+      "source": "outputs/seven/previews/thump.jpg, Глеб Калинин",
+      "url": null,
+      "sessions": [
+        "astra-thump"
+      ]
+    }
+  ],
+  "Muybridge": [
+    {
+      "file": "images/muybridge1.jpeg",
+      "source": "Эдвард Мейбридж, 1878 · Библиотека Конгресса",
+      "url": "https://www.loc.gov/resource/ppmsca.06607/",
+      "sessions": [
+        "astra-thump"
+      ]
+    }
+  ],
+  "Groove Pizza": [
+    {
+      "file": "images/groove-pizza1.png",
+      "source": "NYU MusEDLab · Circular rhythm interface",
+      "url": "https://www.musedlab.org/groovepizza/",
+      "sessions": [
+        "astra-thump"
+      ]
+    }
+  ],
+  "Rosette": [
+    {
+      "file": "images/rosette1.png",
+      "source": "Original study · flower-ref.png",
+      "url": null,
+      "sessions": [
+        "breathing",
+        "breathing-live"
+      ]
+    }
+  ],
+  "Tide": [
+    {
+      "file": "images/tide1.png",
+      "source": "Original study · tide-ref.png",
+      "url": null,
+      "sessions": [
+        "breathing",
+        "breathing-live"
+      ]
+    }
+  ],
+  "Dynamics": [
+    {
+      "file": "images/dynamics1.png",
+      "source": "Original study · score-ref.png",
+      "url": null,
+      "sessions": [
+        "breathing",
+        "breathing-live"
+      ]
+    }
+  ],
+  "Frog": [
+    {
+      "file": "images/frog1.png",
+      "source": "Original pencil study · frog",
+      "url": null,
+      "sessions": [
+        "kiddy",
+        "respire"
+      ]
+    },
+    {
+      "file": "images/frog2.png",
+      "source": "Original pencil study · frog",
+      "url": null,
+      "sessions": [
+        "kiddy",
+        "pond"
+      ]
+    },
+    {
+      "file": "images/frog3.png",
+      "source": "Original pencil study · frog",
+      "url": null,
+      "sessions": [
+        "little-breaths",
+        "play"
+      ]
+    }
+  ],
+  "Pufferfish": [
+    {
+      "file": "images/pufferfish1.png",
+      "source": "Original pencil study · fish",
+      "url": null,
+      "sessions": [
+        "kiddy",
+        "pond",
+        "respire"
+      ]
+    },
+    {
+      "file": "images/pufferfish2.png",
+      "source": "Original pencil study · fish",
+      "url": null,
+      "sessions": [
+        "little-breaths",
+        "play"
+      ]
+    }
+  ],
+  "Flower": [
+    {
+      "file": "images/flower1.png",
+      "source": "Original pencil study · flower",
+      "url": null,
+      "sessions": [
+        "kiddy",
+        "pond",
+        "respire"
+      ]
+    },
+    {
+      "file": "images/flower2.png",
+      "source": "Original pencil study · flower",
+      "url": null,
+      "sessions": [
+        "little-breaths",
+        "play"
+      ]
+    }
+  ],
+  "Mix": [
+    {
+      "file": "images/mix1.png",
+      "source": "Session Press / mix.png",
+      "url": null,
+      "sessions": [
+        "session-demo"
+      ]
+    }
+  ],
+  "Sheet": [
+    {
+      "file": "images/sheet1.png",
+      "source": "Session Press / sheet.png",
+      "url": null,
+      "sessions": [
+        "session-demo"
+      ]
+    }
+  ],
+  "Poster": [
+    {
+      "file": "images/poster1.png",
+      "source": "Session Press / poster.png",
+      "url": null,
+      "sessions": [
+        "session-demo"
+      ]
+    }
+  ],
+  "Selvedge": [
+    {
+      "file": "images/selvedge1.png",
+      "source": "Field Tools / Selvedge"
+    }
+  ],
+  "Erasure": [
+    {
+      "file": "images/erasure1.png",
+      "source": "Field Tools / Erasure"
+    }
+  ]
+}

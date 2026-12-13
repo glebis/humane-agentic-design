@@ -1,0 +1,12 @@
+<style>div{display:grid;grid-template-columns:repeat(8,1fr);margin:12px 0}i{border:1px solid #aa8568;line-height:var(--study-cell);font-style:normal}#second{color:#792141}</style>
+Take 1<div id="first"></div>Take 2<div id="second"></div>
+<button onclick="shift()">Shift take 2</button>
+<script>
+let offset=0
+function row(shape,start){
+ return Array.from({length:8},(_,i)=>'<i>'+([0,2,5].includes(i-start)?shape:'·')+'</i>').join('')
+}
+first.innerHTML=row('●',0)
+function shift(){offset=1-offset;second.innerHTML=row('◆',offset)}
+shift()
+</script>

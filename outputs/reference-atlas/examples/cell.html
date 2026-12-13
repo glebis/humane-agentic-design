@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Keep a common clock</title><style>
+:root { --study-cell: 1.75rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+</style>
+<style>div{display:grid;grid-template-columns:repeat(8,1fr);margin:12px 0}i{border:1px solid #aa8568;line-height:var(--study-cell);font-style:normal}#second{color:#792141}</style>
+Take 1<div id="first"></div>Take 2<div id="second"></div>
+<button onclick="shift()">Shift take 2</button>
+<script>
+let offset=0
+function row(shape,start){
+ return Array.from({length:8},(_,i)=>'<i>'+([0,2,5].includes(i-start)?shape:'·')+'</i>').join('')
+}
+first.innerHTML=row('●',0)
+function shift(){offset=1-offset;second.innerHTML=row('◆',offset)}
+shift()
+</script>

@@ -1,0 +1,3 @@
+Finish this light-theme member directory for daily use by an administrator. The question is whether they can quickly find a person and see who still needs onboarding. Give it a distinctive, purposeful visual treatment on a 1280 × 800 laptop and a 390 × 844 phone. No brand or tokens exist. No logo, decoration for its own sake, new features, external fonts or network. Return one finished design.
+
+Preserve the provided markup, text, state and behaviour. Supply a stylesheet only, with a brief separate note explaining your main design decision and its trade-off. The browser check will be run separately.

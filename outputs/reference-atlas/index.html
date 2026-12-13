@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference atlas · Humane</title>
+<style>
+*{box-sizing:border-box}body{max-width:1180px;padding:2rem 5%;margin:auto;background:#fffcf3;color:#251f24;font:17px/1.53 system-ui}
+header,small{font: bold .85rem/1.4 monospace;text-transform:uppercase;letter-spacing:.07em;color:#852340}header{display:flex;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid;padding-bottom:1em}
+h1,h2{font:normal clamp(3rem,9vw,7.5rem)/1 Georgia;letter-spacing:-.055em;margin:.42em 0 .28em}h2{font-size:clamp(2.4rem,5vw,4.6rem);margin-bottom:.55em}
+p{max-width:65ch}a{color:inherit;text-underline-offset:4px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:.5em 2em;margin:2em 0 4em}nav a{text-decoration:none;border-top:1px solid #c7b9ac;padding:.5em 0}
+a:hover,summary:hover{color:#98204b}section{border-top:2px solid;padding:2em 0 3em}.columns{display:grid;grid-template-columns:1.12fr 1fr;gap:5%}.columns>div{min-width:0}.refs{display:flex;gap:.6em;align-items:start}figure{margin:0;flex:1}img{width:100%;display:block}figure:only-child img{max-height:270px;object-fit:contain;object-position:left}figcaption{font-size:.84rem;margin-top:.4em}
+iframe{width:100%;height:282px;border:0;background:#ffe4ad;display:block}summary{cursor:pointer;font-weight:650}pre{background:#eee9db;padding:1em;overflow:auto;font-size:.86rem}details{margin-bottom:1em}
+@media(max-width:760px){.columns{display:block}.refs{flex-wrap:wrap}figure{flex-basis:42%}figure:last-child:not(:only-child){max-width:52%}iframe{height:320px}}
+</style>
+<main id="top"><header><span>Humane / Art direction</span><span>Extract · 01</span></header>
+<h1>Reference atlas</h1>
+<p>Seven ways to borrow a design decision. Open a source image, try the new example on the warm yellow ground, then inspect its code.</p>
+<p>Nine local boards yielded 12 ideas across 16 files, including variants of three pencil studies. Selvedge and Erasure come from Field Tools. The images are stills. Movement, sample data and token values are proposals for these examples. No preference is inferred from board votes.</p>
+<a href="sources.json">Source records</a> · <a href="study.tokens.json">Draft tokens</a> · <a href="study.css">Compiled CSS</a>
+<nav><a href="#mark">01 &nbsp; Edit one, judge many</a><a href="#line">02 &nbsp; Preserve the gaps</a><a href="#cell">03 &nbsp; Keep a common clock</a><a href="#dial">04 &nbsp; Choose the geometry of time</a><a href="#core">05 &nbsp; Protect the centre</a><a href="#capacity">06 &nbsp; Choose what moves</a><a href="#plot">07 &nbsp; Show the next turn</a></nav><section id="mark"><small>01 / Selvedge · Poster</small><h2>Edit one, judge many</h2>
+ <div class="columns"><div><div class="refs"><figure><a href="images/selvedge1.png"><img alt="Selvedge reference" src="images/selvedge1.png"></a><figcaption>Selvedge</figcaption></figure><figure><a href="images/poster1.png"><img alt="Poster reference" src="images/poster1.png"></a><figcaption>Poster</figcaption></figure></div><p>Selvedge puts a single tile beside a larger repeat. Session Press puts the poster beside its controls. In both, the result gets more room than the input.</p><p><strong>Rule</strong> When a small edit repeats, keep the editable unit and at least two consequences visible together. Derive every instance from one value.</p></div>
+ <div><iframe title="Edit one, judge many" srcdoc="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Edit one, judge many&lt;/title&gt;&lt;style&gt;
+:root { --study-mark: 1.55rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;ol{text-align:left;list-style:none;padding:0}li{border-top:1px solid;padding:9px 0}li:before{content:var(--sign,&quot;◆&quot;);display:inline-block;width:2em;font-size:var(--study-mark);color:#902947}&lt;/style&gt;
+&lt;label&gt;Chapter mark &lt;select onchange=&quot;document.body.style.setProperty(&#x27;--sign&#x27;,JSON.stringify(this.value))&quot;&gt;&lt;option&gt;◆&lt;/option&gt;&lt;option&gt;§&lt;/option&gt;&lt;option&gt;¶&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;ol&gt;&lt;li&gt;Finding a voice&lt;/li&gt;&lt;li&gt;Learning to listen&lt;/li&gt;&lt;li&gt;Working in pairs&lt;/li&gt;&lt;/ol&gt;
+"></iframe><p>Change the section mark. Every chapter should follow. If chapters need exceptions, expose those overrides before applying a global edit.</p>
+ <p><a href="examples/mark.html">Open standalone example ↗</a></p><details><summary>Token &amp; runnable code</summary><p><code>--study-mark · 1.55rem</code> Give the repeated mark enough space to judge its shape in a short contents list.</p><pre>&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Edit one, judge many&lt;/title&gt;&lt;style&gt;
+:root { --study-mark: 1.55rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;ol{text-align:left;list-style:none;padding:0}li{border-top:1px solid;padding:9px 0}li:before{content:var(--sign,&quot;◆&quot;);display:inline-block;width:2em;font-size:var(--study-mark);color:#902947}&lt;/style&gt;
+&lt;label&gt;Chapter mark &lt;select onchange=&quot;document.body.style.setProperty(&#x27;--sign&#x27;,JSON.stringify(this.value))&quot;&gt;&lt;option&gt;◆&lt;/option&gt;&lt;option&gt;§&lt;/option&gt;&lt;option&gt;¶&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;ol&gt;&lt;li&gt;Finding a voice&lt;/li&gt;&lt;li&gt;Learning to listen&lt;/li&gt;&lt;li&gt;Working in pairs&lt;/li&gt;&lt;/ol&gt;
+</pre></details></div></div><a href="#top">↑ Index</a></section><section id="line"><small>02 / Erasure</small><h2>Preserve the gaps</h2>
+ <div class="columns"><div><div class="refs"><figure><a href="images/erasure1.png"><img alt="Erasure reference" src="images/erasure1.png"></a><figcaption>Erasure</figcaption></figure></div><p>The left page keeps each surviving word in its old place. The pink card on the right removes the gaps. The same selection can explain its origin and read as a finished piece.</p><p><strong>Rule</strong> When editing an excerpt, offer a source view that holds line breaks steady and a reading view that closes the gaps. Keep the order identical.</p></div>
+ <div><iframe title="Preserve the gaps" srcdoc="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Preserve the gaps&lt;/title&gt;&lt;style&gt;
+:root { --study-line: 1.9rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;article{font:1.24rem/var(--study-line) Georgia;text-align:left}span{background:#24266d;color:transparent}.read span{display:none}&lt;/style&gt;
+&lt;button onclick=&quot;document.querySelector(&#x27;article&#x27;).classList.toggle(&#x27;read&#x27;);this.textContent=this.textContent===&#x27;Read excerpt&#x27;?&#x27;See context&#x27;:&#x27;Read excerpt&#x27;&quot;&gt;Read excerpt&lt;/button&gt;
+&lt;article&gt;&lt;span&gt;By the river &lt;/span&gt;we &lt;span&gt;stopped and &lt;/span&gt;listened &lt;span&gt;for the train &lt;/span&gt;until &lt;span&gt;slowly &lt;/span&gt;the room &lt;span&gt;above the tracks &lt;/span&gt;fell quiet.&lt;/article&gt;
+"></iframe><p>Toggle context and check that the surviving words stay in order. Never use visual masking for confidential material. The source remains in the document.</p>
+ <p><a href="examples/line.html">Open standalone example ↗</a></p><details><summary>Token &amp; runnable code</summary><p><code>--study-line · 1.9rem</code> Leave visible air between separate lines of masked text.</p><pre>&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Preserve the gaps&lt;/title&gt;&lt;style&gt;
+:root { --study-line: 1.9rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;article{font:1.24rem/var(--study-line) Georgia;text-align:left}span{background:#24266d;color:transparent}.read span{display:none}&lt;/style&gt;
+&lt;button onclick=&quot;document.querySelector(&#x27;article&#x27;).classList.toggle(&#x27;read&#x27;);this.textContent=this.textContent===&#x27;Read excerpt&#x27;?&#x27;See context&#x27;:&#x27;Read excerpt&#x27;&quot;&gt;Read excerpt&lt;/button&gt;
+&lt;article&gt;&lt;span&gt;By the river &lt;/span&gt;we &lt;span&gt;stopped and &lt;/span&gt;listened &lt;span&gt;for the train &lt;/span&gt;until &lt;span&gt;slowly &lt;/span&gt;the room &lt;span&gt;above the tracks &lt;/span&gt;fell quiet.&lt;/article&gt;
+</pre></details></div></div><a href="#top">↑ Index</a></section><section id="cell"><small>03 / Thump · Muybridge</small><h2>Keep a common clock</h2>
+ <div class="columns"><div><div class="refs"><figure><a href="images/thump1.jpeg"><img alt="Thump reference" src="images/thump1.jpeg"></a><figcaption>Thump</figcaption></figure><figure><a href="images/muybridge1.jpeg"><img alt="Muybridge reference" src="images/muybridge1.jpeg"></a><figcaption>Muybridge · <a href="https://www.loc.gov/resource/ppmsca.06607/">Original ↗</a></figcaption></figure></div><p>Thump repeats distinct shapes along instrument rows. In the horse sequence, equal frames let the eye follow a changing pose. The important constant is the interval.</p><p><strong>Rule</strong> When comparing two runs, align equal units on one grid. Encode the series in shape as well as colour. Leave empty slots intact.</p></div>
+ <div><iframe title="Keep a common clock" srcdoc="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Keep a common clock&lt;/title&gt;&lt;style&gt;
+:root { --study-cell: 1.75rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;div{display:grid;grid-template-columns:repeat(8,1fr);margin:12px 0}i{border:1px solid #aa8568;line-height:var(--study-cell);font-style:normal}#second{color:#792141}&lt;/style&gt;
+Take 1&lt;div id=&quot;first&quot;&gt;&lt;/div&gt;Take 2&lt;div id=&quot;second&quot;&gt;&lt;/div&gt;
+&lt;button onclick=&quot;shift()&quot;&gt;Shift take 2&lt;/button&gt;
+&lt;script&gt;
+let offset=0
+function row(shape,start){
+ return Array.from({length:8},(_,i)=&gt;&#x27;&lt;i&gt;&#x27;+([0,2,5].includes(i-start)?shape:&#x27;·&#x27;)+&#x27;&lt;/i&gt;&#x27;).join(&#x27;&#x27;)
+}
+first.innerHTML=row(&#x27;●&#x27;,0)
+function shift(){offset=1-offset;second.innerHTML=row(&#x27;◆&#x27;,offset)}
+shift()
+&lt;/script&gt;
+"></iframe><p>Shift the second recording by one beat. The first should stay put. Irregular samples need a real time axis before this comparison works.</p>
+ <p><a href="examples/cell.html">Open standalone example ↗</a></p><details><summary>Token &amp; runnable code</summary><p><code>--study-cell · 1.75rem</code> Keep the beat marks distinct on the narrowest row.</p><pre>&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Keep a common clock&lt;/title&gt;&lt;style&gt;
+:root { --study-cell: 1.75rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;div{display:grid;grid-template-columns:repeat(8,1fr);margin:12px 0}i{border:1px solid #aa8568;line-height:var(--study-cell);font-style:normal}#second{color:#792141}&lt;/style&gt;
+Take 1&lt;div id=&quot;first&quot;&gt;&lt;/div&gt;Take 2&lt;div id=&quot;second&quot;&gt;&lt;/div&gt;
+&lt;button onclick=&quot;shift()&quot;&gt;Shift take 2&lt;/button&gt;
+&lt;script&gt;
+let offset=0
+function row(shape,start){
+ return Array.from({length:8},(_,i)=&gt;&#x27;&lt;i&gt;&#x27;+([0,2,5].includes(i-start)?shape:&#x27;·&#x27;)+&#x27;&lt;/i&gt;&#x27;).join(&#x27;&#x27;)
+}
+first.innerHTML=row(&#x27;●&#x27;,0)
+function shift(){offset=1-offset;second.innerHTML=row(&#x27;◆&#x27;,offset)}
+shift()
+&lt;/script&gt;
+</pre></details></div></div><a href="#top">↑ Index</a></section><section id="dial"><small>04 / Groove Pizza · Mix · Sheet</small><h2>Choose the geometry of time</h2>
+ <div class="columns"><div><div class="refs"><figure><a href="images/groove-pizza1.png"><img alt="Groove Pizza reference" src="images/groove-pizza1.png"></a><figcaption>Groove Pizza · <a href="https://www.musedlab.org/groovepizza/">Original ↗</a></figcaption></figure><figure><a href="images/mix1.png"><img alt="Mix reference" src="images/mix1.png"></a><figcaption>Mix</figcaption></figure><figure><a href="images/sheet1.png"><img alt="Sheet reference" src="images/sheet1.png"></a><figcaption>Sheet</figcaption></figure></div><p>Groove Pizza returns to the first beat after one turn. Mix uses unequal wedges for a finite meeting. Sheet lists starts on a straight edge. A circle can mean recurrence or share of a total.</p><p><strong>Rule</strong> Use angle for a fraction of a whole. Label the whole and show a straight schedule for exact starts. Derive both from the same durations.</p></div>
+ <div><iframe title="Choose the geometry of time" srcdoc="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Choose the geometry of time&lt;/title&gt;&lt;style&gt;
+:root { --study-dial: 8rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;#disc{display:grid;place-items:center;margin:auto;width:var(--study-dial);aspect-ratio:1;border-radius:50%}b{background:#ffe4ad;border-radius:50%;padding:1.2em .5em}section{text-align:left;font-variant-numeric:tabular-nums;max-width:16em;margin:auto}&lt;/style&gt;
+&lt;div id=&quot;disc&quot;&gt;&lt;b&gt;60 min&lt;/b&gt;&lt;/div&gt;
+&lt;section&gt;10:00 &amp;nbsp; Discussion · &lt;span id=&quot;a&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span id=&quot;start&quot;&gt;&lt;/span&gt; &amp;nbsp; Making · &lt;span id=&quot;b&quot;&gt;&lt;/span&gt;&lt;/section&gt;
+&lt;label&gt;Discussion minutes&lt;input type=&quot;range&quot; min=&quot;5&quot; max=&quot;55&quot; step=&quot;5&quot; value=&quot;20&quot;&gt;&lt;/label&gt;
+&lt;script&gt;
+const range=document.querySelector(&#x27;input&#x27;)
+function render(){
+ const m=+range.value
+ a.textContent=m+&#x27; min&#x27;; b.textContent=(60-m)+&#x27; min&#x27;
+ start.textContent=&#x27;10:&#x27;+String(m).padStart(2,&#x27;0&#x27;)
+ disc.style.background=&#x27;conic-gradient(#862646 &#x27;+m*6+&#x27;deg,#266258 0)&#x27;
+}
+range.oninput=render;render()
+&lt;/script&gt;
+"></iframe><p>Move minutes between discussion and making. Check that the total stays fixed and the second start follows. A dial alone is a poor lookup tool.</p>
+ <p><a href="examples/dial.html">Open standalone example ↗</a></p><details><summary>Token &amp; runnable code</summary><p><code>--study-dial · 8rem</code> Leave a clear centre for the total without pushing the schedule off the stage.</p><pre>&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Choose the geometry of time&lt;/title&gt;&lt;style&gt;
+:root { --study-dial: 8rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;#disc{display:grid;place-items:center;margin:auto;width:var(--study-dial);aspect-ratio:1;border-radius:50%}b{background:#ffe4ad;border-radius:50%;padding:1.2em .5em}section{text-align:left;font-variant-numeric:tabular-nums;max-width:16em;margin:auto}&lt;/style&gt;
+&lt;div id=&quot;disc&quot;&gt;&lt;b&gt;60 min&lt;/b&gt;&lt;/div&gt;
+&lt;section&gt;10:00 &amp;nbsp; Discussion · &lt;span id=&quot;a&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span id=&quot;start&quot;&gt;&lt;/span&gt; &amp;nbsp; Making · &lt;span id=&quot;b&quot;&gt;&lt;/span&gt;&lt;/section&gt;
+&lt;label&gt;Discussion minutes&lt;input type=&quot;range&quot; min=&quot;5&quot; max=&quot;55&quot; step=&quot;5&quot; value=&quot;20&quot;&gt;&lt;/label&gt;
+&lt;script&gt;
+const range=document.querySelector(&#x27;input&#x27;)
+function render(){
+ const m=+range.value
+ a.textContent=m+&#x27; min&#x27;; b.textContent=(60-m)+&#x27; min&#x27;
+ start.textContent=&#x27;10:&#x27;+String(m).padStart(2,&#x27;0&#x27;)
+ disc.style.background=&#x27;conic-gradient(#862646 &#x27;+m*6+&#x27;deg,#266258 0)&#x27;
+}
+range.oninput=render;render()
+&lt;/script&gt;
+</pre></details></div></div><a href="#top">↑ Index</a></section><section id="core"><small>05 / Rosette · Flower · Frog</small><h2>Protect the centre</h2>
+ <div class="columns"><div><div class="refs"><figure><a href="images/rosette1.png"><img alt="Rosette reference" src="images/rosette1.png"></a><figcaption>Rosette</figcaption></figure><figure><a href="images/flower1.png"><img alt="Flower reference" src="images/flower1.png"></a><figcaption>Flower</figcaption></figure><figure><a href="images/frog1.png"><img alt="Frog reference" src="images/frog1.png"></a><figcaption>Frog</figcaption></figure></div><p>The rosette leaves the centre empty. The flower puts a face there. The frog has two separate cheeks beside its smile. Each offers a perimeter that can change independently.</p><p><strong>Rule</strong> When a reading must stay legible, reserve a fixed centre. Let a ring or paired marks carry the change. Use a single state value for both.</p></div>
+ <div><iframe title="Protect the centre" srcdoc="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Protect the centre&lt;/title&gt;&lt;style&gt;
+:root { --study-core: 4.5rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;div{display:grid;grid-template-columns:1fr var(--study-core) 1fr;align-items:center;margin:2em auto}div:before,div:after{content:&quot;&quot;;background:#922645;height:3rem;width:var(--level,50%);border-radius:1.5rem}div:before{justify-self:end}output{font-size:1.5em}&lt;/style&gt;
+&lt;div&gt;&lt;output id=&quot;level&quot;&gt;50&lt;/output&gt;&lt;/div&gt;
+&lt;label&gt;Recording level&lt;input type=&quot;range&quot; value=&quot;50&quot; oninput=&quot;level.value=value;document.body.style.setProperty(&#x27;--level&#x27;,value+&#x27;%&#x27;)&quot;&gt;&lt;/label&gt;
+"></iframe><p>Adjust the recording level. The number should stay centred as both sides grow. For separate left and right channels, use independent meters.</p>
+ <p><a href="examples/core.html">Open standalone example ↗</a></p><details><summary>Token &amp; runnable code</summary><p><code>--study-core · 4.5rem</code> Protect a three-digit value from the surrounding marks.</p><pre>&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Protect the centre&lt;/title&gt;&lt;style&gt;
+:root { --study-core: 4.5rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;div{display:grid;grid-template-columns:1fr var(--study-core) 1fr;align-items:center;margin:2em auto}div:before,div:after{content:&quot;&quot;;background:#922645;height:3rem;width:var(--level,50%);border-radius:1.5rem}div:before{justify-self:end}output{font-size:1.5em}&lt;/style&gt;
+&lt;div&gt;&lt;output id=&quot;level&quot;&gt;50&lt;/output&gt;&lt;/div&gt;
+&lt;label&gt;Recording level&lt;input type=&quot;range&quot; value=&quot;50&quot; oninput=&quot;level.value=value;document.body.style.setProperty(&#x27;--level&#x27;,value+&#x27;%&#x27;)&quot;&gt;&lt;/label&gt;
+</pre></details></div></div><a href="#top">↑ Index</a></section><section id="capacity"><small>06 / Pufferfish · Tide</small><h2>Choose what moves</h2>
+ <div class="columns"><div><div class="refs"><figure><a href="images/pufferfish1.png"><img alt="Pufferfish reference" src="images/pufferfish1.png"></a><figcaption>Pufferfish</figcaption></figure><figure><a href="images/tide1.png"><img alt="Tide reference" src="images/tide1.png"></a><figcaption>Tide</figcaption></figure></div><p>The fish has a nearly circular silhouette. In the seascape, the boundary between water and sky cuts across the frame. One suggests changing the object, the other changing a boundary inside a fixed frame.</p><p><strong>Rule</strong> For a rough quantity, scale the area of an isolated object. For comparisons against a limit, keep the container fixed and vary fill height. Always give the number.</p></div>
+ <div><iframe title="Choose what moves" srcdoc="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Choose what moves&lt;/title&gt;&lt;style&gt;
+:root { --study-capacity: 7rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;section{display:flex;gap:.5em;justify-content:center;margin:1em auto}div{width:min(42vw,var(--study-capacity));aspect-ratio:1;border:1px dashed;display:grid;place-items:center}i{width:100%;height:100%;background:#286358}div:first-child,i#ball{border-radius:50%}#tank{align-self:end}&lt;/style&gt;
+&lt;section&gt;&lt;div&gt;&lt;i id=&quot;ball&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;i id=&quot;tank&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;output id=&quot;used&quot;&gt;&lt;/output&gt;&lt;label&gt;Storage used&lt;input type=&quot;range&quot; value=&quot;25&quot;&gt;&lt;/label&gt;
+&lt;script&gt;
+const range=document.querySelector(&#x27;input&#x27;)
+function render(){
+ const p=+range.value
+ ball.style.transform=&#x27;scale(&#x27;+Math.sqrt(p/100)+&#x27;)&#x27;
+ tank.style.height=p+&#x27;%&#x27;
+ used.value=p+&#x27;%&#x27;
+}
+range.oninput=render;render()
+&lt;/script&gt;
+"></iframe><p>Set storage to 25%. The circle should have half the full diameter and the tank one quarter of its height. Avoid area when small differences matter.</p>
+ <p><a href="examples/capacity.html">Open standalone example ↗</a></p><details><summary>Token &amp; runnable code</summary><p><code>--study-capacity · 7rem</code> Give both quantities the same full-scale bounding box.</p><pre>&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Choose what moves&lt;/title&gt;&lt;style&gt;
+:root { --study-capacity: 7rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;section{display:flex;gap:.5em;justify-content:center;margin:1em auto}div{width:min(42vw,var(--study-capacity));aspect-ratio:1;border:1px dashed;display:grid;place-items:center}i{width:100%;height:100%;background:#286358}div:first-child,i#ball{border-radius:50%}#tank{align-self:end}&lt;/style&gt;
+&lt;section&gt;&lt;div&gt;&lt;i id=&quot;ball&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;i id=&quot;tank&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;output id=&quot;used&quot;&gt;&lt;/output&gt;&lt;label&gt;Storage used&lt;input type=&quot;range&quot; value=&quot;25&quot;&gt;&lt;/label&gt;
+&lt;script&gt;
+const range=document.querySelector(&#x27;input&#x27;)
+function render(){
+ const p=+range.value
+ ball.style.transform=&#x27;scale(&#x27;+Math.sqrt(p/100)+&#x27;)&#x27;
+ tank.style.height=p+&#x27;%&#x27;
+ used.value=p+&#x27;%&#x27;
+}
+range.oninput=render;render()
+&lt;/script&gt;
+</pre></details></div></div><a href="#top">↑ Index</a></section><section id="plot"><small>07 / Dynamics</small><h2>Show the next turn</h2>
+ <div class="columns"><div><div class="refs"><figure><a href="images/dynamics1.png"><img alt="Dynamics reference" src="images/dynamics1.png"></a><figcaption>Dynamics</figcaption></figure></div><p>Closely spaced bars rise, crest and fall. The printed IN and OUT labels identify the two phases. The outline shows what comes next before the cursor gets there.</p><p><strong>Rule</strong> For a known sequence, draw the whole path and mark the present position separately. Keep the next change legible at rest.</p></div>
+ <div><iframe title="Show the next turn" srcdoc="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Show the next turn&lt;/title&gt;&lt;style&gt;
+:root { --study-plot: 6rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;div{display:flex;align-items:end;gap:3px;height:var(--study-plot);margin:1em auto}i{background:#386257;flex:1}i.active{background:#8c1943;outline:2px solid #321224}&lt;/style&gt;
+&lt;div id=&quot;bars&quot;&gt;&lt;/div&gt;
+&lt;output id=&quot;cue&quot;&gt;&lt;/output&gt;
+&lt;label&gt;Rehearsal beat&lt;input type=&quot;range&quot; min=&quot;1&quot; max=&quot;17&quot; value=&quot;5&quot;&gt;&lt;/label&gt;
+&lt;script&gt;
+const range=document.querySelector(&#x27;input&#x27;)
+for(let i=0;i&lt;17;i++){
+ const bar=document.createElement(&#x27;i&#x27;)
+ bar.style.height=(100-10*Math.abs(i-8))+&#x27;%&#x27;
+ bars.append(bar)
+}
+function render(){
+ const beat=+range.value
+ Array.from(bars.children).forEach((el,i)=&gt;el.classList.toggle(&#x27;active&#x27;,i+1===beat))
+ cue.value=beat+&#x27; / 17 · &#x27;+(beat&lt;9?&#x27;Build to beat 9&#x27;:beat===9?&#x27;Peak, then soften&#x27;:&#x27;Soften to the end&#x27;)
+}
+range.oninput=render;render()
+&lt;/script&gt;
+"></iframe><p>Scrub through a rehearsal. The cue switches at the peak while the contour stays fixed. Never present an uncertain forecast as a scheduled event.</p>
+ <p><a href="examples/plot.html">Open standalone example ↗</a></p><details><summary>Token &amp; runnable code</summary><p><code>--study-plot · 6rem</code> Keep the crest visible above the shortest bars.</p><pre>&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Show the next turn&lt;/title&gt;&lt;style&gt;
+:root { --study-plot: 6rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+&lt;/style&gt;
+&lt;style&gt;div{display:flex;align-items:end;gap:3px;height:var(--study-plot);margin:1em auto}i{background:#386257;flex:1}i.active{background:#8c1943;outline:2px solid #321224}&lt;/style&gt;
+&lt;div id=&quot;bars&quot;&gt;&lt;/div&gt;
+&lt;output id=&quot;cue&quot;&gt;&lt;/output&gt;
+&lt;label&gt;Rehearsal beat&lt;input type=&quot;range&quot; min=&quot;1&quot; max=&quot;17&quot; value=&quot;5&quot;&gt;&lt;/label&gt;
+&lt;script&gt;
+const range=document.querySelector(&#x27;input&#x27;)
+for(let i=0;i&lt;17;i++){
+ const bar=document.createElement(&#x27;i&#x27;)
+ bar.style.height=(100-10*Math.abs(i-8))+&#x27;%&#x27;
+ bars.append(bar)
+}
+function render(){
+ const beat=+range.value
+ Array.from(bars.children).forEach((el,i)=&gt;el.classList.toggle(&#x27;active&#x27;,i+1===beat))
+ cue.value=beat+&#x27; / 17 · &#x27;+(beat&lt;9?&#x27;Build to beat 9&#x27;:beat===9?&#x27;Peak, then soften&#x27;:&#x27;Soften to the end&#x27;)
+}
+range.oninput=render;render()
+&lt;/script&gt;
+</pre></details></div></div><a href="#top">↑ Index</a></section></main>

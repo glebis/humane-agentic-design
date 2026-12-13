@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Choose the geometry of time</title><style>
+:root { --study-dial: 8rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+</style>
+<style>#disc{display:grid;place-items:center;margin:auto;width:var(--study-dial);aspect-ratio:1;border-radius:50%}b{background:#ffe4ad;border-radius:50%;padding:1.2em .5em}section{text-align:left;font-variant-numeric:tabular-nums;max-width:16em;margin:auto}</style>
+<div id="disc"><b>60 min</b></div>
+<section>10:00 &nbsp; Discussion · <span id="a"></span><br><span id="start"></span> &nbsp; Making · <span id="b"></span></section>
+<label>Discussion minutes<input type="range" min="5" max="55" step="5" value="20"></label>
+<script>
+const range=document.querySelector('input')
+function render(){
+ const m=+range.value
+ a.textContent=m+' min'; b.textContent=(60-m)+' min'
+ start.textContent='10:'+String(m).padStart(2,'0')
+ disc.style.background='conic-gradient(#862646 '+m*6+'deg,#266258 0)'
+}
+range.oninput=render;render()
+</script>

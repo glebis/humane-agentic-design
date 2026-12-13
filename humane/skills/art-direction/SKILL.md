@@ -1,6 +1,6 @@
 ---
 name: art-direction
-description: Develop the visual language of a working interface using its content, references and rendered states. Use when a screen needs a distinctive composition, purposeful colour, or competing visual directions, including a finished UI with no tokens. Triggers on interface art direction, make this feel designed, bring back colour, explore visual directions, стиль интерфейса, верни цвет.
+description: Critique an existing design, extract repeatable principles and working examples from references, or develop the visual language of an interface. Use when a designer wants specific improvements, reference-based rules, tokens and code, or a screen needs a distinctive composition, purposeful colour, or competing visual directions, including a finished UI with no tokens. Triggers on art director critique, critique this design, visual critique, extract design principles, turn references into rules and code, разбор дизайна, извлеки принципы из референсов, interface art direction, make this feel designed, bring back colour, explore visual directions, стиль интерфейса, верни цвет.
 handoffs:
   - to: design-tokens
     when: a direction needs measured colour pairs or promotion to the shared system
@@ -23,6 +23,23 @@ fixed unless redesigning them is in scope. Identity exploration belongs to
 `brandkit`, structural questions to `prototype`, and typeface selection to
 `type-specimen`. No companion or image generator is required.
 
+## Choose the task
+
+Treat **critique** and **extract** as natural-language modes. The same image
+can be the design under review or a reference to learn from. Use the user's
+verbs to tell which. Clarify only if the distinction changes the deliverable.
+
+- **Critique** an existing design. Follow [Visual critique](references/critique.md)
+  and stop after recommendations unless asked to apply them.
+- **Extract** a technique. Follow [Reference extraction](references/extract.md)
+  and deliver a reusable example even without a target product.
+- **Compose** a treatment, explore alternatives or study colour using the
+  sections below. Only this path changes the target when requested.
+
+For a combined brief, critique the original first, extract only relevant
+techniques, then connect each proposed change to its finding. Preserve the
+baseline for comparison.
+
 ## Find a reason for the treatment
 
 - Name the person, the decision they face and the thing their eye should
@@ -42,6 +59,9 @@ fixed unless redesigning them is in scope. Identity exploration belongs to
 
 | Need | Read |
 | --- | --- |
+| Diagnose a design and prioritise improvements | [Visual critique](references/critique.md) |
+| Turn examples into principles, rules, tokens and code | [Reference extraction](references/extract.md) |
+| See the method and try a worked comparison | [Skill overview](assets/overview.html) |
 | Source examples, broaden a repetitive set or explain how a reference shaped the screen | [Finding references](references/finding-references.md) |
 
 ## Compose in context

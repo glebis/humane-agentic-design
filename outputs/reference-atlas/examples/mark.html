@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Edit one, judge many</title><style>
+:root { --study-mark: 1.55rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+</style>
+<style>ol{text-align:left;list-style:none;padding:0}li{border-top:1px solid;padding:9px 0}li:before{content:var(--sign,"◆");display:inline-block;width:2em;font-size:var(--study-mark);color:#902947}</style>
+<label>Chapter mark <select onchange="document.body.style.setProperty('--sign',JSON.stringify(this.value))"><option>◆</option><option>§</option><option>¶</option></select></label>
+<ol><li>Finding a voice</li><li>Learning to listen</li><li>Working in pairs</li></ol>

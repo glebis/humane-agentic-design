@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humane / Art direction and skill map</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1180px;padding:2rem 5%;font:17px/1.48 system-ui;color:#22241e;background:#f7f5eb}
+header,nav,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+header{justify-content:space-between;border-bottom:1px solid;padding-bottom:1rem}
+a{color:inherit;text-underline-offset:4px}
+h1,h2{font:normal clamp(3rem,8vw,6.6rem)/1 Georgia;letter-spacing:-.055em;margin:.45em 0 .25em}
+h2{font-size:clamp(2.4rem,5vw,4rem)}
+h3,summary{font-size:1.15rem;font-weight:650;margin:0}
+p{margin:.5em 0 1em;max-width:64ch}
+small,header strong{font: bold .83rem/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
+small{color:#953217}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:1.6rem;margin:2rem 0}
+article,details,section{border-top:1px solid #99998c;padding-top:1rem;min-width:0}
+.board{background:#22241e;color:#fff4d8;padding:1.3rem;font:1rem/2 monospace}
+.board b{display:block;color:#ffbd55;border-bottom:1px solid #777}
+.board span{color:#ffbd55;margin-right:1em}
+.study{display:grid;grid-template-columns:2fr 3fr;gap:2rem;margin:2rem 0}
+.paper{background:white;padding:clamp(.85rem,3vw,2rem);min-width:0}
+.tools{gap:.6rem;font-size:.95rem;margin-bottom:1rem}
+button,summary,label{cursor:pointer}
+button{color:inherit;background:transparent;border:1px solid;padding:.6rem .8rem;font:inherit}
+button[aria-pressed=true]{color:white;background:#973115;border-color:#973115}
+input{accent-color:#973115}
+.programme div{border-top:1px solid #ccc}
+.original div{display:flex;align-items:baseline;gap:.5rem;padding-block:var(--programme-inset)}
+.original time{order:1}
+.original b{overflow-wrap:anywhere;min-width:0}
+pre{overflow:auto;background:#edeadd;padding:1rem;font-size:.9rem}
+dt{font: bold 1rem monospace;margin-top:1.1rem;overflow-wrap:anywhere}
+dd{margin:0;font-size:.98rem}
+@media(max-width:720px){.study{grid-template-columns:100%}}
+</style>
+<style id="recipe">
+.programme {
+  --programme-gap: 1rem;
+  --programme-inset: 0.75rem;
+}
+.aligned {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--programme-gap);
+}
+.aligned div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding-block: var(--programme-inset);
+  overflow-wrap: anywhere;
+}
+.aligned time {
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+}
+.aligned b { font-weight: normal; }
+</style>
+<header><strong>Humane / Field guide</strong><nav><a href="#study">Worked example</a><a href="#map">All 22 skills</a></nav></header>
+<main>
+<h1>Art direction</h1>
+<p>What should someone see first? Start with a screen to critique, a reference to learn from, or a decision about how the work should look.</p>
+<div class="grid">
+<article><small>01 / Critique</small><h3>Bring a design</h3><p>“Critique this programme for someone choosing by start time. What would you keep and what would you change first?”</p>Get a ranked set of edits with evidence and trade-offs. The original stays intact.</article>
+<article><small>02 / Extract</small><h3>Bring a reference</h3><p>“Study this station board. Turn its approach to scanning into a rule, an example, spacing tokens and CSS.”</p>See what transfers, where it breaks and which values are new proposals.</article>
+<article><small>03 / Compose</small><h3>Bring a brief</h3><p>“Show the same workshops organised around start time and around subject. Keep the booking flow.”</p>Compare treatments on real content. Choose a direction or try palettes on a fixed layout.</article>
+</div>
+<section id="study"><small>Field study / Fictional data</small>
+<h2>From departures to workshops</h2>
+<p>Someone has an hour free. Which workshop starts next?</p>
+<div class="study">
+<div><div class="board"><b>R1 &nbsp; DEPARTURES</b><span>09:02</span>Leipzig<br><span>09:17</span>Hamburg<br><span>10:05</span>Dresden</div>
+<p><strong>Borrow the leading edge.</strong> Each departure starts in the same place. Keep that relationship and leave the station styling behind.</p></div>
+<div class="paper">
+<div class="tools"><button aria-pressed="true" data-mode="original">Original</button><button aria-pressed="false" data-mode="aligned">Apply rule</button><label><input type="checkbox"> Long title</label></div>
+<div class="programme original">
+<div><time>09:15</time><b>Bookbinding</b></div>
+<div><time>10:30</time><b id="title">Print with plants</b></div>
+<div><time>11:45</time><b>Clay</b></div>
+</div>
+<p id="note" aria-live="polite">My eye follows the bold titles. The times move with the length of each title. Keep the row dividers and give times their own column.</p>
+</div></div>
+<details><summary>Inspect the rule, tokens and working code</summary>
+<p>When people compare starts, give every time the same leading edge. Let the longest time size the column. Check that the next title still aligns after a wrap. When people browse by subject, let the titles lead.</p>
+<p>The <a href="programme.tokens.json">draft spacing tokens</a> reserve 1rem between columns and 0.75rem inside each row. Both are choices for this programme. The column alignment lives in CSS.</p>
+<pre id="code"></pre></details>
+</section>
+<h2 id="map">The skill map</h2>
+<p>Start with the question you have. The first five groups make up the 18 core skills. The four craft skills extend them with brand and asset work.</p>
+<div class="grid">
+<article><h3>Find a starting point</h3><dl>
+<dt>using-humane</dt><dd>Task routing and the declared handoff graph</dd>
+<dt>setup</dt><dd>Configuration, dependency checks, artifact paths, and copy-drift diagnosis</dd>
+<dt>jtbd</dt><dd>Jobs, switching forces, outcomes, and the evidence corpus</dd>
+</dl></article>
+<article><h3>Explore a direction</h3><dl>
+<dt>prototype</dt><dd>A cheap artifact answering an open design question</dd>
+<dt>art-direction</dt><dd>Visual critique, reference extraction, composition and colour studies</dd>
+<dt>persona-review</dt><dd>Synthetic stakeholder objections to a document</dd>
+<dt>respondent-panel</dt><dd>Isolated synthetic reactions to a user-facing artifact</dd>
+</dl></article>
+<article><h3>Build the interface</h3><dl>
+<dt>design-tokens</dt><dd>Token validation, aliases, CSS/brand exports, and measured contrast</dd>
+<dt>design-frameworks</dt><dd>Native framework discovery, fit plans, and separate compliance checks</dd>
+<dt>layout-rules</dt><dd>Structural and interaction defects in tool/dashboard interfaces</dd>
+<dt>ux-writing</dt><dd>The wording of interface strings and documentation</dd>
+<dt>typography</dt><dd>English/Russian text mechanics, with editorial changes kept separate</dd>
+</dl></article>
+<article><h3>Shape change over time</h3><dl>
+<dt>semantic-micro-interactions</dt><dd>Meaningful feedback for bounded state transitions</dd>
+<dt>narrative-scrollytelling</dt><dd>Story order, scroll mapping, and readable linear fallbacks</dd>
+</dl></article>
+<article><h3>Check the result</h3><dl>
+<dt>nielsen-heuristics</dt><dd>Evidence-located usability inspection</dd>
+<dt>walkthrough</dt><dd>Attempting a task, including unhappy paths and capability limits</dd>
+<dt>review</dt><dd>Domain orchestration, coverage, deduplication, and one verdict</dd>
+<dt>before-after</dt><dd>Felt transformation hypotheses and messaging grids</dd>
+</dl></article>
+<article><h3>Add craft</h3><dl>
+<dt>brandkit</dt><dd>Exploring identity directions before the token contract is settled</dd>
+<dt>type-specimen</dt><dd>Typeface comparison using actual product copy</dd>
+<dt>brand-illustrate</dt><dd>Image batches under an existing token/brand contract</dd>
+<dt>sound-effects</dt><dd>Optional sound palettes, provider adapters, and generation receipts</dd>
+</dl></article>
+</div></main>
+<script>
+const list=document.querySelector('.programme'), buttons=document.querySelectorAll('button')
+const sample=list.cloneNode(true)
+sample.className='programme aligned'
+sample.querySelector('[id]').removeAttribute('id')
+document.querySelector('#code').textContent=sample.outerHTML+'\n\n'+document.querySelector('#recipe').textContent
+const note=document.querySelector('#note'), original=note.textContent
+for(const button of buttons)button.onclick=()=>{
+  for(const other of buttons)other.setAttribute('aria-pressed',String(other===button))
+  list.className='programme '+button.dataset.mode
+  note.textContent=button.dataset.mode==='original'?original:'The times share an edge. Titles have less room. Try a long title to see how the next start stays aligned.'
+}
+document.querySelector('input').onchange=e=>document.querySelector('#title').textContent=e.target.checked?'Print with plants collected along the riverbank':'Print with plants'
+</script></html>

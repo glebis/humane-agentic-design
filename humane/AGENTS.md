@@ -48,7 +48,7 @@ backticks and name only the handoff — never restate or override it.
 | `jtbd` | The corpus: jobs, switch forces, ODI outcomes, evidence ledger, granularity and jargon gates. Every downstream claim cites it. |
 | `persona-review` | Expert stakeholder critique of a **document** that is meant to be studied |
 | `respondent-panel` | Gut reactions from strangers to a **user-facing artifact**, in isolated contexts. Never rewrites. |
-| `art-direction` | Visual treatments of actual interfaces, including composition, visual hierarchy, colour intent, reference interpretation and provisional screen-local studies. |
+| `art-direction` | Visual treatments of actual interfaces, including composition, visual hierarchy, colour intent, visual critique, extraction of reusable techniques from references and provisional screen-local studies. |
 | `prototype` | Pre-system fidelity: the ASCII → SVG click-dummy → HTML ladder, the one-question rule, the self-containment contract, and the "what is fake" disclosure. Owns no token, no final wording, and never reviews its own output. |
 | `design-frameworks` | Implementation fit: preset selection, native capability discovery, component/token/template mapping, guarded framework writes, and framework compliance. Owns no job, evidence, concept, prototype, token authorship, or product-review rule. |
 | `design-tokens` | The token set: DTCG structure, resolution, CSS/DESIGN.md export, the brand block, and **all color measurement and remediation** (`tokens contrast`) |
@@ -196,7 +196,7 @@ stay with `tokens contrast` whatever a companion guide suggests.
 ## The shared review contract
 
 Every skill that reviews rather than produces (`layout-rules`,
-`nielsen-heuristics`, `ux-writing`, `typography`, `walkthrough`, and the review
+`nielsen-heuristics`, `ux-writing`, `typography`, `walkthrough`, and the critique mode of `art-direction`, plus the review
 modes of `semantic-micro-interactions` and `narrative-scrollytelling`) ends with the same shape, so
 `review` can consolidate them. When `review` orchestrates, the domain skills hand
 it findings and coverage as specified in `review`. Its format, severity scale,

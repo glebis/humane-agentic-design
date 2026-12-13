@@ -1,6 +1,6 @@
 # Humane Agentic Design
 
-**A design method for people working with agents: 17 core skills, plus 4 for brand and assets.** Frame a real job,
+**A design method for people working with agents: 18 core skills, plus 4 for brand and assets.** Frame a real job,
 make a testable interface, and keep the evidence behind the next decision.
 
 **[humane.salient.community](https://humane.salient.community/)** — method and skill guides.
@@ -12,6 +12,11 @@ an agent can use when the task needs them. It includes executable tools for
 tokens, contrast, typography, interaction maps, and story maps. It is not a UI
 framework or an automatic workflow engine. The person supplies context and
 judgment; the agent produces artifacts and records what it actually checked.
+
+[Open the interactive skill map and art direction example](humane/skills/art-direction/assets/overview.html)
+locally. Compare two workshop listings and inspect the rule and CSS behind them.
+The [reference atlas](outputs/reference-atlas/index.html) includes seven more
+interactive studies with source images, draft tokens and standalone examples.
 
 ## Start with the task
 
@@ -43,11 +48,11 @@ questions to investigate; they do not replace research with real people.
 ## The skills
 
 humane ships as two plugins from one marketplace. **`humane`** is the method:
-17 skills that run without any paid provider. **`humane-craft`** adds brand and
+18 skills that run without any paid provider. **`humane-craft`** adds brand and
 asset production. It needs the core plugin and is the only part that calls
 image or audio generators.
 
-### `humane` — the core method (17)
+### `humane` — the core method (18)
 
 | Skill | Owns |
 | --- | --- |
@@ -55,6 +60,7 @@ image or audio generators.
 | `setup` | Configuration, dependency checks, artifact paths, and copy-drift diagnosis |
 | `jtbd` | Jobs, switching forces, outcomes, and the evidence corpus |
 | `prototype` | A cheap artifact answering an open design question |
+| `art-direction` | [Visual critique](humane/skills/art-direction/references/critique.md), [reference extraction](humane/skills/art-direction/references/extract.md), composition and colour studies |
 | `persona-review` | Synthetic stakeholder objections to a document |
 | `respondent-panel` | Isolated synthetic reactions to a user-facing artifact |
 | `design-tokens` | Token validation, aliases, CSS/brand exports, and measured contrast |

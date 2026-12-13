@@ -1,0 +1,18 @@
+<style>div{display:flex;align-items:end;gap:3px;height:var(--study-plot);margin:1em auto}i{background:#386257;flex:1}i.active{background:#8c1943;outline:2px solid #321224}</style>
+<div id="bars"></div>
+<output id="cue"></output>
+<label>Rehearsal beat<input type="range" min="1" max="17" value="5"></label>
+<script>
+const range=document.querySelector('input')
+for(let i=0;i<17;i++){
+ const bar=document.createElement('i')
+ bar.style.height=(100-10*Math.abs(i-8))+'%'
+ bars.append(bar)
+}
+function render(){
+ const beat=+range.value
+ Array.from(bars.children).forEach((el,i)=>el.classList.toggle('active',i+1===beat))
+ cue.value=beat+' / 17 · '+(beat<9?'Build to beat 9':beat===9?'Peak, then soften':'Soften to the end')
+}
+range.oninput=render;render()
+</script>

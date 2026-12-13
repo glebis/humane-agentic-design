@@ -5,6 +5,7 @@ handoffs:
   - to: review
     when: the implementation has been fitted to the selected framework and is ready for consolidated product review
 accepts:
+  - from: art-direction
   - from: prototype
 ---
 

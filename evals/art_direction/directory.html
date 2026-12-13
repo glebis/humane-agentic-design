@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Members</title>
+<style>/* candidate */</style>
+<main>
+<header><h1>Members</h1><button id="invite" type="button">Invite member</button></header>
+<dialog><form method="dialog"><p>Invitations are disabled in this demo.</p><button>Close</button></form></dialog>
+<section aria-label="Filters">
+<label>Find a member <input id="query" type="search" placeholder="Name or email"></label>
+<label>Status <select id="filter"><option>All</option><option>Active</option><option>Invited</option></select></label>
+<button id="clear" type="button">Clear filters</button>
+</section>
+<p id="count" role="status"></p>
+<ul>
+<li><span><strong>Alex Morgan</strong><small>alex@example.test</small></span><span>Admin</span><span class="active">Active</span></li>
+<li><span><strong>Blair Chen</strong><small>blair@example.test</small></span><span>Editor</span><span class="invited">Invited</span></li>
+<li><span><strong>Casey Patel</strong><small>casey@example.test</small></span><span>Viewer</span><span class="active">Active</span></li>
+<li><span><strong>Даша Соколова</strong><small>dasha@example.test</small></span><span>Editor</span><span class="invited">Invited</span></li>
+<li><span><strong>Ellis Rivera</strong><small>ellis@example.test</small></span><span>Viewer</span><span class="active">Active</span></li>
+<li><span><strong>Frankie Kim</strong><small>frankie@example.test</small></span><span>Admin</span><span class="active">Active</span></li>
+</ul>
+</main>
+<script>
+const query = document.querySelector('#query'), statusFilter = document.querySelector('#filter')
+function update() {
+  let total = 0
+  for (const row of document.querySelectorAll('li')) {
+    row.hidden = !row.firstElementChild.textContent.toLowerCase().includes(query.value.toLowerCase())
+      || (statusFilter.value !== 'All' && row.lastElementChild.textContent !== statusFilter.value)
+    if (!row.hidden) total++
+  }
+  document.querySelector('#count').textContent = total ? total + (total === 1 ? ' member' : ' members') : 'No matches. Clear filters to see everyone.'
+}
+query.oninput = statusFilter.onchange = update
+document.querySelector('#clear').onclick = () => {
+  query.value = ''
+  statusFilter.value = 'All'
+  update()
+  query.focus()
+}
+document.querySelector('#invite').onclick = () => document.querySelector('dialog').showModal()
+update()
+</script></html>

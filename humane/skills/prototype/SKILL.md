@@ -2,6 +2,8 @@
 name: prototype
 description: Make an idea lookable and clickable at the cheapest fidelity that answers its one open question — an ASCII sketch, a hand-drawn storyboard of moves, an SVG click-dummy with hotspots linking screens, or a self-contained HTML file. Use when the user wants to see or try an idea before committing to structure, tokens, or copy. Triggers on prototype, wireframe, mockup, click-dummy, sketch the screens, storyboard, hand-drawn sketch, sketchy wireframe, "draw the flow", "what would this look like", "mock this up", "show me the flow", "прототип", "макет".
 handoffs:
+  - to: art-direction
+    when: the question is visual or a finished interface is requested beyond a structural prototype
   - to: design-frameworks
     when: the structure has survived and must be fitted to an existing design system or component toolchain
   - to: design-tokens
@@ -83,13 +85,18 @@ when the open question lives on a higher rung. Do not skip rung 1 for a new stru
 ASCII sketch that is wrong costs one message to redraw; an HTML page that is
 wrong costs an argument.
 
-**HTML fidelity is the user's choice.** Before building rung 3, ask which tier:
+**Choose fidelity from the question.** A request to build a finished interface
+or explore its appearance belongs to `art-direction`. Hand it the current
+structure and the brief, even without tokens. A working implementation does
+not inherit prototype tiers or a prototype footer.
 
-- **Wireframe** — grayscale, system font, real copy, no brand. Default when no
-  token set exists (the normal case at this point in the cycle).
-- **Token-faithful** — reads the project's compiled `design-tokens` CSS if one
-  exists and renders under it. Offer this only when the tokens exist; never
-  invent a palette to fake it — inventing one is `brandkit`'s job.
+For an actual structural prototype, use the requested tier. Ask only when the
+choice affects the open question and the brief leaves it unresolved.
+
+- **Wireframe** — grayscale, system font and real copy for testing structure
+  in isolation or when explicitly requested.
+- **Token-faithful** — use the project's compiled `design-tokens` CSS when
+  testing under the existing system. If it is missing, report that constraint.
 
 Format contracts — file layout, hotspot markup, the self-containment rules —
 live in `references/formats.md`. Read it before producing rung 2 or 3.

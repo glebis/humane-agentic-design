@@ -1,0 +1,60 @@
+{
+  "study": {
+    "mark": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.55,
+        "unit": "rem"
+      },
+      "$description": "Selvedge / Poster — Give the repeated mark enough space to judge its shape in a short contents list."
+    },
+    "line": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.9,
+        "unit": "rem"
+      },
+      "$description": "Erasure — Leave visible air between separate lines of masked text."
+    },
+    "cell": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.75,
+        "unit": "rem"
+      },
+      "$description": "Thump / Muybridge — Keep the beat marks distinct on the narrowest row."
+    },
+    "dial": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "rem"
+      },
+      "$description": "Groove Pizza / Mix / Sheet — Leave a clear centre for the total without pushing the schedule off the stage."
+    },
+    "core": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4.5,
+        "unit": "rem"
+      },
+      "$description": "Rosette / Flower / Frog — Protect a three-digit value from the surrounding marks."
+    },
+    "capacity": {
+      "$type": "dimension",
+      "$value": {
+        "value": 7,
+        "unit": "rem"
+      },
+      "$description": "Pufferfish / Tide — Give both quantities the same full-scale bounding box."
+    },
+    "plot": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "rem"
+      },
+      "$description": "Dynamics — Keep the crest visible above the shortest bars."
+    }
+  }
+}

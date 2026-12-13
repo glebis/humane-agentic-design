@@ -1,0 +1,6 @@
+{
+  "programme": {
+    "gap": { "$type": "dimension", "$value": { "value": 1, "unit": "rem" }, "$description": "R1 adaptation. Separate time from title by one text size." },
+    "inset": { "$type": "dimension", "$value": { "value": 0.75, "unit": "rem" }, "$description": "R1 adaptation. Keep consecutive starts close while separating rows." }
+  }
+}

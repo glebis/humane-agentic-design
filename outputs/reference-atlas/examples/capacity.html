@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Choose what moves</title><style>
+:root { --study-capacity: 7rem; }
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#ffe4ad;color:#271b26;font:16px/1.4 system-ui;text-align:center}button,select{padding:7px;background:#fff9e9;border:1px solid;color:inherit;font:inherit;cursor:pointer}input{width:90%;accent-color:#762446}output{display:block;font-weight:bold}p{margin:.65em 0}
+</style>
+<style>section{display:flex;gap:.5em;justify-content:center;margin:1em auto}div{width:min(42vw,var(--study-capacity));aspect-ratio:1;border:1px dashed;display:grid;place-items:center}i{width:100%;height:100%;background:#286358}div:first-child,i#ball{border-radius:50%}#tank{align-self:end}</style>
+<section><div><i id="ball"></i></div><div><i id="tank"></i></div></section>
+<output id="used"></output><label>Storage used<input type="range" value="25"></label>
+<script>
+const range=document.querySelector('input')
+function render(){
+ const p=+range.value
+ ball.style.transform='scale('+Math.sqrt(p/100)+')'
+ tank.style.height=p+'%'
+ used.value=p+'%'
+}
+range.oninput=render;render()
+</script>

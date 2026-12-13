@@ -1,6 +1,6 @@
 # Humane Agentic Design
 
-**A design method for people working with agents: 17 core skills, plus 4 for brand and assets.** Frame a real job,
+**A design method for people working with agents: 18 core skills, plus 4 for brand and assets.** Frame a real job,
 make a testable interface, and keep the evidence behind the next decision.
 
 **[humane.salient.community](https://humane.salient.community/)** — method and skill guides.
@@ -43,11 +43,11 @@ questions to investigate; they do not replace research with real people.
 ## The skills
 
 humane ships as two plugins from one marketplace. **`humane`** is the method:
-17 skills that run without any paid provider. **`humane-craft`** adds brand and
+18 skills that run without any paid provider. **`humane-craft`** adds brand and
 asset production. It needs the core plugin and is the only part that calls
 image or audio generators.
 
-### `humane` — the core method (17)
+### `humane` — the core method (18)
 
 | Skill | Owns |
 | --- | --- |
@@ -55,6 +55,7 @@ image or audio generators.
 | `setup` | Configuration, dependency checks, artifact paths, and copy-drift diagnosis |
 | `jtbd` | Jobs, switching forces, outcomes, and the evidence corpus |
 | `prototype` | A cheap artifact answering an open design question |
+| `art-direction` | Interface composition, colour intent and rendered visual alternatives |
 | `persona-review` | Synthetic stakeholder objections to a document |
 | `respondent-panel` | Isolated synthetic reactions to a user-facing artifact |
 | `design-tokens` | Token validation, aliases, CSS/brand exports, and measured contrast |

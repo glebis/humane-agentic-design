@@ -9,7 +9,7 @@ repository root unless a command changes directory.
 ## What this repository is
 
 `humane` — a design *method* cycle packaged as two Claude Code plugins in one
-marketplace, portable to other agents: `humane` (17 core skills) and
+marketplace, portable to other agents: `humane` (18 core skills) and
 `humane-craft` (4 brand and asset skills, which require the core). It covers the work around an
 interface: what to build (`jtbd`), for whom (`persona-review`,
 `respondent-panel`), under which system (`design-tokens`) and constraints
@@ -48,6 +48,7 @@ backticks and name only the handoff — never restate or override it.
 | `jtbd` | The corpus: jobs, switch forces, ODI outcomes, evidence ledger, granularity and jargon gates. Every downstream claim cites it. |
 | `persona-review` | Expert stakeholder critique of a **document** that is meant to be studied |
 | `respondent-panel` | Gut reactions from strangers to a **user-facing artifact**, in isolated contexts. Never rewrites. |
+| `art-direction` | Visual treatments of actual interfaces, including composition, visual hierarchy, colour intent, reference interpretation and provisional screen-local studies. |
 | `prototype` | Pre-system fidelity: the ASCII → SVG click-dummy → HTML ladder, the one-question rule, the self-containment contract, and the "what is fake" disclosure. Owns no token, no final wording, and never reviews its own output. |
 | `design-frameworks` | Implementation fit: preset selection, native capability discovery, component/token/template mapping, guarded framework writes, and framework compliance. Owns no job, evidence, concept, prototype, token authorship, or product-review rule. |
 | `design-tokens` | The token set: DTCG structure, resolution, CSS/DESIGN.md export, the brand block, and **all color measurement and remediation** (`tokens contrast`) |
@@ -67,6 +68,9 @@ backticks and name only the handoff — never restate or override it.
 
 Cross-boundary cases, resolved:
 
+- `art-direction` can explore an interface before shared tokens exist. A structural
+  wireframe remains a `prototype` deliverable. Brand identity stays with
+  `brandkit` and adoption, measurement and remediation with `design-tokens`.
 - `prototype` drafts copy freely — buttons need words before `ux-writing` has
   run — but any string that outlives the prototype is handed to `ux-writing`,
   which owns it. `prototype` never mints a design value: token-faithful tier

@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = set("""using-humane setup jtbd prototype persona-review respondent-panel
+EXPECTED = set("""using-humane setup jtbd prototype art-direction persona-review respondent-panel
 design-tokens type-specimen layout-rules ux-writing typography
 semantic-micro-interactions narrative-scrollytelling sound-effects
 nielsen-heuristics walkthrough review before-after brandkit brand-illustrate

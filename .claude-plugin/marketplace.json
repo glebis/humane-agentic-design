@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "humane",
-      "description": "17 design-method skills for people and agents: evidence, prototypes, tokens, typography, semantic interactions, scroll stories, reviews, and framework adaptation. Brand and asset skills ship separately as humane-craft.",
+      "description": "18 design-method skills for people and agents: evidence, prototypes, interface art direction, tokens, typography, semantic interactions, scroll stories, reviews, and framework adaptation. Brand and asset skills ship separately as humane-craft.",
       "version": "0.30.1",
       "author": {
         "name": "Gleb Kalinin",

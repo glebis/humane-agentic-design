@@ -155,6 +155,15 @@ access and a process-injected key. Typeface previews may load Google Fonts.
 Isolated synthetic panels require separate contexts. Missing capabilities must
 be reported rather than silently treated as successful checks.
 
+## Integration support
+
+Humane is open source. Gleb Kalinin offers paid integration support for
+individuals and teams who want to use Humane in their own design workflow.
+He can help you set up the skills in the tools you already use and run a real
+design task together, so you have a workflow you can repeat on your own.
+
+[Book a call with Gleb](https://cal.com/kalinin/30min).
+
 ## Evidence and maintenance
 
 The [evaluation harness](evals/README.md) tests limited, machine-checkable parts

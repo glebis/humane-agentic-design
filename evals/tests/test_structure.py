@@ -188,10 +188,18 @@ def test_generator_refuses_a_clean_twin_that_is_defective(tmp_path, monkeypatch)
         gen.generate(1, tmp_path, clean=True)
 
 
-def test_oracle_catches_an_unrecorded_defect():
-    html = (tmp := '<html><body><style>.a{border-left:4px solid red}</style><aside class="a" id="el-1">x</aside></body></html>')
-    ok, problems = oracle.verify(html, "layout.html", {"el-1": ("L01", False)})
-    assert not ok and "L01" in problems[0]
+def test_style_choices_require_explicit_project_policy():
+    body = ('<style>.a{border-left:4px solid red}.b{font-size:10px;text-transform:uppercase}</style>'
+            '<aside class="a" id="el-1">x</aside><p class="b" id="el-2">Plan</p><h2>Owners</h2>')
+    policy = '<p>Workspace style guide prohibits left accent rails and uppercase eyebrow labels.</p>'
+    expected = {"el-1": ("L01", False), "el-2": ("L02", False)}
+    html = "<html><body>" + body + "</body></html>"
+    assert oracle.verify(html, "layout.html", expected)[0]
+    strict = html.replace("<body>", "<body>" + policy)
+    ok, problems = oracle.verify(strict, "layout.html", expected)
+    assert not ok
+    for code in ("L01", "L02"):
+        assert any(code in problem for problem in problems)
 
 
 def test_nothing_in_humane_imports_evals():

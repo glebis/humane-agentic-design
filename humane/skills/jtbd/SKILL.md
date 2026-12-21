@@ -2,6 +2,10 @@
 name: jtbd
 description: Terminal-first JTBD engine for founders and product people. Interview fast, kill jargon, capture real switching forces (Push/Pull/Habit/Anxiety), score opportunities, and export structured artifacts (JSON + one-pager + messaging angles + GTM brief). Use when the user says "help me figure out what to build", "analyze these customer reviews", "what are people actually hiring this for", "I need messaging for my product", "turn this interview into insights", "what should I prioritize", or any variation of articulating what a project does, why it matters, who it's for, or converting interview/review/transcript signal into a decision-grade brief. Triggers on "describe my project", "JTBD", "jobs to be done", "switching forces", or "mine these reviews".
 handoffs:
+  - to: data-visualisation
+    when: the reader's job requires comparing quantities
+  - to: editorial-design
+    when: the reader's job calls for a publication
   - to: art-direction
     when: the screen needs a visual language for an established task
   - to: ux-writing

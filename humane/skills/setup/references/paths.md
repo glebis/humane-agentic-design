@@ -65,6 +65,9 @@ a name containing `/` or starting with `.`, so a bad caller fails loudly.
 | `before-after` | `before-after.json`, `.md`, `-visual.png` | `<corpus_root>/<slug>/` | `corpus_root` |
 | `prototype` | ASCII sketch, SVG click-dummy, HTML prototype | `.design/prototype-<name>.html` | `artifact_root` |
 | `prototype` | editable design file (`.pen`) | **wherever its application keeps documents — see below** | not enforceable |
+| `data-visualisation` | figures, source notes and mappings | `.design/figure-<name>/` | `artifact_root` |
+| `editorial-design` | publication sources, exports and proofs | `.design/publication-<name>/` | `artifact_root` |
+| `art-direction` | interactive rounds, feedback and local images | `.design/direction-<name>/` | `artifact_root` |
 | `type-specimen` | `specimen.json`, the built specimen page | `.design/specimen-<name>.html` | `artifact_root` |
 | `brandkit` | brand boards, `direction.json`, `brand-block.draft.json` | `.design/board-<name>/` | `artifact_root` |
 | `brand-illustrate` | images, `prompts.md`, `metadata.json`, contact sheet, recipe | `.design/illustration-<batch>/` | `artifact_root` |

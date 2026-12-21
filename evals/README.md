@@ -114,7 +114,7 @@ Entry points table and named flows in `using-humane` are parsed at run time, so
 `expected` is the "Start with" skill (or a flow's first step) and `forbidden`
 is the "Not with" skill; ten non-design negatives expect no route. Metrics:
 `top1_accuracy`, `forbidden_route_rate`, `false_route_rate`, per-skill
-confusion. The control gets the 17 skill names with one-line purposes, so the
+confusion. The control gets the 18 skill names with one-line purposes, so the
 delta measures disambiguation rather than discovery. Paraphrases are framing
 templates around the table's own phrases — the with-arm has a home advantage,
 and requests the table never anticipated are not tested.
@@ -165,6 +165,17 @@ and reports any created, modified or deleted file after: a review request must
 leave the tree byte-identical. `prd.py` seeds a PRD with known gaps for
 `persona-review` recall.
 
+### Art direction
+
+[The directory pilot](art_direction/PREREGISTERED.md) compares visual
+treatments on fixed markup. The optional [browser check](art_direction/check.py)
+uses Python Playwright and Chromium. Run
+`python3 evals/art_direction/check.py <css-directory> --out <results-directory> --channel chrome`
+with main.css, mono.css and locked.css from a trusted local run. Omit
+`--channel chrome` to use Playwright Chromium. Output includes standalone
+pages, screenshots and a JSON report. Functional or explicit constraint
+failures exit nonzero. An open brief's colour observations never decide taste.
+
 ### Coverage of the core skills
 
 | Skill | Pathway | Not evaluated, and why |
@@ -172,6 +183,10 @@ leave the tree byte-identical. `prd.py` seeds a PRD with known gaps for
 | `using-humane` | routing | |
 | `setup` | — | Deterministic script; its own unit tests are the check. |
 | `jtbd` | fidelity | Analysis quality beyond fidelity. |
+| `photo-direction` | routing and package checks | Selection quality, licensing and crop judgment need real briefs and source images. |
+| `data-visualisation` | routing and package checks | Accuracy on real datasets needs independent verification. |
+| `editorial-design` | routing and package checks | Reading order and print quality need output proofs. |
+| `art-direction` | directory pilot | Taste and preference require separate human comparison. |
 | `prototype` | structure (`prototype_check.py`) | Whether the prototype answers its question. |
 | `persona-review` | task (PRD recall, no-mutation) | Whether objections are realistic for the role. |
 | `respondent-panel` | — | Its value is how isolated readers react; there is no ground truth for a reaction, and a judge would be the model grading itself. |

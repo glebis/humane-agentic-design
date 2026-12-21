@@ -80,7 +80,8 @@ alarms: most are optional, and the cycle degrades honestly without them.
 - **image backend** — optional. Without it `brand-illustrate` still writes every
   prompt to `prompts.md`; it just cannot generate in place.
 - **companions** — `interfaces`, `impeccable` and `modern-web-guidance` are
-  separate plugins humane defers to. `modern-web-guidance` (Chrome, Edge,
+  separate plugins humane defers to. The doctor also reports individually
+  discovered `better-*` skills and any gaps in that set. `modern-web-guidance` (Chrome, Edge,
   Firefox and MDN teams) answers which native web API builds a pattern; it needs
   Node 22 and the network, which is why humane never calls it from a script.
   Absent is fine; the review skills mark those domains **Not reviewed** rather

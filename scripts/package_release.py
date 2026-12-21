@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # What each plugin must contain, and how many skills it ships.
 PLUGINS = {
     "humane": {"required": {".claude-plugin/plugin.json", "AGENTS.md", "README.md", "LICENSE"},
-               "skills": 18},
+               "skills": 21},
     "humane-craft": {"required": {".claude-plugin/plugin.json", "README.md", "LICENSE"},
                      "skills": 4},
 }

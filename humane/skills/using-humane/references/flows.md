@@ -66,12 +66,13 @@ re-walk the same task on that screen.
 ## F3 — Ship a landing page
 
 **Trigger:** "landing page", "marketing page", "launch page".
-**Steps:** `jtbd*` → `before-after` → `ux-writing` → `respondent-panel` → `typography` → `prototype` → `design-tokens` → `walkthrough` → [gap: marketing-layout review]
+**Steps:** `jtbd*` → `before-after` → `ux-writing` → `respondent-panel` → `typography` → `prototype` → `art-direction` → `design-tokens` → `walkthrough` → [gap: marketing-layout review]
 **In:** a `jtbd` corpus with at least one job and its forces.
-**Out:** a page whose wording strangers have read, set under the token system.
+**Out:** a page with a visual direction and a checked primary action where operable.
 
 `before-after` states the transformation as a hypothesis, and `ux-writing` turns
-it into page copy. `layout-rules` covers tool and dashboard UIs only, so no humane
+it into page copy. Use `respondent-panel` only for requested synthetic
+reactions. Use `art-direction` for composition in context. `layout-rules` covers tool and dashboard UIs only, so no humane
 skill reviews a marketing layout's structure. Report that domain as **Not
 reviewed**.
 

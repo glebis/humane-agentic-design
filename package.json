@@ -1,7 +1,7 @@
 {
   "name": "humane-agentic-design",
-  "version": "0.30.1",
-  "description": "22 design-method skills in two parts: 18 core (evidence, prototypes, interface art direction, tokens, typography, interactions, scroll stories, reviews, framework adaptation) and 4 craft (brand, illustration, type specimens, sound).",
+  "version": "0.31.0",
+  "description": "25 design-method skills in two parts: 21 core (evidence, prototypes, data visualisation, editorial design, art and photo direction, tokens, typography, interactions, scroll stories, reviews, framework adaptation) and 4 craft (brand, illustration, type specimens, sound).",
   "keywords": [
     "pi-package",
     "skills",

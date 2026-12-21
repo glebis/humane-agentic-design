@@ -1,5 +1,10 @@
 # Pre-registration - structure pathway
 
+**Amendment, 2026-12-12.** L01 and L02 now require an explicit workspace
+style policy in both planted and clean pages. These are project-compliance
+checks. A rail or eyebrow alone carries no finding. Compare only runs from
+the same generator revision. The original protocol follows.
+
 Written before any arm was run. Predictions are numeric and each has a stated
 falsifying result. Ground truth is `oracle.py` running over the saved HTML; no
 model judged anything, and the harness never calls a model.

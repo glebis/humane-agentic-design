@@ -78,6 +78,9 @@ ARTIFACT_KINDS = {
     "sound-effects":    "sound",
     "semantic-micro-interactions": "interaction",
     "narrative-scrollytelling":    "story",
+    "data-visualisation": "figure",
+    "editorial-design": "publication",
+    "art-direction":    "direction",
     "walkthrough":      "walk",
     "review":           "review",
 }
@@ -399,7 +402,11 @@ def check_design_tool(cfg):
     return _ok("design tool", f"pinned: {wanted} (host capability, not verifiable from here)")
 
 
-def check_companions():
+INTERFACE_SKILLS = ("better-typography", "better-colors", "better-layout",
+                    "better-accessibility", "better-ui", "better-writing")
+
+
+def check_companions(project_dir=None):
     """Plugins humane defers to. Absent is fine and reported honestly — the
     review skills mark those domains Not reviewed rather than improvising."""
     out = []
@@ -410,7 +417,18 @@ def check_companions():
         ("modern-web-guidance", "native web API choices while building",
          "npx modern-web-guidance@latest install"),
     ]:
-        hit = _find_skill_dir(name)
+        hit = _find_skill_dir(name, project_dir)
+        if name == "interfaces" and not hit:
+            found = [s for s in INTERFACE_SKILLS if _find_skill_dir(s, project_dir)]
+            if found:
+                absent = [s for s in INTERFACE_SKILLS if s not in found]
+                detail = "individual skills found: " + ", ".join(found)
+                if absent:
+                    detail += ". Not found: " + ", ".join(absent)
+                    out.append(_missing("companion: interfaces", detail, where))
+                else:
+                    out.append(_ok("companion: interfaces", detail))
+                continue
         out.append(_ok(f"companion: {name}", str(hit)) if hit else
                    _missing(f"companion: {name}", f"not installed — {what} stay Not reviewed",
                             where))
@@ -575,12 +593,14 @@ def _check_plugin_marketplaces(base=None, canonical_root=None):
     return out
 
 
-def _find_skill_dir(name):
-    roots = [pathlib.Path("~/.claude/skills"), pathlib.Path("~/.claude/plugins"),
-             pathlib.Path("~/.codex/skills"), pathlib.Path(".agents/skills")]
+def _find_skill_dir(name, project_dir=None):
+    project = pathlib.Path(project_dir or ".")
+    roots = [project / ".agents/skills", project / ".claude/skills",
+             pathlib.Path("~/.agents/skills"), pathlib.Path("~/.codex/skills"),
+             pathlib.Path("~/.claude/skills"), pathlib.Path("~/.claude/plugins")]
     for r in roots:
         p = r.expanduser() / name
-        if p.exists():
+        if (p / "SKILL.md").is_file() or (p / ".claude-plugin/plugin.json").is_file():
             return p
     return None
 
@@ -592,7 +612,7 @@ def doctor(project_dir=None):
               check_image_backend(cfg, project_dir),
               check_task_export(cfg),
               check_browser_tool(cfg), check_design_tool(cfg)]
-    checks.extend(check_companions())
+    checks.extend(check_companions(project_dir))
     checks.extend(check_humane_copies(project_dir))
     return {"config": cfg, "checks": checks,
             "problems": config_problems(project_dir)}

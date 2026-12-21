@@ -1,9 +1,8 @@
 # Humane Agentic Design
 
-**A design method for people working with agents: 18 core skills, plus 4 for brand and assets.** Frame a real job,
-make a testable interface, and keep the evidence behind the next decision.
+**Design interfaces and publications with your agent.** Start with a task, compare alternatives and check the result against the evidence.
 
-**[humane.salient.community](https://humane.salient.community/)** — method and skill guides.
+[Install Humane](#install-and-host-support) · [Browse 25 skills](https://humane.salient.community/skills/) · [Release notes](CHANGELOG.md)
 
 ![Humane Agentic Design — a design-method cycle](assets/hero.png)
 
@@ -20,10 +19,10 @@ interactive studies with source images, draft tokens and standalone examples.
 
 ## Start with the task
 
-**First step, always: `using-humane`.** Describe the task, and it names the
+**Unsure where to start?** Use `using-humane`. Describe the task, and it names the
 skill or named flow that owns it, such as "fix one bad screen" or "ship a
 landing page". If a skill reports something missing, run `setup`, which
-diagnoses the machine and then hands back.
+lists missing tools and explains how to add them.
 
 For a new idea, capture the job with `jtbd`, name an open question, and use
 `prototype` to answer it at a useful fidelity. Reuse the existing design system,
@@ -45,14 +44,52 @@ still asks for the decisions it needs, such as approval of a proposed panel.
 not proof of observed improvement. Synthetic personas and respondents can expose
 questions to investigate; they do not replace research with real people.
 
+## From data to a publication
+
+Try “Which two planets are closest in diameter? Does the answer change
+when we divide each difference by the smaller diameter?” Give [data-visualisation](humane/skills/data-visualisation/SKILL.md)
+the source table. Pass the resulting figure and calculation to
+[editorial-design](humane/skills/editorial-design/SKILL.md) for a handout,
+poster or projection. Start with editorial design directly for a text-led piece.
+
+## Art direction
+
+Use [`humane:art-direction`](humane/skills/art-direction/SKILL.md) when you
+know the reader’s task and want to decide what people see first.
+
+- **Compare** visual concepts for a figure, publication or interface. Inspect
+  equal-size alternatives before adapting a chosen direction across media.
+
+- **Critique** a screenshot or working screen. Get a reading of the visual
+  hierarchy, what to keep and which change to try first.
+- **Extract** a technique from references. Get a repeatable rule, a case
+  where it breaks, and a working example with draft tokens and code.
+- **Choose a photograph** with [photo-direction](humane/skills/photo-direction/SKILL.md). Give it a contact sheet and the intended placements. Ask which frame works for both a wide cover and a portrait crop, and what permissions still need checking.
+
+### Astra 6.3 · Can you see a late snare hit with the sound off?
+
+In a video study for Astra 6.3, one snare hit in the THUMP drum machine
+moves from step 5 to step 6. At 120 BPM, that sixteenth-note shift lasts
+125 ms, or three frames at 24 fps.
+
+The grid shows **which step changed**. Two waveforms on a shared time axis
+show **how late the hit lands**. A circle shows **where the beat falls in
+the loop**. Each view answers a different question about the same edit.
+
+Try [Keep a common clock](outputs/reference-atlas/index.html#cell) in the
+reference atlas. Shift the second take and watch which marks still line up.
+The [interactive skill map](humane/skills/art-direction/assets/overview.html)
+shows how the same approach applies to a workshop programme. Open both HTML
+files locally after cloning the repository.
+
 ## The skills
 
 humane ships as two plugins from one marketplace. **`humane`** is the method:
-18 skills that run without any paid provider. **`humane-craft`** adds brand and
+21 skills that run without any paid provider. **`humane-craft`** adds brand and
 asset production. It needs the core plugin and is the only part that calls
 image or audio generators.
 
-### `humane` — the core method (18)
+### `humane` — the core method (21)
 
 | Skill | Owns |
 | --- | --- |
@@ -60,6 +97,9 @@ image or audio generators.
 | `setup` | Configuration, dependency checks, artifact paths, and copy-drift diagnosis |
 | `jtbd` | Jobs, switching forces, outcomes, and the evidence corpus |
 | `prototype` | A cheap artifact answering an open design question |
+| `data-visualisation` | Reader questions, quantitative comparisons, encodings, equivalent readings and verification of plotted values |
+| `editorial-design` | Publication hierarchy, grids, pagination, reading order and adaptation across media |
+| `photo-direction` | Select a photograph, brief a shoot and check crops and usage rights |
 | `art-direction` | [Visual critique](humane/skills/art-direction/references/critique.md), [reference extraction](humane/skills/art-direction/references/extract.md), composition and colour studies |
 | `persona-review` | Synthetic stakeholder objections to a document |
 | `respondent-panel` | Isolated synthetic reactions to a user-facing artifact |
@@ -91,7 +131,7 @@ so.
 
 ## Install and host support
 
-See the [changelog](CHANGELOG.md) for the version in this checkout and its changes.
+Choose one installation method for your host. Check the [manifest](package.json) for the current version.
 
 ### pi
 

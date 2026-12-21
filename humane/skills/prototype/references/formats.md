@@ -76,7 +76,7 @@ One self-contained `.html` file per prototype: inline `<style>`, inline
 `<script>` only if an interaction under test needs it, system font stack, no
 CDN, no build step, no external requests of any kind.
 
-Two tiers — the user chooses (`SKILL.md` owns the ask):
+Two structural prototype tiers. See `SKILL.md` for the boundary with `art-direction`.
 
 **Wireframe tier**
 

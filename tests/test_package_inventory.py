@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = set("""using-humane setup jtbd prototype art-direction persona-review respondent-panel
+EXPECTED = set("""using-humane setup jtbd prototype data-visualisation editorial-design art-direction photo-direction persona-review respondent-panel
 design-tokens type-specimen layout-rules ux-writing typography
 semantic-micro-interactions narrative-scrollytelling sound-effects
 nielsen-heuristics walkthrough review before-after brandkit brand-illustrate
@@ -50,3 +50,22 @@ def test_adapter_and_new_skills_are_connected():
     accepted = {entry["from"] for entry in walk["accepts"]}
     for name in ("sound-effects", "semantic-micro-interactions", "narrative-scrollytelling"):
         assert name in accepted
+
+
+def test_publication_handoff_can_start_with_data_or_copy():
+    from test_skill_frontmatter import parse_frontmatter
+    skills = ROOT / "humane/skills"
+    def routes(name):
+        return {edge['to'] for edge in parse_frontmatter(skills / name / 'SKILL.md')['handoffs']}
+    assert {'data-visualisation', 'editorial-design'} <= routes('jtbd')
+    assert 'editorial-design' in routes('data-visualisation')
+    assert 'data-visualisation' in routes('editorial-design')
+    for owner in ('data-visualisation', 'editorial-design'):
+        assert 'art-direction' in routes(owner)
+        assert owner in routes('art-direction')
+
+def test_photography_round_trip():
+    from test_skill_frontmatter import parse_frontmatter
+    for source, target in [('art-direction', 'photo-direction'), ('photo-direction', 'art-direction')]:
+        metadata = parse_frontmatter(ROOT / 'humane/skills' / source / 'SKILL.md')
+        assert target in {edge['to'] for edge in metadata['handoffs']}

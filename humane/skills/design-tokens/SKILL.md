@@ -11,6 +11,8 @@ handoffs:
     plugin: humane-craft
     when: an interface needs a coherent sound palette that follows the established material vocabulary
 accepts:
+  - from: editorial-design
+  - from: data-visualisation
   - from: art-direction
   - from: brandkit
     plugin: humane-craft

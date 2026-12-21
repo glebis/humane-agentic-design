@@ -7,6 +7,8 @@ handoffs:
   - to: typography
     when: the wording is settled and English or Russian mechanics need a pass
 accepts:
+  - from: editorial-design
+  - from: data-visualisation
   - from: jtbd
   - from: layout-rules
   - from: respondent-panel

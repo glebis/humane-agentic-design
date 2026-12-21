@@ -156,7 +156,8 @@ composition, animation-library implementation, accessibility engineering,
 OKLCH palette construction. If
 `interfaces` (`better-typography`, `better-ui`, `better-accessibility`,
 `better-colors`) is installed, run it for those and attribute the findings. If
-it is not, say so:
+only some named skills are discoverable, use those individually and report
+the remaining gaps. If none are available, say so:
 
 > Craft domains (advanced type composition, animation implementation, a11y depth): **Not reviewed** — install
 > `interfaces@interfaces` for these.

@@ -22,6 +22,19 @@ inspected. Respect deliberate tension and brand constraints. Separate a
 taste alternative from a defect. Route broader audits to `review` and
 colour measurement to `design-tokens`.
 
+At every inspected target size, check minimum labels, dates, digits and
+caption size, outer margins and the tightest meaningful gaps. Measure where
+possible; without the target render, label these checks unverified. Inspect
+symmetry with the balance check in `art-direction`. Treat symmetry as a
+defect only when it demonstrably impairs hierarchy or reading. Identify the elements sharing an axis or mirroring one another,
+the resulting cost to emphasis, movement or character, and one specific
+change to test. Recheck the intended first read after that move. Use Major
+when emphasis goes astray and Minor when the loss is local. For example,
+a centred title, centred portrait and centred caption can turn a poster
+about speed into a static stack. Keep the portrait and pull the caption
+to the trailing edge. A centred face alone proves nothing about the page.
+When symmetry is doing useful work, explain why it survived the check.
+
 Finish with the [shared review contract](../../../AGENTS.md#the-shared-review-contract).
 Order findings by consequence for the brief. Use Block for an observed
 obstruction to the intended task, Major for misdirected attention and Minor
@@ -29,6 +42,24 @@ for local friction. In After, prescribe a concrete edit. In Why, explain the
 effect and trade-off. Give a recheck for the first change in Verification.
 Use Approve when no actionable issue is visible within the inspected scope.
 With no inspectable evidence defer judgment. Leave the original intact.
+
+## Deliver an annotated critique when requested
+
+Keep the original intact. Make a separate annotated proof (e.g. self-contained
+HTML with SVG overlay, or flattened PNG plus accessible notes). Identify the
+version and viewport. Use a short numbered callout for each distinct affected
+region; use a single finding for repeated instances of the same cause and label
+multiple regions with the same finding ID. Position the numbered marker outside
+important labels; keep explanatory text off the image. Link or key each mark
+to an observation, severity, one concrete change and a pass condition. Identify
+taste alternatives and tests lacking evidence instead of marking them as defects.
+
+For an applied iteration show the matched old and new proofs at the same size
+and state what stayed fixed. Document what to keep, the first recommended
+change, what rechecks passed, and the decision: ready within inspected scope,
+revise, or not verified. Do not equate render QA with a reader test. If the
+request is critique-only, the before/after is a proposal unless asked to
+apply it, and does not change the source.
 
 ## Example finding
 

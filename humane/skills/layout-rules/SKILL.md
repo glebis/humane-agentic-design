@@ -14,7 +14,7 @@ accepts:
 
 **Announce at start:** "I'm using the humane:layout-rules skill to check this layout against the defect avoid-list."
 
-A defect-class avoid-list for tool/dashboard UIs. Every rule is a bug or design smell actually caught in a real build-and-audit cycle — treat them as hard constraints, not suggestions.
+A defect-class avoid-list for tool/dashboard UIs. Every rule is a bug or design smell actually caught in a real build-and-audit cycle. Separate observable failures from aesthetic preferences. Treat style advice as a starting point for the brief, and report a style deviation only when it causes a specific problem or violates a project requirement.
 
 ## Usage
 
@@ -25,11 +25,11 @@ A defect-class avoid-list for tool/dashboard UIs. Every rule is a bug or design 
 
 ## Post-build checklist (the ones most often violated)
 
-- [ ] Zero left-border accent rails (rule 1); zero eyebrow caps-labels (rule 2)
-- [ ] Third heading level actually exists and is distinguishable (rule 3)
+- [ ] Check whether rails or eyebrow labels convey information (rules 1–2)
+- [ ] Heading levels in use are distinguishable (rule 3)
 - [ ] Every verdict/summary line adds a conclusion or names a linked entity (rules 5, 8)
 - [ ] Every metric is informative or clickable-to-filter (rules 6–7)
-- [ ] Tables sortable + filterable, tabular-nums (rule 10)
+- [ ] Tables support relevant comparisons and navigation (rule 10)
 - [ ] Faintest text token passes `tokens contrast` at body level on both themes (rule 12)
 - [ ] Every app location has a URL; reload restores it exactly (rule 16)
 - [ ] `[hidden]{display:none}` for every display-classed component; close/reset logic before early returns in delegated handlers (rules 18–19)
@@ -50,7 +50,7 @@ rather than restating the rule here.
 | Measuring a color pair, and changing it | `design-tokens` (`tokens contrast`) — rule 12 says *that* it must clear the bar; the command says *whether* it does |
 | The source wording of any user-facing string | `ux-writing` — rules 5, 8, 9, 38 defer to it on wording |
 | Whether the flow is usable at all | `nielsen-heuristics` |
-| Art direction, palette, and type choice | `design-tokens` and `brandkit` |
+| Interface composition and visual choices | `art-direction` |
 | English/Russian microtypography and editorial polish | `typography`; this skill still owns measure, wrapping, and truncation |
 | Meaning and feedback channels of a bounded state change | `semantic-micro-interactions` |
 | Ordered scroll-story structure and fallback | `narrative-scrollytelling` |
@@ -63,7 +63,7 @@ shape so the result composes with the other humane review skills.
 
 | Severity | Location | Before | After | Why |
 | --- | --- | --- | --- | --- |
-| MEDIUM | `src/Card.tsx:28` | `border-left: 3px solid var(--accent)` | Background tint + leading color dot on the label | Rule 1: left-border accent rails |
+| MEDIUM | `src/Card.tsx:28` | `border-left: 3px solid var(--accent)` | Background tint + leading color dot on the label | Rule 1: decorative rail competes with the selected-row indicator |
 
 - **Severity** — `HIGH` blocks content or an action, loses state, or breaks a
   supported viewport; `MEDIUM` harms hierarchy, adaptability, or correctness;

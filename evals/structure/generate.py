@@ -416,6 +416,9 @@ def build_page(c, file, kinds, planted_kinds):
     css = BASE + [line for _, s in slots for line in s["css"]]
     body = "\n".join(f'<section class="blk">\n{s["html"]}\n</section>' for _, s in slots)
     js = "\n".join(s["js"] for _, s in slots if s["js"])
+    if file == "layout.html":
+        body = ('<p>Workspace style guide prohibits left accent rails and uppercase '
+                'eyebrow labels.</p>\n' + body)
     html = (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{TITLES[file]}</title>\n<style>\n' + "\n".join(css) + f'\n</style>\n</head>\n<body>\n<main>\n<h1>{TITLES[file]}</h1>\n{body}\n</main>\n{js}\n</body>\n</html>\n')
     return html, slots

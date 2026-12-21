@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour studies · Humane</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#242422;font:15px system-ui}
+main{width:min(1060px,94%);margin:24px auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.05em;margin:0}small,p{color:#5d5c56}p{line-height:1.45;margin:8px 0}
+button,select{font:inherit;background:white;color:inherit;border:1px solid #cccac3;border-radius:8px;cursor:pointer;padding:9px 13px}
+button:hover,select:hover{border-color:#151513}#save{background:#242422;color:white}
+section{display:grid;grid-template-columns:1.35fr 1fr;gap:4%;margin:22px 0 16px}
+article{background:#e8e7e2;display:grid;place-items:center;padding:16px;min-width:0}
+#preview{max-width:100%;max-height:62vh;width:auto;height:auto}
+aside{display:flex;flex-direction:column;justify-content:center;gap:12px}
+#disk{display:block;width:min(30vh,82%,300px);margin:auto;touch-action:none;cursor:grab}
+input{accent-color:#222}input[type=color]{padding:0;width:30px;height:30px;border:0;background:none;cursor:pointer}
+#roles label{display:flex;align-items:center;gap:6px;cursor:pointer}
+#roles{display:grid;max-height:210px;overflow:auto;padding:3px;gap:8px}#roles>div{display:grid;grid-template-columns:62px 83px minmax(50px,1fr) 68px;align-items:center;gap:8px}
+input[type=range]{width:100%;min-width:0}input[type=text]{font:14px monospace;border:1px solid #cccac3;background:white;border-radius:5px;width:100%;padding:7px}
+nav{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}nav button{background:transparent;padding:6px;border-color:transparent;font-size:14px}
+nav canvas{display:block;width:100%;height:clamp(90px,15vh,170px);object-fit:contain;margin-bottom:6px}
+nav [aria-pressed=true]{border-color:#242422;background:white}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:18px}#preview{max-height:44vh}nav{grid-template-columns:repeat(3,1fr)}main{margin:14px auto}aside{gap:8px}#disk{width:205px}}
+#swatches{flex:1;display:flex;flex-wrap:wrap;gap:6px;max-height:110px;overflow:auto}
+#swatches button{width:36px;height:36px;border-radius:50%;margin:5px 2px}
+#swatches button:hover{outline:2px solid #222}
+aside{min-width:0}#roles>div:has(:checked){background:#e5e3db;border-radius:4px}#roles>div{padding:3px}#roles label{font-size:14px}#detail{font-size:13px}.history{padding:10px 0;border-bottom:1px solid #d5d4ce}
+#keep,#commit{background:#242422;color:white}
+#save{background:white;color:inherit}
+dialog{border:none;border-radius:14px;color:inherit;background:#f6f5f1;padding:22px;max-width:96vw}
+dialog::backdrop{background:#14131199}
+dialog h2{margin:0 0 8px;letter-spacing:-.04em}
+#nameDialog{width:410px}
+#studyName,#filter{border:1px solid #cccac3;border-radius:7px;padding:9px;font:inherit;max-width:100%}
+#studyName{width:100%;margin-top:5px}
+#filter{width:160px}
+#library{width:min(1300px,96vw)}
+#tiles,#comparison{display:flex;gap:12px;overflow-x:auto;padding:5px}
+#tiles{margin:4px 0 10px}
+#tiles button{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:4px 10px 4px 4px}
+#tiles img{width:32px;height:40px;object-fit:contain}
+#tiles [aria-pressed=true]{border-color:#222;box-shadow:0 0 0 1px #222}
+#comparison>div{flex:1;min-width:190px;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:6px}
+#comparison img{width:100%;height:min(53vh,50vw);object-fit:contain;background:#ebeae6}
+#comparison button{align-self:start;margin-top:auto}
+.strip{display:flex;height:10px;margin:4px 0}
+.strip span{flex:1}
+@media(max-width:600px){#comparison>div{min-width:42%}#library{padding:10px}#comparison button{padding:6px;font-size:13px}}
+#nearest,#acceptMatch{background:#242422;color:white}
+#nearest:disabled{opacity:.45;cursor:default}
+#matchDialog{width:min(980px,96vw)}
+#matchGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#matchGrid>div{display:grid;grid-template-rows:42px auto;align-items:center;gap:8px}
+#matchGrid canvas{width:100%;height:min(53vh,54vw);object-fit:contain;background:#ebeae6}
+#matchTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#basis{width:fit-content;max-width:100%}
+#pairs{max-height:20vh;overflow:auto;margin-top:12px}
+#pairs>div{display:grid;grid-template-columns:3ch 22px 9ch 22px 9ch 1fr;gap:8px;align-items:center;font:14px monospace;padding:4px 0}
+#pairs i{height:22px;border-radius:4px;border:1px solid #0002}
+#pairs span:last-child{font:14px system-ui;overflow-wrap:anywhere}
+@media(max-width:600px){#matchDialog{padding:10px}#pairs>div{font-size:12px;gap:4px}#basis{font-size:13px;padding:6px}#pairs span:last-child{font-size:12px}}
+#allBooks{background:#242422;color:white}
+#allBooks:disabled{opacity:.45;cursor:default}
+#allDialog{width:min(1550px,97vw);max-width:97vw}
+#allGrid{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+#allGrid>div{flex:1 0 22%;min-width:220px;scroll-snap-align:end;background:#f6f5f1}
+#allGrid>div:first-child{position:sticky;left:0;z-index:1;box-shadow:0 0 0 7px #f6f5f1}
+#allGrid strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px}
+#allGrid canvas{display:block;width:100%;height:min(48vh,29vw);object-fit:contain;background:#ebeae6}
+#allGrid .values{font:13px/1.6 monospace;overflow:auto;max-height:14vh;overflow-wrap:anywhere;margin:8px 0}
+#allGrid .values div{white-space:pre-wrap}
+#allGrid small{display:block;margin-top:6px;color:#963707}
+@media(max-width:760px){#allDialog{padding:10px}#allGrid{gap:10px}#allGrid>div{min-width:46%}#allGrid canvas{height:54vw}#allGrid .values{font-size:11px}#allGrid button{font-size:13px;padding:8px}}
+</style>
+<main>
+<header><h1>Colour studies</h1><div class="row"><button id="change">Change artwork</button><input id="art" type="file" accept="image/*" hidden><button id="reset">Reset unlocked</button><button id="save">Save PNG</button></div></header><div class="row history"><div><strong id="branch"></strong> <small id="notice" role="status"></small></div>
+<div class="row"><button id="back" hidden>Previous edit</button><button id="browse">Compare (0)</button><button id="keep" disabled>Save variation</button></div></div>
+<dialog id="nameDialog" aria-labelledby="nameTitle">
+<form id="nameForm"><h2 id="nameTitle">Save variation</h2>
+<label>Name <input id="studyName" maxlength="64" required></label>
+<p>Stored in this browser with the original artwork, colours, locks and source swatches.</p>
+<div class="row"><button type="button" id="cancel">Cancel</button><button id="commit">Save copy</button></div>
+<p id="saveError" role="alert"></p></form></dialog>
+<dialog id="allDialog" aria-labelledby="allTitle">
+<div class="row"><h2 id="allTitle">Compare libraries</h2>
+<div class="row"><label>Match from <select id="allBasis"><option value="original">Original</option><option value="current">Current edit</option></select></label>
+<button id="closeAll">Close</button></div></div>
+<p id="allHint"></p>
+<div id="allGrid" tabindex="0" aria-label="Original and library previews"></div>
+</dialog>
+<dialog id="matchDialog" aria-labelledby="matchHeading">
+<div class="row"><h2 id="matchHeading">Nearest colours</h2>
+<div class="row"><button id="cancelMatch">Cancel</button><button id="acceptMatch">Apply matches</button></div></div>
+<p id="matchHint"></p>
+<div id="matchGrid">
+<div><select id="basis" aria-label="Match colours from"><option value="original">Original artwork</option><option value="current">Current edit</option></select>
+<canvas id="beforeMatch" aria-label="Before matching"></canvas></div>
+<div><strong id="matchTitle"></strong><canvas id="afterMatch" aria-label="Matched preview"></canvas></div>
+</div>
+<div id="pairs"></div>
+</dialog>
+<dialog id="library" aria-labelledby="compareTitle">
+<div class="row"><h2 id="compareTitle">Compare variations</h2><button id="closeGallery">Close</button></div>
+<p id="galleryNote"></p><div id="tiles"></div><div id="comparison"></div></dialog>
+
+<div class="row" style="margin-top:14px"><div class="row">
+<select id="book" aria-label="Palette library"><option value="">Palette library</option><option>Okabe–Ito</option><option>CSS</option><option>Web Safe</option></select><button id="allBooks" disabled>Match all libraries</button><button id="load">Palette from file…</button><input id="file" type="file" hidden>
+<button id="capture">Capture page</button><button id="clear">Clear source</button></div>
+<div class="row"><small id="sourceName">Paste or drop an image, tokens or CSS.</small>
+<select id="role" aria-label="Apply swatch to"><option value="0">Paper</option><option value="1" selected>Ink</option><option value="2">Accent</option></select></div></div>
+<div class="row"><input hidden type="search" id="filter" placeholder="Name or hex" aria-label="Search swatches"><div id="swatches"></div><button hidden id="nearest">Match nearest</button><button hidden id="apply">Map by lightness</button></div>
+<small id="matches"></small>
+<section>
+<article><canvas id="preview" aria-label="Current artwork"></canvas></article>
+<aside>
+<div class="row"><select id="mode" aria-label="Colour relationship"></select><label><input id="linked" type="checkbox" checked> Rotate together</label></div>
+<canvas id="disk" width="640" height="640" aria-label="Hue and saturation wheel"></canvas>
+<p>Drag a dot around for hue or inward for softer colour. Unlink to move one colour. Locked colours stay fixed.</p>
+<div class="row"><strong id="count"></strong><button id="unlock">Unlock all</button><select id="detail" aria-label="Redetect artwork colours" title="Redetect colours and start fresh"><option value="auto">Auto</option><option value="fine">Finer</option><option value="broad">Broader</option></select></div>
+<div id="roles"></div>
+<div class="row"><button id="swap">Swap unlocked</button><button id="copy">Copy colours</button></div>
+</aside>
+</section>
+<nav aria-label="Starting palettes"></nav>
+<p id="status" role="status">Loading artwork…</p>
+</main>
+<script>
+const $=s=>document.querySelector(s), initial=__PALETTE__, locked=new Set();
+let source=[],fields=[],artwork;
+const rgb=s=>s.slice(1).match(/../g).map(x=>parseInt(x,16));
+const wrap=x=>(x%360+360)%360, clamp=x=>Math.max(0,Math.min(1,x));
+function hsl(hex){
+ const [r,g,b]=rgb(hex).map(v=>v/255), max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,l=(max+min)/2;
+ const h=!d?0:max===r?(g-b)/d:max===g?2+(b-r)/d:4+(r-g)/d;
+ return [wrap(60*h),d?d/(1-Math.abs(2*l-1)):0,l];
+}
+function hex([h,s,l]){
+ return '#'+[0,8,4].map(n=>{
+  const k=(n+h/30)%12, v=l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1));
+  return Math.round(255*clamp(v)).toString(16).padStart(2,'0');
+ }).join('');
+}
+const presets={
+ Original:source.map(hsl),
+ Opposites:[[226,.81,.9],[226,.77,.27],[46,.99,.6]],
+ Cold:[[184,.68,.85],[240,.74,.24],[160,.95,.58]],
+ Warm:[[44,.94,.82],[355,.8,.27],[23,1,.6]],
+ Triangle:[[315,.73,.88],[195,.9,.19],[75,.95,.61]],
+ Neighbours:[[43,.88,.86],[343,.85,.25],[13,.99,.58]],
+ 'One hue':[[271,.5,.92],[271,.69,.22],[271,.95,.72]]
+};
+let colours=presets.Original.map(c=>c.slice()), raster, drag=null;
+const disk=$('#disk'), ctx=disk.getContext('2d'), mode=$('#mode'), tau=Math.PI*2;
+const wheel=ctx.createImageData(640,640);
+for(let y=0;y<640;y++)for(let x=0;x<640;x++){
+ const r=Math.hypot(x-320,y-320)/280;
+ if(r<=1){
+  const angle=wrap(Math.atan2(y-320,x-320)*360/tau+90);
+  wheel.data.set([...rgb(hex([angle,r,.5])),255],4*(640*y+x));
+ }
+}
+const point=([h,s])=>[320+280*s*Math.sin(h*tau/360),320-280*s*Math.cos(h*tau/360)];
+function draw(){
+ ctx.putImageData(wheel,0,0);
+ ctx.beginPath();if(colours.length<=12)colours.forEach(c=>ctx.lineTo(...point(c)));ctx.closePath();
+ ctx.lineWidth=7;ctx.strokeStyle='white';ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle='#222';ctx.stroke();
+ colours.forEach((c,i)=>{
+  const [x,y]=point(c);
+  ctx.beginPath();ctx.arc(x,y,28,0,tau);ctx.fillStyle=hex(c);ctx.fill();
+  ctx.lineWidth=10;ctx.strokeStyle='white';ctx.stroke();ctx.lineWidth=4;ctx.strokeStyle=locked.has(i)?'#fff':'#191919';ctx.stroke();
+  ctx.font='bold 30px system-ui';ctx.textAlign='center';ctx.fillStyle=c[2]>.54?'black':'white';ctx.fillText(locked.has(i)?'×':i+1,x,y+10);
+ });
+}
+// Count solid interiors separately so thin outlines survive while grain and
+// antialiasing do not normally become hundreds of editable entries.
+function detect(data,width,detail='auto'){
+ const bins=new Map(),flat=new Map(),tiny=new Map();
+ let visible=0;
+ for(let p=0;p<data.length;p+=4){
+  if(!data[p+3])continue;
+  visible++;
+  const r=data[p],g=data[p+1],b=data[p+2],key=r*65536+g*256+b;
+  if(data.length<=4096)tiny.set(key,(tiny.get(key)||0)+1);
+  const id=(r>>4)*256+(g>>4)*16+(b>>4);
+  if(!bins.has(id))bins.set(id,[0,0,0,0]);
+  const bin=bins.get(id);bin[0]+=r;bin[1]+=g;bin[2]+=b;bin[3]++;
+  if(p%(width*4)>=8 && p>=width*8 &&
+     same(p,p-4)&&same(p,p-8)&&same(p,p-width*4)&&same(p,p-width*4-4)&&
+     same(p,p-width*4-8)&&same(p,p-width*8)&&same(p,p-width*8-4)&&same(p,p-width*8-8))
+   flat.set(key,(flat.get(key)||0)+1);
+ }
+ function same(p,q){return data[q+3]&&data[p]===data[q]&&data[p+1]===data[q+1]&&data[p+2]===data[q+2]}
+ if(!visible)return [];
+ const toHex=k=>'#'+k.toString(16).padStart(6,'0');
+ if(tiny.size&&tiny.size<=Math.max(32,visible/10))
+  return [...tiny].sort((a,b)=>b[1]-a[1]).map(([key])=>toHex(key));
+ const solid=[...flat].filter(([,n])=>n>=Math.max(1,visible*.00001)).sort((a,b)=>b[1]-a[1]);
+ const palette=solid.map(([k])=>rgb(toHex(k)));
+ const gap=detail==='fine'?17:detail==='broad'?65:36;
+ const threshold=visible*(detail==='fine'?.0002:detail==='broad'?.015:.002);
+ for(const bin of [...bins.values()].sort((a,b)=>b[3]-a[3])){
+  if(bin[3]<threshold&&palette.length)continue;
+  const c=bin.slice(0,3).map(n=>Math.round(n/bin[3]));
+  if(palette.every(v=>(v[0]-c[0])**2+(v[1]-c[1])**2+(v[2]-c[2])**2>gap**2))palette.push(c);
+ }
+ return palette.map(([r,g,b])=>toHex(r*65536+g*256+b));
+}
+// Cache the nearest two pigments once per RGB value. Flat pixels map to
+// one role, mixed edges receive a fraction of each role's colour change.
+function prepare(canvas,img){
+ canvas.width=img.width;
+ canvas.height=img.height;
+ const g=canvas.getContext('2d');g.drawImage(img,0,0);
+ const original=g.getImageData(0,0,canvas.width,canvas.height),data=original.data;
+ const out=g.createImageData(canvas.width,canvas.height),base=source.map(rgb);
+ const first=new Uint32Array(data.length/4),second=new Uint32Array(first.length),mix=new Float32Array(first.length);
+ const exact=new Map(source.map((v,i)=>[parseInt(v.slice(1),16),i])),cache=new Map();
+ for(let n=0;n<first.length;n++){
+  const p=n*4,r=data[p],green=data[p+1],b=data[p+2],key=(r<<16)+(green<<8)+b;
+  out.data[p+3]=data[p+3];
+  if(exact.has(key)){first[n]=second[n]=exact.get(key);continue}
+  const prior=cache.get(key);
+  if(prior!==undefined){first[n]=first[prior];second[n]=second[prior];mix[n]=mix[prior];continue}
+  let a=0,c=0,best=Infinity,next=Infinity;
+  for(let i=0;i<base.length;i++){
+   const v=base[i],dist=(r-v[0])**2+(green-v[1])**2+(b-v[2])**2;
+   if(dist<best){next=best;c=a;best=dist;a=i}
+   else if(dist<next){next=dist;c=i}
+  }
+  first[n]=a;second[n]=c;
+  if(best>100&&a!==c){
+   const u=base[a],v=base[c],x=v[0]-u[0],y=v[1]-u[1],z=v[2]-u[2];
+   mix[n]=clamp(((r-u[0])*x+(green-u[1])*y+(b-u[2])*z)/(x*x+y*y+z*z));
+  }
+  if(cache.size<100000)cache.set(key,n);
+ }
+ return palette=>{
+  const delta=palette.map((h,i)=>rgb(hex(h)).map((v,k)=>v-base[i][k]));
+  for(let n=0;n<first.length;n++){
+   const a=delta[first[n]],b=delta[second[n]],t=mix[n];
+   for(let k=0;k<3;k++)out.data[n*4+k]=data[n*4+k]+a[k]*(1-t)+b[k]*t;
+  }
+  g.putImageData(out,0,0);
+ };
+}
+function effective(palette){
+ return source.map((_,i)=>locked.has(i)?colours[i]:palette[i]);
+}
+function refresh(){
+ for(const [key,canvas] of samples){
+  raster(effective(presets[key]));
+  canvas.getContext('2d').drawImage($('#preview'),0,0,canvas.width,canvas.height);
+ }
+ raster(colours);
+}
+function makePresets(seed){
+ const original=source.map(hsl);
+ for(const [key,anchors] of Object.entries(defaults)){
+  if(key==='Original'){presets[key]=original;continue}
+  const offset=seed===undefined?0:['Warm','Cold'].includes(key)?Math.sin(seed*tau/360)*18:seed-anchors[1][0];
+  presets[key]=original.map((c,i)=>{
+   const arm=source.length===1?1:source.length===2?i+1:i%3;
+   const [h,s,l]=anchors[arm];
+   if(source.length===3)return [wrap(h+offset),s,l];
+   // Keep the tonal hierarchy of larger palettes, including multiple
+   // shades on each arm of a triad.
+   return [wrap(h+offset),s*(.65+.35*c[1]),.78*c[2]+.22*l];
+  });
+ }
+}
+function controls(){
+ $('#roles').replaceChildren();$('#role').replaceChildren();
+ fields=source.map((value,i)=>{
+  const name='Colour '+(i+1),row=document.createElement('div');
+  $('#role').add(new Option(name,i));
+  row.innerHTML='<label><input type="color">'+(i+1)+'</label><input type="text" maxlength="7" aria-label="'+name+' hex"><input type="range" min="0" max="100" aria-label="'+name+' lightness"><label><input type="checkbox" aria-label="Lock '+name+'">Lock</label>';
+  $('#roles').append(row);
+  const [picker,code,light,lock]=row.querySelectorAll('input');
+  row.title='Original '+value;
+  picker.oninput=()=>{colours[i]=hsl(picker.value);update()};
+  code.onchange=()=>{
+   if(/^#[0-9a-f]{6}$/i.test(code.value)){colours[i]=hsl(code.value);update()}
+   else{code.value=hex(colours[i]);$('#status').textContent='Use a six-digit hex colour such as #2520ba.'}
+  };
+  light.oninput=()=>{colours[i][2]=light.value/100;update()};
+  lock.onchange=()=>{
+   if(lock.checked)locked.add(i);else locked.delete(i);
+   drag=null;update();refresh();
+  };
+  return [picker,code,light,lock];
+ });
+}
+function install(img,explicit=[]){
+ const canvas=document.createElement('canvas');
+ canvas.width=img.width;canvas.height=img.height;
+ const g=canvas.getContext('2d');g.drawImage(img,0,0);
+ const detected=explicit.length?explicit:detect(g.getImageData(0,0,img.width,img.height).data,img.width,$('#detail').value);
+ if(!detected.length){$('#status').textContent='The artwork is fully transparent.';return}
+ if(artwork!==img){assetId=null;parentStudy=null;previous=null;branchLabel();message('')}
+ $('#keep').disabled=false;
+ artwork=img;source=detected;locked.clear();drag=null;
+ colours=source.map(hsl);controls();makePresets();
+ raster=prepare($('#preview'),img);
+ for(const canvas of samples.values()){
+  const ratio=Math.min(1,240/Math.max(img.width,img.height));
+  canvas.width=Math.max(1,Math.round(img.width*ratio));canvas.height=Math.max(1,Math.round(img.height*ratio));
+ }
+ refresh();update('Original');
+}
+function matchedNames(palette,list){
+ const byHex=new Map(list.map(([value,name])=>[value.toLowerCase(),name]));
+ return [...new Set(palette.map(c=>byHex.get(hex(c))).filter(Boolean))];
+}
+function describeMatches(){
+ const matches=matchedNames(colours,currentSource);
+ $('#matches').textContent=matches.length?'Exact RGB in '+sourceTitle+' · '+matches.join(', '):'';
+}
+function update(name='Custom'){
+ describeMatches();
+ mode.value=name;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===name)));
+ $('#count').textContent=source.length+(source.length===1?' colour · ':' colours · ')+locked.size+' locked';
+ $('#unlock').disabled=!locked.size;$('#detail').disabled=locked.size>0;
+ $('#swap').disabled=source.length-locked.size<2;
+ fields.forEach(([picker,code,light,lock],i)=>{
+  picker.disabled=code.disabled=light.disabled=lock.checked=locked.has(i);
+  $('#role').options[i].disabled=locked.has(i);
+  picker.value=code.value=hex(colours[i]);light.value=Math.round(colours[i][2]*100);
+ });
+ if(locked.has(Number($('#role').value)))$('#role').selectedIndex=source.findIndex((_,i)=>!locked.has(i));
+ if($('#role').selectedIndex<0)$('#role').selectedIndex=source.findIndex((_,i)=>!locked.has(i));
+ $('#role').disabled=$('#allBooks').disabled=$('#nearest').disabled=$('#apply').disabled=locked.size===source.length;
+ draw();if(raster)raster(colours);
+ $('#status').textContent='Local preview · '+$('#preview').width+' × '+$('#preview').height+' px · Contrast unmeasured';
+}
+function choose(name){
+ if(name==='Custom')return;
+ colours=effective(presets[name]).map(c=>c.slice());$('#linked').checked=true;update(name);
+}
+mode.onchange=()=>choose(mode.value);
+$('#reset').onclick=()=>choose('Original');
+$('#swap').onclick=()=>{
+ const free=colours.filter((_,i)=>!locked.has(i)).reverse();
+ colours=colours.map((c,i)=>locked.has(i)?c:free.shift());update();
+};
+$('#unlock').onclick=()=>{locked.clear();update();refresh()};
+$('#copy').onclick=async()=>{
+ const text=colours.map((c,i)=>'Colour '+(i+1)+' '+hex(c)).join(' · ');
+ try{await navigator.clipboard.writeText(text);$('#status').textContent='Copied '+text}
+ catch{$('#status').textContent=text}
+};
+$('#save').onclick=()=>{
+ if(!raster)return;
+ const a=document.createElement('a');a.download='study-'+colours.slice(0,8).map(hex).join('-').replaceAll('#','')+'.png';
+ a.href=$('#preview').toDataURL();a.click();
+};
+function coords(e){
+ const box=disk.getBoundingClientRect();
+ return [(e.clientX-box.left)*640/box.width,(e.clientY-box.top)*640/box.height];
+}
+disk.onpointerdown=e=>{
+ const [x,y]=coords(e);
+ const distances=colours.map((c,i)=>{if(locked.has(i))return Infinity;const [u,v]=point(c);return Math.hypot(u-x,v-y)});
+ const min=Math.min(...distances);if(min>56)return;
+ drag=distances.lastIndexOf(min);disk.setPointerCapture(e.pointerId);
+};
+disk.onpointermove=e=>{
+ if(drag===null)return;
+ const [x,y]=coords(e),h=wrap(Math.atan2(y-320,x-320)*360/tau+90),delta=h-colours[drag][0];
+ colours.forEach((c,i)=>{if(!locked.has(i)&&(i===drag||$('#linked').checked))c[0]=wrap(c[0]+delta)});
+ colours[drag][1]=clamp(Math.hypot(x-320,y-320)/280);update();
+};
+disk.onlostpointercapture=disk.onpointercancel=disk.onpointerup=()=>{drag=null};
+const defaults=structuredClone(presets), samples=new Map();
+function readTokens(text){
+ const found=new Map(), sample=document.createElement('canvas').getContext('2d');
+ function add(name,value){
+  if(!CSS.supports('color',value)||/var\(|currentcolor/i.test(value))return;
+  sample.clearRect(0,0,1,1);sample.fillStyle=value;sample.fillRect(0,0,1,1);
+  const bytes=sample.getImageData(0,0,1,1).data;
+  if(bytes[3]===255)found.set('#'+Array.from(bytes.slice(0,3),v=>v.toString(16).padStart(2,'0')).join(''),name);
+ }
+ function visit(v,path){
+  if(typeof v==='string'){
+   if(/^(#|(?:rgb|hsl|oklch|oklab|color|lab|lch)a?\()/i.test(v))add(path,v);
+   return;
+  }
+  if(!v||typeof v!=='object')return;
+  if(v.colorSpace&&Array.isArray(v.components)&&v.components.length===3&&
+     v.components.every(Number.isFinite)&&(v.alpha??1)===1){
+   const parts=v.components.join(' ');
+   if(['srgb','display-p3','srgb-linear'].includes(v.colorSpace))add(path,'color('+v.colorSpace+' '+parts+')');
+   else if(['oklab','oklch','lab','lch'].includes(v.colorSpace))add(path,v.colorSpace+'('+parts+')');
+  }
+  for(const [key,val] of Object.entries(v))if(key!=='$extensions'&&key!=='$description')
+   visit(val,['$value','value','hex'].includes(key)?path:[path,key].filter(Boolean).join('.'));
+ }
+ try{visit(JSON.parse(text),'')}
+ catch{
+  for(const line of text.split('\n')){
+   for(const hit of line.matchAll(/#[a-f0-9]{3,8}\b|(?:rgb|hsl|oklch|oklab|color|lab|lch)a?\([^()]*\)/gi))
+    add(line.split(':')[0].trim().slice(0,50),hit[0]);
+  }
+ }
+ return [...found];
+}
+function extract(img){
+ const scale=Math.min(1,360/Math.max(img.width,img.height)), c=document.createElement('canvas');
+ c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
+ const g=c.getContext('2d');g.drawImage(img,0,0,c.width,c.height);
+ return detect(g.getImageData(0,0,c.width,c.height).data,c.width).map(value=>[value,'Sample']);
+}
+function variations(anchor){makePresets(hsl(anchor)[0]);refresh()}
+// Same sRGB conversion as design-tokens/scripts/dtokens/contrast.py,
+// retaining Cartesian coordinates for nearest-neighbour searches.
+function oklab(value){
+ const [r,g,b]=rgb(value).map(v=>{
+  const c=v/255;
+  return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+ });
+ const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b);
+ const m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b);
+ const s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ return [.2104542553*l+.793617785*m-.0040720468*s,
+         1.9779984951*l-2.428592205*m+.4505937099*s,
+         .0259040371*l+.7827717662*m-.808675766*s];
+}
+function nearestSwatches(input,library,pinned,edits){
+ const candidates=library.map(([value,name])=>({value,name,lab:oklab(value)}));
+ return input.map((value,i)=>{
+  if(pinned.has(i))return {value:hex(edits[i]),name:'Locked',colour:edits[i].slice()};
+  const [l,a,b]=oklab(value);
+  let best,minimum=Infinity;
+  for(const entry of candidates){
+   const [x,y,z]=entry.lab;
+   const distance=(x-l)**2+(y-a)**2+(z-b)**2;
+   if(distance<minimum){best=entry;minimum=distance}
+   if(distance===0)break;
+  }
+  return {value:best.value,name:best.name,colour:hsl(best.value)};
+ });
+}
+// Deduplicate by the actual samples, since a file can change without a rename.
+const extraBooks=new Map();
+function rememberBook(name,list){
+ if(!list?.length)return;
+ const key=JSON.stringify(list);
+ if(!extraBooks.has(key))extraBooks.set(key,{name,list});
+}
+function availableBooks(){
+ const libraries=new Map();
+ for(const option of $('#book').options){
+  if(!option.value)continue;
+  const list=book(option.value);
+  libraries.set(JSON.stringify(list),{name:option.value,list});
+ }
+ for(const [key,entry] of extraBooks)if(!libraries.has(key))libraries.set(key,entry);
+ return [...libraries.values()];
+}
+function copyPreview(canvas,from){
+ const scale=Math.min(1,1100/Math.max(from.width,from.height));
+ canvas.width=Math.max(1,Math.round(from.width*scale));
+ canvas.height=Math.max(1,Math.round(from.height*scale));
+ canvas.getContext('2d').drawImage(from,0,0,canvas.width,canvas.height);
+}
+function applyResult(candidate,list,name){
+ previous={item:snapshot(),image:artwork};
+ colours=candidate;showSource(list,name);update();branchLabel();
+ message('Matched to '+name+'. Save variation to keep this edit.');
+}
+function compareLibraries(){
+ const grid=$('#allGrid'),libraries=availableBooks();
+ const fromEdit=$('#allBasis').value==='current';
+ const input=fromEdit?colours.map(hex):source;
+ grid.replaceChildren();
+ $('#allHint').textContent=libraries.length+' libraries · '+locked.size+' locked · Nearest in OKLab';
+ function addCard(title,image,values){
+  const card=document.createElement('div'),heading=document.createElement('strong');
+  heading.textContent=title;heading.title=title;
+  const canvas=document.createElement('canvas');canvas.setAttribute('aria-label',title);
+  copyPreview(canvas,image);
+  const strip=document.createElement('div');strip.className='strip';
+  const lines=document.createElement('div');lines.className='values';
+  values.forEach(({value,name},i)=>{
+   const chip=document.createElement('span');chip.style.background=value;
+   const line=document.createElement('div');
+   line.textContent=(i+1)+'  '+value+'  '+name;
+   chip.title=line.textContent;strip.append(chip);lines.append(line);
+  });
+  card.append(heading,canvas,strip,lines);grid.append(card);
+  return card;
+ }
+ addCard('Original',artwork,source.map(value=>({value,name:''})));
+ if(fromEdit)addCard('Current edit',$('#preview'),input.map((value,i)=>({value,name:locked.has(i)?'Locked':''})));
+ try{
+  for(const {name,list} of libraries){
+   const matches=nearestSwatches(input,list,locked,colours);
+   const candidate=matches.map(m=>m.colour);
+   raster(candidate);
+   const card=addCard(name,$('#preview'),matches);
+   const apply=document.createElement('button');apply.textContent='Use this version';
+   apply.onclick=()=>{
+    applyResult(candidate,list,name);$('#allDialog').close();
+   };
+   card.append(apply);
+   const used=new Map();
+   if(matches.some(({value},i)=>{
+    const key=value.toLowerCase(),before=input[i].toLowerCase();
+    if(used.has(key))return used.get(key)!==before;
+    used.set(key,before);return false;
+   })){
+    const note=document.createElement('small');note.textContent='Some colours merged. Check detail.';
+    card.append(note);
+   }
+  }
+ }finally{raster(colours)}
+ grid.scrollLeft=0;
+}
+$('#allBooks').onclick=()=>{
+ $('#allBasis').value='original';compareLibraries();$('#allDialog').showModal();
+};
+$('#allBasis').onchange=compareLibraries;
+$('#closeAll').onclick=()=>$('#allDialog').close();
+
+function matchPreview(){
+ const original=$('#basis').value==='original';
+ const input=original?source:colours.map(hex);
+ const results=nearestSwatches(input,currentSource,locked,colours);
+ const candidate=results.map(r=>r.colour);
+ copyPreview($('#beforeMatch'),original?artwork:$('#preview'));
+ try{raster(candidate);copyPreview($('#afterMatch'),$('#preview'))}
+ finally{raster(colours)}
+ const rows=$('#pairs');rows.replaceChildren();
+ const used=new Map();
+ results.forEach(({value,name},i)=>{
+  const row=document.createElement('div');
+  const label=document.createElement('span');label.textContent=i+1;row.append(label);
+  for(const c of [input[i],value]){
+   const chip=document.createElement('i');chip.style.background=c;
+   row.append(chip,document.createTextNode(c));
+  }
+  const title=document.createElement('span');title.textContent=name;row.append(title);
+  rows.append(row);
+  const key=value.toLowerCase();
+  if(!used.has(key))used.set(key,new Set());
+  used.get(key).add(input[i].toLowerCase());
+ });
+ const merged=[...used.values()].filter(group=>group.size>1).length;
+ $('#matchHint').textContent=(results.length-locked.size)+' matched · '+locked.size+' locked · OKLab'+
+  (merged?' · Some colours share a result. Check for lost detail.':'');
+ $('#matchTitle').textContent=sourceTitle;
+ $('#acceptMatch').onclick=()=>{
+  applyResult(candidate,currentSource,sourceTitle);
+  $('#matchDialog').close();
+ };
+}
+$('#nearest').onclick=()=>{
+ if(!currentSource.length||!artwork||locked.size===source.length)return;
+ $('#basis').value='original';matchPreview();$('#matchDialog').showModal();
+};
+$('#basis').onchange=matchPreview;
+$('#cancelMatch').onclick=()=>$('#matchDialog').close();
+
+function showSource(list,name){
+ rememberBook(name,list);currentSource=list;sourceTitle=name;describeMatches();$('#filter').value='';$('#filter').hidden=!list.length;
+ $('#book').value=['CSS','Web Safe','Okabe–Ito'].includes(name)?name:'';
+
+ $('#nearest').hidden=$('#apply').hidden=!list.length;
+ $('#apply').onclick=()=>{
+  const sorted=list.map(([value])=>hsl(value)).sort((a,b)=>a[2]-b[2]);
+  const free=source.map((_,i)=>i).filter(i=>!locked.has(i)).sort((a,b)=>hsl(source[a])[2]-hsl(source[b])[2]);
+  free.forEach((i,j)=>{
+   const index=free.length===1?0:Math.round(j*(sorted.length-1)/(free.length-1));
+   colours[i]=sorted[index].slice();
+  });
+  variations(list[0][0]);update();
+ };
+ const swatches=$('#swatches');swatches.replaceChildren();
+ $('#sourceName').textContent=list.length?name+' · '+list.length+' swatches':name?'No supported colours found.':'Paste or drop an image, tokens or CSS.';
+ for(const [value,title] of list){
+  const button=document.createElement('button');
+  button.title=title+' '+value;button.setAttribute('aria-label',button.title);
+  button.style.background=value;
+  button.onfocus=button.onmouseenter=()=>$('#sourceName').textContent=name+' · '+button.title;
+
+  button.onclick=()=>{
+   if($('#role').disabled)return;
+   colours[Number($('#role').value)]=hsl(value);
+   variations(value);update();
+   $('#status').textContent=title+' '+value+' applied. New studies below use this seed.';
+  };
+  swatches.append(button);
+ }
+}
+async function loadFile(file){
+ if(!file)return;
+ try{
+  if(/\.ase$/i.test(file.name)){
+   const {list,skipped}=adobe(await file.arrayBuffer());
+   showSource(list,file.name+' · sRGB preview');
+   message(skipped?skipped+' unsupported swatches skipped, including any CMYK.':'Screen preview only. Verify print colours separately.');
+  }else if(/\.gpl$/i.test(file.name))showSource(gimp(await file.text()),file.name);
+  else if(file.type.startsWith('image/')){
+   const img=await createImageBitmap(file);
+   try{showSource(extract(img),file.name)}finally{img.close()}
+  }else if(file.size<4000000)showSource(readTokens(await file.text()),file.name);
+  else throw Error();
+ }catch{$('#sourceName').textContent='Could not read this source. Try a PNG screenshot.'}
+}
+$('#file').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''};
+$('#load').onclick=()=>$('#file').click();
+document.addEventListener('paste',e=>{
+ if($('dialog[open]'))return;
+ if(e.target.matches('input'))return;
+ const file=e.clipboardData.files[0];
+ if(file)loadFile(file);else showSource(readTokens(e.clipboardData.getData('text/plain')),'Clipboard');
+});
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>{e.preventDefault();if(!$('dialog[open]'))loadFile(e.dataTransfer.files[0])});
+$('#capture').onclick=async()=>{
+ let stream;
+ try{
+  stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+  const video=document.createElement('video');video.muted=true;video.srcObject=stream;
+  await video.play();
+  video.width=video.videoWidth;video.height=video.videoHeight;
+  showSource(extract(video),'Page capture');
+ }catch{$('#sourceName').textContent='Capture unavailable or cancelled. Paste a screenshot instead.'}
+ finally{stream?.getTracks().forEach(t=>t.stop())}
+};
+$('#clear').onclick=()=>{
+ showSource([],'');makePresets();refresh();
+ $('#apply').hidden=true;$('#swatches').replaceChildren();$('#sourceName').textContent='Paste or drop an image, tokens or CSS.';
+};
+
+for(const name of Object.keys(presets)){
+ mode.add(new Option(name,name));
+ const b=document.createElement('button'),c=document.createElement('canvas');
+ samples.set(name,c);b.append(c,name);b.onclick=()=>choose(name);$('nav').append(b);
+}
+mode.add(new Option('Custom','Custom'));mode.lastChild.disabled=true;
+$('#change').onclick=()=>$('#art').click();
+$('#art').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{install(await createImageBitmap(file))}
+ catch{$('#status').textContent='Could not open this artwork. Try a PNG.'}
+ e.target.value='';
+};
+$('#detail').onchange=()=>{if(artwork&&!locked.size)install(artwork)};
+// Named screen palettes. Library labels identify a reference, never a proof.
+function book(key){
+ if(key==='CSS'){
+  const ctx=document.createElement('canvas').getContext('2d');
+  return 'aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen'.split(' ').map(name=>{ctx.fillStyle=name;return [ctx.fillStyle,name]});
+ }
+ if(key==='Web Safe'){
+  const entries=[];
+  for(const r of '0369cf')for(const g of '0369cf')for(const b of '0369cf'){
+   const value='#'+r+r+g+g+b+b;entries.push([value,'Web Safe '+value]);
+  }
+  return entries;
+ }
+ return ['e69f00','56b4e9','009e73','f0e442','0072b2','d55e00','cc79a7','000000']
+  .map((v,i)=>['#'+v,['Orange','Sky blue','Bluish green','Yellow','Blue','Vermilion','Reddish purple','Black'][i]]);
+}
+$('#book').onchange=e=>{
+ if(e.target.value)showSource(book(e.target.value),e.target.value);
+ else $('#clear').click();
+};
+$('#filter').oninput=e=>{
+ const query=e.target.value.toLowerCase().trim();
+ for(const button of $('#swatches').children)button.hidden=!button.title.toLowerCase().includes(query);
+};
+function gimp(text){
+ const result=[];
+ for(const line of text.split(/\r?\n/)){
+  const match=line.match(/^\s*(\d+)\s+(\d+)\s+(\d+)(?:\s+(.*))?$/);
+  if(!match)continue;
+  const bytes=match.slice(1,4).map(Number);
+  if(bytes.every(v=>v<=255))result.push(['#'+bytes.map(v=>v.toString(16).padStart(2,'0')).join(''),match[4]||'RGB']);
+ }
+ return result;
+}
+function adobe(buffer){
+ const v=new DataView(buffer),tag=i=>String.fromCharCode(...new Uint8Array(buffer,i,4));
+ if(tag(0)!=='ASEF'||v.getUint16(4)!==1)throw Error('Invalid ASE');
+ let p=12,skipped=0;
+ const list=[];
+ for(let n=v.getUint32(8);n>0;n--){
+  const type=v.getUint16(p),end=p+6+v.getUint32(p+2);p+=6;
+  if(end>buffer.byteLength)throw Error('Truncated block');
+  if(type===1){
+   const bytes=v.getUint16(p)*2;p+=2;
+   if(bytes<2||p+bytes+6>end)throw Error('Bad swatch');
+   const name=new TextDecoder('utf-16be').decode(buffer.slice(p,p+bytes-2));p+=bytes;
+   const model=tag(p).trim().toUpperCase();p+=4;
+   if(['LAB','RGB','GRAY'].includes(model)){
+    function channel(){
+     if(p+6>end)throw Error('Missing channel');
+     const c=v.getFloat32(p);p+=4;if(!Number.isFinite(c))throw Error('Bad channel');return c;
+    }
+    const a=channel(),b=model==='GRAY'?a:channel(),c=model==='GRAY'?a:channel();
+    const css=model==='LAB'?'lab('+(a*100)+'% '+b+' '+c+')':'rgb('+a*255+' '+b*255+' '+c*255+')';
+    const value=readTokens(css)[0];
+    if(value)list.push([value[0],name||model]);else skipped++;
+   }else skipped++;
+  }
+  p=end;
+ }
+ return {list,skipped};
+}
+// One local collection per explorer path. Store the original pixels once,
+// independently of the thumbnails, to avoid compounding raster edits.
+const library=$('#library'), selected=new Set();
+let parentStudy=null, assetId=null, currentSource=[], sourceTitle='', entries=[], previous=null;
+const database=new Promise((resolve,reject)=>{
+ const request=indexedDB.open('humane-colours:'+location.pathname,1);
+ request.onupgradeneeded=()=>{
+  request.result.createObjectStore('art');
+  request.result.createObjectStore('studies',{keyPath:'id'});
+ };
+ request.onsuccess=()=>resolve(request.result);
+ request.onerror=()=>reject(request.error);
+});
+async function readStore(store,key){
+ const db=await database;
+ return new Promise((resolve,reject)=>{
+  const table=db.transaction(store).objectStore(store);
+  const request=key===undefined?table.getAll():table.get(key);
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+}
+function snapshot(){
+ return structuredClone({source,colours,locks:[...locked],linked:$('#linked').checked,
+  detail:$('#detail').value,presets,mode:mode.value,role:$('#role').value,
+  swatches:currentSource,title:sourceTitle,assetId,parent:parentStudy});
+}
+function previewImage(){
+ const c=document.createElement('canvas'),p=$('#preview'),ratio=Math.min(1,900/Math.max(p.width,p.height));
+ c.width=Math.max(1,Math.round(p.width*ratio));c.height=Math.max(1,Math.round(p.height*ratio));
+ c.getContext('2d').drawImage(p,0,0,c.width,c.height);return c.toDataURL();
+}
+function message(text){$('#notice').textContent=text}
+function branchLabel(){
+ $('#branch').textContent=parentStudy?'Editing a copy of '+parentStudy.name:'';
+ $('#back').hidden=!previous;
+}
+async function saveStudy(){
+ const item=snapshot();
+ item.id=crypto.randomUUID();item.created=Date.now();
+ item.name=$('#studyName').value.trim()||'Variation '+(entries.length+1);
+ item.preview=previewImage();
+ const original=artwork;
+ $('#commit').disabled=true;
+ try{
+  let blob;
+  if(!item.assetId){
+   const c=document.createElement('canvas');c.width=original.width;c.height=original.height;
+   c.getContext('2d').drawImage(original,0,0);
+   blob=await new Promise(resolve=>c.toBlob(resolve));
+   if(!blob)throw Error('PNG unavailable');
+   item.assetId=crypto.randomUUID();
+  }
+  const db=await database;
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(['art','studies'],'readwrite');
+   tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+   if(blob)tx.objectStore('art').add(blob,item.assetId);
+   tx.objectStore('studies').add(item);
+  });
+  assetId=item.assetId;parentStudy={id:item.id,name:item.name};
+  entries.unshift(item);selected.add(item.id);
+  if(selected.size>3)selected.delete(selected.values().next().value);
+  $('#nameDialog').close();branchLabel();counter();
+  message('Saved “'+item.name+'” in this browser.');
+ }catch{$('#saveError').textContent='Could not save locally. Check browser storage or save a PNG.'}
+ finally{$('#commit').disabled=false}
+}
+function restore(item,image){
+ const before=previous;install(image,item.source);previous=before;
+ assetId=item.assetId;parentStudy=item.id?{id:item.id,name:item.name}:item.parent;
+ colours=structuredClone(item.colours);Object.assign(presets,structuredClone(item.presets));
+ item.locks.forEach(i=>locked.add(i));
+ $('#detail').value=item.detail;$('#linked').checked=item.linked;$('#role').value=item.role;
+ showSource(item.swatches,item.title);refresh();update(item.mode);branchLabel();
+}
+async function editStudy(item){
+ try{
+  const bitmap=await createImageBitmap(await readStore('art',item.assetId));
+  previous={item:snapshot(),image:artwork};
+  restore(item,bitmap);library.close();message('Save variation creates a new copy.');
+ }catch{$('#galleryNote').textContent='Could not reopen this artwork.'}
+}
+$('#back').onclick=()=>{
+ const hold=previous;previous=null;restore(hold.item,hold.image);message('Previous edit restored.');
+};
+function counter(){$('#browse').textContent='Compare ('+entries.length+')'}
+function gallery(){
+ const list=$('#tiles'),view=$('#comparison');list.replaceChildren();view.replaceChildren();
+ const draft={id:'current',name:'Current edit',preview:previewImage(),...snapshot()};
+ const records=[draft,...entries];
+ function compare(){
+  view.replaceChildren();
+  for(const item of records.filter(v=>selected.has(v.id))){
+   const card=document.createElement('div'),image=new Image(),label=document.createElement('strong');
+   image.src=item.preview;image.alt=item.name;label.textContent=item.name;
+   const note=document.createElement('small');
+   const matches=matchedNames(item.colours,item.swatches);
+   note.textContent=[item.parent?'From '+item.parent.name:'',
+    matches.length?'RGB match in '+item.title+' · '+matches.join(', '):'',
+    item.locks.length+' locked'].filter(Boolean).join(' · ');
+   const strip=document.createElement('div');strip.className='strip';
+   for(const c of item.colours){
+    const sw=document.createElement('span');sw.style.background=hex(c);sw.title=hex(c)+' '+matchedNames([c],item.swatches).join(', ');strip.append(sw);
+   }
+   const edit=document.createElement('button');edit.textContent=item===draft?'Keep editing':'Edit a copy';
+   edit.onclick=()=>item===draft?library.close():editStudy(item);
+   card.append(image,strip,label,note,edit);view.append(card);
+  }
+  for(const b of list.children)b.setAttribute('aria-pressed',selected.has(b.dataset.id));
+ }
+ for(const item of records){
+  const button=document.createElement('button'),thumb=new Image();
+  button.dataset.id=item.id;thumb.src=item.preview;thumb.alt='';
+  button.append(thumb,item.name);
+  button.onclick=()=>{
+   if(selected.has(item.id))selected.delete(item.id);
+   else{
+    if(selected.size>=3)selected.delete(selected.values().next().value);
+    selected.add(item.id);
+   }
+   compare();
+  };
+  list.append(button);
+ }
+ compare();
+}
+$('#browse').onclick=()=>{
+ if(!artwork)return;
+ if(!selected.size)entries.slice(0,2).reverse().forEach(e=>selected.add(e.id));
+ if(selected.size<2)selected.add('current');
+ $('#galleryNote').textContent=entries.length?'Choose up to three. A fourth replaces the earliest selection.':'Save a variation to compare it with your current edit.';
+ gallery();library.showModal();
+};
+$('#closeGallery').onclick=()=>library.close();
+$('#keep').onclick=()=>{
+ $('#studyName').value='Variation '+(entries.length+1);$('#saveError').textContent='';
+ $('#nameDialog').showModal();$('#studyName').select();
+};
+$('#nameForm').onsubmit=e=>{e.preventDefault();saveStudy()};
+$('#cancel').onclick=()=>$('#nameDialog').close();
+readStore('studies').then(rows=>{
+ for(const row of rows)rememberBook(row.title,row.swatches);
+ entries=rows.sort((a,b)=>b.created-a.created);counter();
+}).catch(()=>message('Browser storage unavailable. PNG export still works.'));
+
+const img=new Image();
+img.onload=()=>install(img,initial);
+img.onerror=()=>$('#status').textContent='Could not read the PNG.';
+img.src='data:image/png;base64,__PNG__';
+</script></html>

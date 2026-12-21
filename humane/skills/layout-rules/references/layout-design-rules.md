@@ -4,8 +4,8 @@ Distilled from the JTBD Graph viewer build/audit cycle (2026-07). Each rule is a
 
 ## Structure & hierarchy
 
-1. **Never use left-side border rails** (accent bars on quotes, callouts, cards). Carry meaning with a background tint, a leading color dot on the label, or a typographic device (hanging quote mark) instead. If a color rail encoded semantics, the semantics must survive the replacement.
-2. **No eyebrow labels** (tiny mono ALL-CAPS section markers). Prefer sentence-case, story-telling headers that state a conclusion: «Эту работу нанимают 3 проекта: …» beats "MANAGE AI VISUAL PRODUCTION · 3". Navigation lists don't need a label saying they're navigation.
+1. **Avoid decorative left-side border rails** (accent bars on quotes, callouts, cards). Keep a rail when it helps locate or distinguish content. Alternatives include a background tint, a leading color dot on the label, or a typographic device (hanging quote mark) instead. If a color rail encoded semantics, the semantics must survive the replacement.
+2. **Question redundant eyebrow labels** (tiny mono ALL-CAPS section markers). Keep useful context such as a recurring category. Prefer sentence-case, story-telling headers that state a conclusion: «Эту работу нанимают 3 проекта: …» beats "MANAGE AI VISUAL PRODUCTION · 3". Navigation lists don't need a label saying they're navigation.
 3. **No heading-scale cliffs.** Every heading level must be distinguishable from body text AND from adjacent levels. A 22px → 9.5px-caps jump means the third level doesn't exist. Target a real modular scale (e.g. 29 / 22 / 14.5 / 13.5 body / 10.5 utility); table `th` may be small mono-caps but is then a utility style, not a heading.
 4. **Structure encodes truth**: numbering, dividers, group headers only when the content genuinely is a sequence/grouping. A group header should say what the group means, not repeat its filter value.
 
@@ -13,13 +13,13 @@ Distilled from the JTBD Graph viewer build/audit cycle (2026-07). Each rule is a
 
 5. **A summary/verdict line must add a conclusion or a next action** — never restate the metrics row, the subtitle, or the data the user just saw. If it can't add anything, drop it.
 6. **No decorative metrics.** Every displayed number is either informative on its own or actionable. Drop counts that duplicate visible context (sidebar already says "All 12 projects" → no "Projects 12" stat).
-7. **Numbers are entry points**: metric values that describe a subset should filter to that subset on click (toggle, `aria-pressed`), with a brief (~300ms) highlight animation on the surviving rows; respect `prefers-reduced-motion`. Non-actionable metrics stay visually plain — affordance only where action exists.
+7. **Numbers are entry points**: when drilling into a subset serves the task, let its metric filter to that subset on click (toggle, `aria-pressed`), with a brief (~300ms) highlight animation on the surviving rows; respect `prefers-reduced-motion`. Non-actionable metrics stay visually plain — affordance only where action exists.
 8. **When a sentence names an entity, link the entity** to its detail view ("open the story"). Verdicts, tooltips, and empty states are navigation, not decoration.
 9. **Empty states teach**: show the exact next command/action in a `<code>` block, plus "everything else still works". Never a bare "no data".
 
 ## Tables & lists
 
-10. **Data tables are sortable and filterable by default**: clickable headers with `aria-sort` and ▲▼, sort direction flip on re-click, a per-table fuzzy filter input with a live match count, `font-variant-numeric: tabular-nums` for numeric columns.
+10. **Offer sorting or filtering when readers need it.** For large comparison tables consider clickable headers with `aria-sort` and ▲▼, sort direction flip on re-click, a per-table fuzzy filter input with a live match count, `font-variant-numeric: tabular-nums` for numeric columns.
 11. **Truncation must stay meaningful.** A label cut to 2–3 chars ("EX…") is noise: below the fit threshold switch to a designed short form (stage number 01–08) or drop the label entirely (honest barcode) — the tooltip keeps the full text.
 
 ## Color & contrast
@@ -61,7 +61,7 @@ Distilled from the JTBD Graph viewer build/audit cycle (2026-07). Each rule is a
 
 ## De-slop (from impeccable / frontend-design audit criteria)
 
-Anti-patterns that read as "AI-generated" regardless of correctness — avoid unless the brief explicitly asks:
+Treat these as prompts to check for unexamined defaults. A deliberate choice that fits the material can stay.
 
 31. **Default look clusters**: warm cream (#F4F1EA-ish) + high-contrast serif + terracotta accent; near-black + lone acid-green/vermilion pop; broadsheet hairline-rules with dense columns. All legitimate somewhere — but as *choices*, never as the unexamined default.
 32. **Template hero**: big number + small label + supporting stats + gradient accent. Open with the most characteristic thing in the subject's world instead.
@@ -71,4 +71,4 @@ Anti-patterns that read as "AI-generated" regardless of correctness — avoid un
 36. **Color slop**: gray text on colored backgrounds (tint the text toward the background hue instead); accent that fights the ground — shift analogous or desaturate rather than swap.
 37. **Motion slop**: bounce easing, scattered micro-effects. One orchestrated moment beats many; sometimes none is right.
 38. **Copy slop**: redundant restating copy, selling adjectives, "Submit" buttons. A control names its exact action; label labels, example demonstrates, nothing does double duty.
-39. **Boldness budget**: spend it in one signature place, keep everything around it quiet; before shipping, remove one accessory (Chanel rule).
+39. **Boldness budget**: try spending it in one signature place, keep everything around it quiet; before shipping, remove one accessory (Chanel rule).

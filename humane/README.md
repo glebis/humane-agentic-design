@@ -1,7 +1,7 @@
-# Humane — 18 design-method skills
+# Humane — 21 design-method skills
 
 This directory is the core plugin package. It contains the Claude plugin
-manifest, 18 skills with their helpers and references, the optional Claude
+manifest, 21 skills with their helpers and references, the optional Claude
 synthetic-respondent agent, and the shared [agent guide](AGENTS.md). Brand and
 asset skills (`brandkit`, `brand-illustrate`, `type-specimen`, `sound-effects`)
 ship separately as [`humane-craft`](../humane-craft/README.md).
@@ -12,9 +12,10 @@ references, or compose alternatives on the current screen.
 
 ## Choose the work you need
 
-- **Orient:** start every task with `using-humane`. It routes the task to a
+- **Orient:** route ambiguous tasks with `using-humane`. It routes the task to a
   skill or one of six named flows. Run `setup` when something is missing.
-- **Frame and explore:** `jtbd`, `prototype`, `art-direction`, `persona-review`, `respondent-panel`.
+- **Explain and publish:** `data-visualisation`, `editorial-design`.
+- **Frame and explore:** `jtbd`, `prototype`, `art-direction`, `photo-direction`, `persona-review`, `respondent-panel`.
 - **Set the system:** `design-tokens` (typeface, identity and assets: `humane-craft`).
 - **Make and refine:** `design-frameworks`, `layout-rules`, `ux-writing`,
   `typography`, `semantic-micro-interactions`, `narrative-scrollytelling`.

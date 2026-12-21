@@ -78,7 +78,7 @@ class TestPiManifest(unittest.TestCase):
         declared = set()
         for entry in self.manifest["pi"]["skills"]:
             declared |= set(discover_skills((ROOT / entry).resolve()))
-        self.assertEqual(len(declared), 22, f"expected 22 skills (18 core + 4 craft), the manifest reaches {len(declared)}")
+        self.assertEqual(len(declared), 25, f"expected 25 skills (21 core + 4 craft), the manifest reaches {len(declared)}")
 
     def test_declared_agent_path_exists_and_holds_the_agent(self):
         """pi-subagents reads `pi.subagents.agents`; misspelling it ships no agent."""

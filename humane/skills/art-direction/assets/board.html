@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Арт-дирекция · Humane</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f1;color:#20241f;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1440px,93%);margin:auto;padding-bottom:72px}
+header,.row,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid #cccfc6;justify-content:space-between}
+strong{letter-spacing:-.03em}strong:before{content:"";display:inline-block;width:16px;height:16px;background:#245b46;box-shadow:6px 0 #e7aa3c;margin-right:14px;border-radius:50%}
+h1{font:normal clamp(32px,4vw,60px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:28px 0 16px;max-width:29ch}
+h2{font-size:23px;margin:32px 0 14px;letter-spacing:-.04em}
+h3{margin:14px 0 3px;font-size:19px;letter-spacing:-.025em}
+p{margin:6px 0 12px;white-space:pre-wrap}
+small,a,.muted{color:#515d55;font-size:14px}
+a{color:#205643}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr));gap:24px}
+article{min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+article .controls{margin-top:auto}
+button,select,input,textarea,.file{font:inherit;color:inherit;background:white;border:1px solid #b9bdb4;border-radius:7px;min-height:44px;padding:9px 13px}
+button,.file,select{cursor:pointer}
+button:hover,.file:hover,select:hover{border-color:#245b46;background:#eef2e8}
+:focus-visible{outline:3px solid #2567c8;outline-offset:3px}
+input,textarea{width:100%;min-width:0}
+textarea{display:block;resize:vertical;margin:7px 0}
+select{max-width:100%}
+.votes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.votes label{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:7px;background:white;border:1px solid #b9bdb4;border-radius:7px;padding:6px 9px;font-size:14px}
+.votes label:only-child,.votes label:nth-last-child(3):first-child{grid-column:1/-1}
+.votes label:hover{border-color:#22563f}
+.votes input{width:16px;height:16px;min-height:0;flex:none;margin:0;accent-color:#22563f;cursor:pointer}
+.votes label:has(:checked){background:#e5e9e4;border-color:#63736a}
+.votes label:has([value=keep]:checked){background:#dcebdc;border-color:#22563f}
+.votes label:has(:is([value=exclude],[value=replace]):checked){background:#fbe6d6;border-color:#a14d25}
+.media{position:relative}
+.copy{position:absolute;bottom:5px;left:6px;min-height:44px;font-size:14px;padding:6px 11px;box-shadow:0 1px 5px #0001}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20241f;color:white;padding:10px 16px;border-radius:8px;max-width:92vw;width:max-content;z-index:2;pointer-events:none}
+.toast:empty{display:none}
+.primary,[aria-pressed=true],.primary:hover{color:white;background:#22563f;border-color:#22563f}
+[aria-pressed=true]:before{content:'✓ '}
+.primary:hover{background:#163d2c}
+.preview{display:block;width:100%;padding:0;position:relative;background:#e8e8e0;border:none;overflow:hidden}
+.preview img{width:100%;height:auto;max-height:76vh;display:block;object-fit:contain}
+.media{max-width:100%;margin-inline:auto;width:100%}
+.media.portrait{width:min(100%,calc(72vh * var(--ratio)))}
+.media.portrait .preview img{max-height:none}
+#playback{position:sticky;top:0;z-index:2;background:#f7f6f1;padding-block:10px;gap:8px;margin-bottom:8px}
+#playback label{display:flex;align-items:center;gap:7px;min-height:44px}
+#playback input{width:18px;height:18px;min-height:0;accent-color:#22563f}
+#clock{font-variant-numeric:tabular-nums;min-width:5ch}
+@media(min-width:1100px){
+ main:has(#playback:not([hidden])) h1{max-width:none;font-size:clamp(32px,3vw,48px);margin:16px 0 8px}
+ main:has(#playback:not([hidden])) header{padding-block:8px}
+ #directions .portrait{width:min(100%,calc(max(440px,100vh - 322px) * var(--ratio)))}
+}
+#directions iframe{display:block;width:100%;aspect-ratio:var(--ratio);border:0;border-radius:8px}
+#directions .playing .preview,#directions .playing .copy{display:none}
+#directions .playing{background:#e8e8e0;border-radius:8px}
+#directions .choose{margin-top:12px}
+#directions h3{margin-top:10px}
+@media(max-width:720px){#playback{font-size:14px}#playback button{padding-inline:10px}}
+.preview:after{content:"⤢";position:absolute;bottom:9px;right:9px;background:#fff;color:#222;border-radius:5px;font:22px/32px system-ui;width:32px}
+.preview:hover{box-shadow:0 0 0 2px #22563f}
+#drop{border:1px dashed #8a9387;border-radius:10px;padding:16px}
+#drop.over,.notice{background:#e2edde}
+#url{flex:1 1 270px}
+#added:empty{display:none}
+#added{margin-top:14px}
+#added article{gap:7px}
+.actions{margin-top:20px;padding-top:18px;border-top:1px solid #cccfc6}
+.notice{padding:14px;border-radius:7px;margin:14px 0}
+#error{color:#942818;position:sticky;bottom:10px;background:#ffebe3;padding:10px}
+#error:empty,[hidden]{display:none!important}
+dialog{background:#222;border:0;padding:0;max-width:98vw;max-height:96dvh;color:white}
+dialog::backdrop{background:#101612db}
+dialog .row{padding:8px;position:sticky;top:0;left:0;background:#222;color:white;z-index:1}
+dialog button{color:#222}
+dialog img{display:block;max-height:80dvh;max-width:96vw;margin:auto}
+dialog img.full{max-height:none;max-width:none}
+@media(max-width:720px){.grid{gap:26px}header{gap:5px}h1{margin-top:18px}.actions button{width:100%}}
+</style>
+<main>
+<header><strong>Humane / Арт-дирекция</strong><div class="row"><button id="ping" hidden>Тест связи</button><span id="delivery" role="status" aria-live="polite"></span><span id="status" role="status"></span><select id="history" aria-label="История раундов"></select></div></header>
+<h1 id="question"></h1><p id="changes"></p>
+<div id="playback" class="row" hidden>
+<button id="play" class="primary">Запустить все</button><button id="restart">Сначала</button>
+<span id="clock"></span>
+<label><input id="reduce" type="checkbox">Меньше движения</label>
+<button id="mode">Показать снимки</button>
+</div>
+<div id="directions" class="grid"></div>
+<h2 id="heading">Референсы</h2>
+<div id="refs" class="grid"></div>
+<section id="extra">
+<h2>Свои референсы</h2>
+<div id="drop">
+<div class="row">
+<input id="url" type="url" aria-label="Ссылка на референс" placeholder="Вставьте ссылку">
+<button id="add">Добавить ссылку</button>
+<button id="pick">Выбрать картинки</button>
+<input hidden id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+</div>
+<small>Вставьте скриншот через ⌘V или Ctrl+V либо перетащите сюда. PNG, JPEG, WebP до 8 МБ каждый. Ссылки сохраняются без загрузки.</small>
+<div id="added" class="grid"></div>
+</div>
+</section>
+<h2 id="next">Следующий раунд</h2>
+<div class="grid">
+<label>Что сохранить<textarea id="keep" placeholder="Например, ритм строк из № 1"></textarea></label>
+<label>Что изменить<textarea id="change" placeholder="Чего не хватает или что стоит попробовать?"></textarea></label>
+</div>
+<div class="actions" id="actions"></div>
+<p role="alert" id="error"></p>
+<p id="info" class="muted"></p>
+</main>
+<div class="toast" role="status" id="notice"></div>
+<dialog id="zoom"><div class="toast" role="status" id="zoomNotice"></div><div class="row"><button id="close">Закрыть</button><button id="size">1:1</button><button id="copyLarge">Скопировать</button><span id="caption"></span></div><img id="large" alt=""></dialog>
+<script>
+const $=id=>document.getElementById(id)
+function el(tag,text,cls){
+ const node=document.createElement(tag)
+ if(text) node.textContent=text
+ if(cls) node.className=cls
+ return node
+}
+function button(text,run,cls){
+ const b=el('button',text,cls)
+ b.onclick=run
+ return b
+}
+function notify(message){
+ const box=$('zoom').open?$('zoomNotice'):$('notice')
+ clearTimeout(box.timer)
+ box.textContent=message
+ box.timer=setTimeout(()=>box.textContent='',3500)
+}
+async function asPNG(img){
+ await img.decode()
+ const canvas=document.createElement('canvas')
+ canvas.width=img.naturalWidth
+ canvas.height=img.naturalHeight
+ canvas.getContext('2d').drawImage(img,0,0)
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error()),'image/png'))
+}
+async function copyImage(img){
+ try{
+  // Start the clipboard write within the click gesture, including on Safari.
+  await navigator.clipboard.write([new ClipboardItem({'image/png':asPNG(img)})])
+  notify('Изображение скопировано')
+ }catch{
+  notify('Браузер не разрешил копирование. Откройте меню картинки и выберите «Копировать изображение».')
+ }
+}
+$('copyLarge').onclick=()=>copyImage($('large'))
+function preview(src,title){
+ const b=button('',()=>{
+  $('large').src=src
+  $('large').className=''
+  $('size').textContent='1:1'
+  $('caption').textContent=title
+  $('zoom').showModal()
+ },'preview')
+ b.setAttribute('aria-label','Увеличить · '+title)
+ const img=el('img')
+ img.alt=title
+ b.append(img)
+ const wrap=el('div',null,'media')
+ const copy=button('Скопировать',()=>copyImage(img),'copy')
+ copy.setAttribute('aria-label','Скопировать изображение · '+title)
+ img.onload=()=>{
+  const ratio=img.naturalWidth/img.naturalHeight
+  wrap.style.setProperty('--ratio',ratio)
+  wrap.classList.toggle('portrait',ratio<1)
+ }
+ img.src=src
+ wrap.append(b,copy)
+ return wrap
+}
+$('close').onclick=()=>$('zoom').close()
+$('size').onclick=()=>$('size').textContent=$('large').classList.toggle('full')?'Вписать':'1:1'
+function source(url,text){
+ const a=el('a',text)
+ a.href=url
+ a.target='_blank'
+ a.rel='noopener noreferrer'
+ return a
+}
+let round,latest,choice,locked,added=[],pending=0,sending=false
+const votes={open:'Без предпочтений',keep:'Оставить',exclude:'Исключить',replace:'Найти замену'}
+const labels={explore:'Показать варианты',replace:'Пересобрать подборку',refine:'Доработать',approve:'Утвердить вариант'}
+let frames=[],elapsed=0,started=0,playing=false,raf,live=false
+$('reduce').checked=matchMedia('(prefers-reduced-motion: reduce)').matches
+function updateTime(){
+ if(playing)elapsed=Math.min(round.duration,(performance.now()-started)/1000)
+ if(elapsed>=round.duration)playing=false
+ const seconds=Math.floor(elapsed)
+ $('clock').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+ const label=playing?'Пауза':elapsed>=round.duration?'Повторить':elapsed?'Продолжить':'Запустить все'
+ if($('play').textContent!==label)$('play').textContent=label
+ const state={type:'art-direction:tick',elapsed,duration:round.duration,playing,reducedMotion:$('reduce').checked}
+ for(const frame of frames)frame.contentWindow?.postMessage(state,'*')
+}
+function tick(){
+ updateTime()
+ if(playing)raf=requestAnimationFrame(tick)
+}
+function play(reset=false){
+ cancelAnimationFrame(raf)
+ if(reset||elapsed>=round.duration)elapsed=0
+ playing=reset||!playing
+ started=performance.now()-elapsed*1000
+ tick()
+}
+function showLive(on){
+ live=on
+ if(!live&&playing)play()
+ for(const frame of frames){
+  frame.hidden=!live
+  frame.parentNode.classList.toggle('playing',live)
+ }
+ $('mode').textContent=live?'Показать снимки':'Показать в движении'
+ for(const id of ['play','restart','clock'])$(id).hidden=!live
+ $('reduce').parentNode.hidden=!live
+ if(live)updateTime()
+}
+function mountStudy(media,d){
+ const frame=el('iframe')
+ frame.title='Просмотр · '+d.title
+ frame.setAttribute('sandbox','allow-scripts')
+ if(!/^[a-f0-9]{64}\.html$/.test(d.live))return
+ frame.src=d.live
+ frame.onload=()=>{if(frames.includes(frame))updateTime()}
+ frames.push(frame)
+ media.append(frame)
+}
+$('mode').onclick=()=>showLive(!live)
+$('play').onclick=()=>play()
+$('restart').onclick=()=>play(true)
+$('reduce').onchange=updateTime
+window.addEventListener('message',e=>{
+ if(!live||!frames.some(frame=>frame.contentWindow===e.source))return
+ if(e.data?.type==='art-direction:toggle')play()
+ if(e.data?.type==='art-direction:reset'){
+  cancelAnimationFrame(raf)
+  playing=false
+  elapsed=0
+  updateTime()
+ }
+})
+function select(n){
+ choice=n
+ document.querySelectorAll('.choose').forEach((b,i)=>{
+  b.setAttribute('aria-pressed',choice===i+1)
+  const title=round.directions[i].title
+  b.textContent=choice===i+1?'Выбрано · '+title:'Взять за основу · '+title
+  b.setAttribute('aria-label',b.textContent+' · '+(i+1))
+ })
+}
+function render(){
+ cancelAnimationFrame(raf)
+ playing=false
+ elapsed=0
+ frames=[]
+ const f=round.feedback
+ locked=!!f
+ const first=round.stage==='references'
+ $('question').textContent=round.question
+ $('changes').textContent=round.changes||''
+ $('heading').textContent=first?'Референсы · '+round.references.length:'На чём основаны варианты'
+ $('directions').replaceChildren()
+ $('refs').replaceChildren()
+ $('actions').replaceChildren()
+ $('added').replaceChildren()
+ $('error').textContent=''
+ $('extra').hidden=locked&&!f.added.length
+ $('drop').querySelector('.row').hidden=$('drop').querySelector('small').hidden=locked
+ $('url').value=''
+ added=[]
+ $('next').textContent=locked?'Ваш ответ':'Следующий раунд'
+ for(const id of ['keep','change']){
+  $(id).value=f?.[id]||''
+  $(id).readOnly=locked
+  $(id).parentNode.hidden=locked&&!$(id).value
+ }
+ for(const [i,d] of (round.directions||[]).entries()){
+  const card=el('article')
+  const media=preview(d.image,d.title)
+  if(d.live)mountStudy(media,d)
+  const b=button('',()=>select(choice===i+1?null:i+1),'choose')
+  b.disabled=locked
+  card.append(media,b,el('h3',i+1+' · '+d.title),el('small','Референсы № '+d.refs.join(', ')),el('p',d.idea),el('p','Компромисс · '+d.cost,'muted'))
+  $('directions').append(card)
+ }
+ $('playback').hidden=!frames.length
+ showLive(frames.length>0)
+ select(f?.choice??null)
+ round.references.forEach((r,i)=>{
+  const card=el('article'), controls=el('div',null,'controls')
+  const s=el('div',null,'votes'),note=el('textarea')
+  s.setAttribute('role','radiogroup')
+  s.setAttribute('aria-label','Решение · '+r.title)
+  const selected=f?.references[i].vote||(r.pinned?'keep':'open')
+  for(const [value,text] of Object.entries(votes)){
+   if(locked?value!==selected:r.pinned&&value==='open')continue
+   const label=el('label'),radio=el('input')
+   radio.type='radio'
+   radio.name='reference-'+i
+   radio.value=value
+   radio.checked=value===selected
+   radio.disabled=locked
+   label.append(radio,text)
+   s.append(label)
+  }
+  note.setAttribute('aria-label','Комментарий · '+r.title)
+  note.placeholder='Что взять или убрать?'
+  note.value=f?.references[i].note||''
+  note.readOnly=locked
+  note.hidden=locked&&!note.value
+  controls.append(s,note)
+  card.append(preview(r.image,r.title),el('h3','№ '+(i+1)+' · '+r.title),r.url?source(r.url,r.source+' ↗'):el('small',r.source),el('p','Берём · '+r.take),el('p','Оставим за кадром · '+r.avoid,'muted'),controls)
+  $('refs').append(card)
+ })
+ if(f){
+  f.added.forEach(attach)
+  $('actions').append(el('b',labels[f.action]))
+ }else{
+  for(const action of first?['explore','replace']:['refine','replace','approve']){
+   $('actions').append(button(labels[action],()=>submit(action),$('actions').childElementCount?'':'primary'))
+  }
+ }
+ $('info').textContent=locked?(f.action==='approve'?'Решение сохранено.':round.number<latest?'Откройте следующий раунд в истории.':'Ответ сохранён локально. Новый раунд появится здесь. Если агент уже закончил работу, напишите в чате «Продолжай».'):'Ответ сохранится в проекте после выбора действия. Новый раунд готовит агент. Черновик исчезнет при перезагрузке.'
+ $('status').textContent=locked?'Ответ сохранён':first?'Подборка':'Варианты'
+}
+function error(msg){$('error').textContent=msg}
+function attach(item){
+ const card=el('article'),note=el('textarea')
+ note.placeholder='Чем интересен этот пример?'
+ note.setAttribute('aria-label','Комментарий к своему примеру')
+ note.value=item.note||''
+ note.readOnly=locked
+ note.oninput=()=>item.note=note.value
+ card.append(item.url?source(item.url,item.url):preview(item.image||'data:image/'+item.mime+';base64,'+item.data,'Свой пример'),note)
+ if(!locked)card.append(button('Убрать',()=>{added=added.filter(x=>x!==item);card.remove()}))
+ added.push(item)
+ $('added').append(card)
+}
+function addURL(){
+ const value=$('url').value.trim()
+ if(!value)return true
+ try{
+  const u=new URL(value)
+  if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw Error()
+  attach({url:u.href,note:''})
+  $('url').value=''
+  error('')
+  return true
+ }catch{error('Вставьте полную ссылку с http или https.');return false}
+}
+$('add').onclick=addURL
+$('url').onkeydown=e=>{if(e.key==='Enter')addURL()}
+$('pick').onclick=()=>$('files').click()
+function files(list){
+ if(locked||sending)return
+ for(const file of list){
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>8388608){error('Нужен PNG, JPEG или WebP до 8 МБ.');continue}
+  const reader=new FileReader()
+  pending++
+  reader.onload=()=>{
+   attach({mime:file.type.split('/')[1],data:reader.result.split(',')[1],note:''})
+   notify('Картинка добавлена в «Свои референсы»')
+  }
+  reader.onerror=()=>error('Не удалось прочитать файл.')
+  reader.onloadend=()=>pending--
+  reader.readAsDataURL(file)
+ }
+}
+$('files').onchange=e=>{files(e.target.files);e.target.value=''}
+document.onpaste=e=>{
+ if(locked)return
+ if(e.clipboardData.files.length){e.preventDefault();files(e.clipboardData.files)}
+ else if(!e.target.matches('input,textarea')&&/^https?:\/\//i.test(e.clipboardData.getData('text'))){
+  e.preventDefault();$('url').value=e.clipboardData.getData('text');addURL()
+ }
+}
+document.ondragover=e=>{e.preventDefault();if(!locked)$('drop').classList.add('over')}
+document.ondragleave=()=>$('drop').classList.remove('over')
+document.ondrop=e=>{
+ e.preventDefault();document.ondragleave()
+ if(locked)return
+ if(e.dataTransfer.files.length)files(e.dataTransfer.files)
+ else{$('url').value=e.dataTransfer.getData('text');addURL()}
+}
+async function submit(action){
+ if(sending||locked||!addURL())return
+ if(pending)return error('Дождитесь загрузки картинок.')
+ if(action==='approve'&&!choice)return error('Сначала выберите основу.')
+ if(action==='approve'&&!confirm('Завершить работу и утвердить «'+round.directions[choice-1].title+'»?'))return
+ const references=[...document.querySelectorAll('#refs article')].map(c=>({vote:c.querySelector('input:checked').value,note:c.querySelector('textarea').value}))
+ const body={number:round.number,action,choice,references,added,keep:$('keep').value,change:$('change').value}
+ sending=true
+ try{
+  const response=await fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  if(!response.ok)return error(await response.json())
+  await load(round.number)
+ }catch{error('Проверьте соединение с локальной доской.')}finally{sending=false}
+}
+async function load(n){
+ round=await (await fetch('/round/'+n)).json()
+ $('history').value=n
+ render()
+ window.scrollTo(0,0)
+}
+$('history').onchange=e=>{
+ if(pending||sending||(!locked&&!confirm('Открыть историю? Несохранённые правки исчезнут.'))){e.target.value=round.number;return}
+ load(+e.target.value)
+}
+const progress={sent:'Отправлено',received:'Агент получил',working:'В работе',done:'Обработано',ready:'Новый раунд готов'}
+let lastDelivery=''
+function delivery(event){
+ if(!event)return
+ const token=event.id+event.status
+ if(lastDelivery===token)return
+ lastDelivery=token
+ const kind=event.id.startsWith('ping-')?'Тест · ':event.id.startsWith('note-')?'Заметка · ':''
+ $('delivery').textContent=kind+'Раунд '+event.number+' · '+progress[event.status]
+}
+$('ping').onclick=async()=>{
+ $('ping').disabled=true
+ try{
+  const res=await fetch('/ping',{method:'POST'})
+  if(!res.ok)throw Error()
+  delivery({id:await res.json(),number:latest,status:'sent'})
+ }catch{error('Проверьте соединение с локальной доской.')}
+ finally{setTimeout(()=>$('ping').disabled=false,3000)}
+}
+async function poll(){
+ try{
+  const [n,answered,event,enabled]=await (await fetch('/latest')).json()
+  $('ping').hidden=!enabled
+  delivery(event)
+  const follow=!round||(locked&&round.number===latest&&n>latest)
+  if(latest!==n){
+   latest=n
+   $('history').replaceChildren()
+   for(let i=n;i>=1;i--)$('history').add(new Option('Раунд '+i,i))
+   if(round)$('history').value=round.number
+  }
+  if(follow)await load(n)
+  else if(!locked&&(n>round.number||answered)&&!sending)$('status').textContent='Есть новый ответ. Обновите страницу.'
+ }catch{$('status').textContent='Нет связи с доской'}
+ setTimeout(poll,2000)
+}
+poll()
+</script>
+</html>

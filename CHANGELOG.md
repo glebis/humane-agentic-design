@@ -33,6 +33,38 @@ What you can do with `humane` that you could not do before, newest first.
 
 ---
 
+## 0.31.0 — 2026-12-21
+
+### Choose a photograph for more than one format
+
+1. Give `humane:photo-direction` your frames, intended use and crop sizes.
+2. Compare the strongest candidates and check what survives the tightest crop.
+3. Get a selection with outstanding permissions identified, or a brief for a new shoot.
+
+### Critique a design or build a reference board
+
+1. Give `humane:art-direction` a screen and the task it needs to support.
+2. Ask what draws attention first and which change to try. For a new direction, supply references and compare the techniques on a board.
+3. Inspect colour variants and take the chosen pairs to `humane:design-tokens` for measurement.
+
+### Compare visual concepts before adapting a publication
+
+1. Give `humane:art-direction` a representative piece and its fixed facts.
+2. Compare the treatments side by side and inspect what each visual device contributes.
+3. Choose a direction for `humane:editorial-design` and check changed encodings with `humane:data-visualisation`.
+
+### Explain a dataset across screen and paper
+
+1. Give `humane:data-visualisation` a dataset and a question.
+2. Ask for the figure, its calculation and an equivalent text or table.
+3. Give `humane:editorial-design` the figure or your own material and the target formats.
+4. Get a composition for each medium with a record of what was checked.
+
+### Fixed
+
+- `humane:setup` now identifies individually installed `better-*` skills and lists missing companions.
+- `humane:prototype` routes requests for a finished visual treatment to `humane:art-direction` so a finished interface no longer inherits wireframe restrictions.
+
 ## 0.30.1 — 2026-12-11
 
 ### Start a redesign with one baseline review

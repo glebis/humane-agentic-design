@@ -62,6 +62,10 @@ reaches one, rather than improvising it.
 | "something's missing / nothing works / fresh machine" | `humane:setup` | anything else — it diagnoses first |
 | "what should I build", "what are people hiring this for" | `humane:jtbd` | a review skill; there is nothing to review yet |
 | "mock this up", "show me the flow", "wireframe this" | `humane:prototype` | `humane:design-tokens` — the structure is not settled yet |
+| "choose a photo", "brief a shoot", "crop this portrait" | `humane:photo-direction` | `humane:art-direction` handles the surrounding composition |
+| "plot these data", "which chart explains this comparison?" | `humane:data-visualisation` | `humane:art-direction` — the encoding is open |
+| "lay out this report", "adapt it to a poster or slide" | `humane:editorial-design` | `humane:layout-rules` — this is a publication |
+| "compare visual concepts for this article or chart" | `humane:art-direction` | `humane:editorial-design` — choose the concept before adaptation |
 | "critique this composition", "what should I change visually?", "extract rules, tokens and code from these references" | `humane:art-direction` | `humane:review` — reserve it for a broader audit |
 | "make this screen feel designed", "explore visual directions", "bring back colour", "style a finished interface without tokens" | `humane:art-direction` | `humane:prototype` — appearance is the open question |
 | "implement this with Astryx", "fit this to our design system" | `humane:design-frameworks` | `humane:prototype` — use the adapter after the product decision is settled enough to fit |

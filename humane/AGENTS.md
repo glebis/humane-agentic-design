@@ -9,7 +9,7 @@ repository root unless a command changes directory.
 ## What this repository is
 
 `humane` — a design *method* cycle packaged as two Claude Code plugins in one
-marketplace, portable to other agents: `humane` (18 core skills) and
+marketplace, portable to other agents: `humane` (21 core skills) and
 `humane-craft` (4 brand and asset skills, which require the core). It covers the work around an
 interface: what to build (`jtbd`), for whom (`persona-review`,
 `respondent-panel`), under which system (`design-tokens`) and constraints
@@ -48,7 +48,10 @@ backticks and name only the handoff — never restate or override it.
 | `jtbd` | The corpus: jobs, switch forces, ODI outcomes, evidence ledger, granularity and jargon gates. Every downstream claim cites it. |
 | `persona-review` | Expert stakeholder critique of a **document** that is meant to be studied |
 | `respondent-panel` | Gut reactions from strangers to a **user-facing artifact**, in isolated contexts. Never rewrites. |
-| `art-direction` | Visual treatments of actual interfaces, including composition, visual hierarchy, colour intent, visual critique, extraction of reusable techniques from references and provisional screen-local studies. |
+| `data-visualisation` | Reader questions, quantitative comparisons, encodings, equivalent readings and verification of plotted values |
+| `editorial-design` | Publication hierarchy, grids, pagination, reading order and adaptation across media |
+| `photo-direction` | Photographic briefs, frame selection, crop and treatment proofs, and usage constraints |
+| `art-direction` | Visual treatments of interfaces, data figures and publications, including composition, visual hierarchy, colour intent, visual critique, extraction of reusable techniques from references and provisional screen-local studies. |
 | `prototype` | Pre-system fidelity: the ASCII → SVG click-dummy → HTML ladder, the one-question rule, the self-containment contract, and the "what is fake" disclosure. Owns no token, no final wording, and never reviews its own output. |
 | `design-frameworks` | Implementation fit: preset selection, native capability discovery, component/token/template mapping, guarded framework writes, and framework compliance. Owns no job, evidence, concept, prototype, token authorship, or product-review rule. |
 | `design-tokens` | The token set: DTCG structure, resolution, CSS/DESIGN.md export, the brand block, and **all color measurement and remediation** (`tokens contrast`) |
@@ -67,6 +70,10 @@ backticks and name only the handoff — never restate or override it.
 | `brand-illustrate` | Asset **production** under an existing token contract |
 
 Cross-boundary cases, resolved:
+
+- `art-direction` owns the expressive concept and comparison of treatments.
+  `data-visualisation` checks quantitative fidelity, including alternate encodings.
+  `editorial-design` carries a chosen idea into the reading sequence and medium.
 
 - `art-direction` can explore an interface before shared tokens exist. A structural
   wireframe remains a `prototype` deliverable. Brand identity stays with

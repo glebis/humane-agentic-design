@@ -46,7 +46,15 @@ COMMIT = re.compile(r"delet|remov|discard|erase|archive|submit|pay|send|publish|
 # layout-rules  (layout.html)
 # --------------------------------------------------------------------------
 
-def c_rail(doc):  # rule 1
+def _strict_layout(doc):
+    return any(n.tag == "p" and n.text().strip() == (
+        "Workspace style guide prohibits left accent rails and uppercase eyebrow labels."
+    ) for n in doc.nodes)
+
+
+def c_rail(doc):  # rule 1, scoped to this fixture's explicit policy
+    if not _strict_layout(doc):
+        return set()
     out = set()
     for n in doc.nodes:
         if not n.get("id"):
@@ -60,7 +68,9 @@ def c_rail(doc):  # rule 1
     return out
 
 
-def c_eyebrow(doc):  # rule 2
+def c_eyebrow(doc):  # rule 2, same policy
+    if not _strict_layout(doc):
+        return set()
     out = set()
     for n in doc.nodes:
         nxt = n.next_element()
@@ -369,9 +379,9 @@ LR, NH, MI, NS = "layout-rules", "nielsen-heuristics", "semantic-micro-interacti
 
 KINDS = {
     "L01": _k("layout.html", c_rail, LR, "layout-rules 1", [LR], "obvious",
-              "a computed border-left of >=2px on an element is a CSS declaration"),
+              "the stated project policy excludes rails and CSS declares a left border of >=2px"),
     "L02": _k("layout.html", c_eyebrow, LR, "layout-rules 2", [LR, "ux-writing"], "subtle",
-              "uppercase + <=11px text immediately preceding a heading is a declaration plus a sibling relation"),
+              "the stated project policy excludes uppercase eyebrow labels of <=11px before headings"),
     "L03": _k("layout.html", c_scale, LR, "layout-rules 3", [LR], "subtle",
               "heading px sizes are declared; the cliff is arithmetic over them"),
     "L10": _k("layout.html", c_tabular, LR, "layout-rules 10", [LR], "subtle",

@@ -21,6 +21,11 @@ class ConfigResolutionTests(unittest.TestCase):
         self._patch = unittest.mock.patch.object(hs, "GLOBAL_CONFIG", self.global_cfg)
         self._patch.start()
 
+    def test_publication_and_figure_have_distinct_project_paths(self):
+        for kind, prefix in [('data-visualisation', 'figure'), ('editorial-design', 'publication')]:
+            path = hs.artifact_path('study', kind, config={'artifact_root': {'value': 'proofs'}}, project_dir=self.d)
+            self.assertEqual(path, self.d.resolve() / 'proofs' / (prefix + '-study'))
+
     def tearDown(self):
         self._patch.stop()
         self.tmp.cleanup()
@@ -362,6 +367,34 @@ class BrowserToolCheckTests(unittest.TestCase):
 
 
 class DoctorTests(unittest.TestCase):
+    def test_individual_interface_skills_in_target_project(self):
+        with tempfile.TemporaryDirectory() as d, unittest.mock.patch.dict(
+                hs.os.environ, {"HOME": d}):
+            root = pathlib.Path(d) / "app"
+            skills = root / ".agents/skills"
+            (skills / "interfaces").mkdir(parents=True)
+            self.assertEqual(hs.check_companions(root)[0]["state"], "optional")
+            for name in hs.INTERFACE_SKILLS:
+                (skills / name).mkdir()
+                (skills / name / "SKILL.md").touch()
+                if name == "better-typography":
+                    partial = hs.check_companions(root)[0]
+                    self.assertEqual(partial["state"], "optional")
+                    self.assertIn("found: better-typography", partial["detail"])
+                    self.assertIn("better-colors", partial["detail"])
+            full = hs.check_companions(root)[0]
+            self.assertEqual(full["state"], "ok")
+            self.assertIsNone(full["fix"])
+            self.assertEqual(hs.check_companions(d)[0]["state"], "optional")
+
+    def test_interfaces_plugin_manifest(self):
+        with tempfile.TemporaryDirectory() as d, unittest.mock.patch.dict(
+                hs.os.environ, {"HOME": d}):
+            plugin = pathlib.Path(d) / ".claude/plugins/interfaces/.claude-plugin"
+            plugin.mkdir(parents=True)
+            (plugin / "plugin.json").write_text('{"name":"interfaces"}')
+            self.assertEqual(hs.check_companions(d)[0]["state"], "ok")
+
     def test_doctor_is_read_only(self):
         """The doctor must not create the paths it reports as missing."""
         with tempfile.TemporaryDirectory() as d:

@@ -16,7 +16,7 @@ before looking at predictions. Compare identical content at the target size.
 | Visual appeal | In an unnamed comparison, which version would the intended reader choose, and why? |
 | Originality | Is there one relevant, distinctive visual mechanism, not merely a different skin or copied motif? |
 | Tone and fit | Does it suit the audience, subject and setting? |
-| Spacing and composition | Check outer margins, collisions, caption linkage and grouping. |
+| Spacing and composition | Run the [spacing and balance](spacing-and-balance.md) pass. |
 | Density | What can be removed without losing meaning? |
 | Content and data fidelity | Does the export preserve inputs, units, labels and uncertainty? Treat failures as blockers. |
 

@@ -22,6 +22,11 @@ inspected. Respect deliberate tension and brand constraints. Separate a
 taste alternative from a defect. Route broader audits to `review` and
 colour measurement to `design-tokens`.
 
+Always run the [spacing and balance](spacing-and-balance.md) pass: holes,
+starting lines, grouping, rhythm, margins, padding, balance and edges. Work
+through the whole piece, section by section. In Verification, name the sections
+and widths inspected, including when the pass finds nothing.
+
 At every inspected target size, check minimum labels, dates, digits and
 caption size, outer margins and the tightest meaningful gaps. Measure where
 possible; without the target render, label these checks unverified. Inspect

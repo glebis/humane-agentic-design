@@ -1,6 +1,6 @@
 ---
 name: art-direction
-description: Critique an existing design, extract repeatable principles and working examples from references, or develop the visual language of an interface, figure or publication. Use when a designer wants specific improvements, reference-based rules, tokens and code, or a screen needs a distinctive composition, purposeful colour, or competing visual directions, including a finished UI with no tokens. Triggers on publication art direction, compare editorial concepts, art director critique, critique this design, visual critique, extract design principles, turn references into rules and code, разбор дизайна, извлеки принципы из референсов, interface art direction, make this feel designed, bring back colour, explore visual directions, interactive reference board, colour variations, save and compare palettes, color wheel, palette from image or brand tokens, стиль интерфейса, выбор референсов, верни цвет.
+description: Critique an existing design, extract repeatable principles and working examples from references, or develop the visual language of an interface, figure or publication. Use when a designer wants specific improvements, reference-based rules, tokens and code, or a screen needs a distinctive composition, purposeful colour, or competing visual directions, including a finished UI with no tokens. Triggers on publication art direction, compare editorial concepts, art director critique, critique this design, visual critique, check spacing and balance, margins and padding, too much empty space, extract design principles, turn references into rules and code, разбор дизайна, извлеки принципы из референсов, interface art direction, make this feel designed, bring back colour, explore visual directions, interactive reference board, colour variations, save and compare palettes, color wheel, palette from image or brand tokens, стиль интерфейса, выбор референсов, верни цвет.
 handoffs:
   - to: data-visualisation
     when: a proposed treatment changes a quantitative encoding or needs a fidelity check
@@ -154,6 +154,7 @@ single finished result unless the user asks for it.
 | Need | Read |
 | --- | --- |
 | Diagnose a design and prioritise improvements | [Visual critique](references/critique.md) |
+| Check spacing, balance, margins, padding and empty areas | [Spacing and balance](references/spacing-and-balance.md) |
 | Set a brief-specific review rubric and run optional perception probes | [Perception and design review](references/perception-review.md) |
 | Check resemblance and asset provenance before release | [Similarity and asset rights](references/similarity-and-rights.md) |
 | Look beyond Google Fonts and compare typography in controlled rounds | [Typeface sourcing and iterations](references/type-iterations.md) |
@@ -200,7 +201,8 @@ specific question. An installed `variant` tool can host the comparison.
 ## Inspect and refine
 
 For a fixed composition, inspect the whole piece and final-size details. For responsive work, look at the render on a wide and narrow screen when possible. Start with
-the initial viewport. What draws attention before the actual work? Try the
+the initial viewport. What draws attention before the actual work? Then run the
+[spacing and balance](references/spacing-and-balance.md) pass on every section. Try the
 longest realistic label and a changed state. For a landing page, check the
 sequence from promise to evidence to action, including where a crop or
 mobile reorder separates them. For a tool, check whether controls displace

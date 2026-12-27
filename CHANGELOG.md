@@ -33,6 +33,14 @@ What you can do with `humane` that you could not do before, newest first.
 
 ---
 
+## 0.32.0 — 2026-12-27
+
+### Catch spacing and balance problems in a design critique
+
+1. Give `humane:art-direction` a screenshot or page and ask for a critique.
+2. Read the findings on empty areas, starting lines, grouping, rhythm, margins, padding, balance and edges, section by section.
+3. Apply the suggested move and check it against the pass condition given with it.
+
 ## 0.31.0 — 2026-12-21
 
 ### Choose a photograph for more than one format

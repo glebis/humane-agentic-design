@@ -51,7 +51,7 @@ backticks and name only the handoff — never restate or override it.
 | `data-visualisation` | Reader questions, quantitative comparisons, encodings, equivalent readings and verification of plotted values |
 | `editorial-design` | Publication hierarchy, grids, pagination, reading order and adaptation across media |
 | `photo-direction` | Photographic briefs, frame selection, crop and treatment proofs, and usage constraints |
-| `art-direction` | Visual treatments of interfaces, data figures and publications, including composition, visual hierarchy, colour intent, visual critique, extraction of reusable techniques from references and provisional screen-local studies. |
+| `art-direction` | Visual treatments of interfaces, data figures and publications, including composition, spacing and balance, visual hierarchy, colour intent, visual critique, extraction of reusable techniques from references and provisional screen-local studies. |
 | `prototype` | Pre-system fidelity: the ASCII → SVG click-dummy → HTML ladder, the one-question rule, the self-containment contract, and the "what is fake" disclosure. Owns no token, no final wording, and never reviews its own output. |
 | `design-frameworks` | Implementation fit: preset selection, native capability discovery, component/token/template mapping, guarded framework writes, and framework compliance. Owns no job, evidence, concept, prototype, token authorship, or product-review rule. |
 | `design-tokens` | The token set: DTCG structure, resolution, CSS/DESIGN.md export, the brand block, and **all color measurement and remediation** (`tokens contrast`) |

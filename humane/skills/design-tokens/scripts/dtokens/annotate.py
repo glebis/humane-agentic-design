@@ -247,7 +247,26 @@ class _AnnotateHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+    def _local(self, post=False):
+        """Reject other sites: any page the user has open can POST to
+        localhost, and DNS rebinding can make its Host point here too."""
+        address, port = self.server.server_address[:2]
+        host = self.headers.get("Host")
+        if host in (f"{address}:{port}", f"localhost:{port}") and (
+                not post or self.headers.get("Origin") == f"http://{host}"):
+            return True
+        # The body is unread, so this connection cannot be reused.
+        self.close_connection = True
+        self.send_error(403)
+        return False
+
+    def do_HEAD(self):
+        if self._local():
+            super().do_HEAD()
+
     def do_GET(self):
+        if not self._local():
+            return
         if self.path in ("/", "/index.html"):
             entries = merged_entries(self.directory)
             voice = bool(os.environ.get("GROQ_API_KEY"))
@@ -269,6 +288,8 @@ class _AnnotateHandler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
+        if not self._local(post=True):
+            return
         length = int(self.headers.get("Content-Length", 0))
         raw = self.rfile.read(length)
         if self.path == "/save":

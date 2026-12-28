@@ -185,8 +185,8 @@ route it. If something still fails, say so plainly with the remaining fix —
   would enable, not as a failure to be fixed.
 - **Only `install` runs commands, and only the doctor's own.** `doctor` and
   `config` are read-only apart from the config file `config --set` names.
-  `install` executes the exact fix string the doctor printed, in a shell, after
-  a per-command `y`. `--all --yes` skips those prompts, so use it only when the
+  `install` executes the exact command the doctor printed, without a shell,
+  after a per-command `y`. Prose fixes are shown as manual steps and never run. `--all --yes` skips those prompts, so use it only when the
   user has said yes to the whole printed list. A doctor that installs silently
   is a doctor you stop trusting.
 

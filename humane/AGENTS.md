@@ -236,22 +236,17 @@ under the ceiling, and no `/skill` invocations for skills that ship as
 `humane:skill`. Run it after touching any `SKILL.md`, including the description.
 
 ```bash
-python3 -m pytest tests/ -v
-
-cd humane-craft/skills/type-specimen && PYTHONPATH=scripts python3 -m pytest tests/ -v
-cd humane/skills/design-tokens && PYTHONPATH=scripts python3 -m pytest tests/ -v
-cd humane-craft/skills/brand-illustrate && python3 -m unittest discover -s tests -v
-cd humane/skills/jtbd && python3 -m pytest tests/ -v
+python3 scripts/run_tests.py                 # every suite and validator
+python3 scripts/run_tests.py design-tokens   # only paths containing this text
 ```
 
-For the consolidated skills, also run:
+The runner needs `pytest` and `pyyaml`, and finds every tracked `tests/` directory itself, so
+a new suite needs no registration. CI (`.github/workflows/tests.yml`) runs the
+same command. Some `evals` tests skip unless you run `npm ci` in `evals/`.
 
-```bash
-python3 -m unittest discover -s humane/skills/typography/tests -v
-python3 humane/skills/semantic-micro-interactions/scripts/validate_map.py humane/skills/semantic-micro-interactions/templates/interaction-map.json
-python3 humane/skills/narrative-scrollytelling/scripts/validate_map.py humane/skills/narrative-scrollytelling/templates/story-map.json
-python3 humane/skills/design-frameworks/scripts/validate_fixtures.py
-```
+Never commit a file exported from a real corpus. `tests/test_no_personal_paths.py`
+rejects home-directory paths in shipped files, but it cannot recognise personal
+content without one.
 
 Provider tests must mock network access. A package check does not authorize paid
 sound/image generation, playback, installations, or publication.

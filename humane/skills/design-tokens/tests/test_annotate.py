@@ -1,4 +1,5 @@
 import json
+import urllib.error
 import urllib.request
 
 import pytest
@@ -58,11 +59,36 @@ def test_server_serves_page_and_saves(imgdir, monkeypatch):
         assert "Reference annotator" in page and '"voice": false' in page
         body = json.dumps({"images": [{"file": "b.png", "take": ["composition"], "note": "layout"}]}).encode()
         req = urllib.request.Request(url + "save", data=body, method="POST",
-                                     headers={"Content-Type": "application/json"})
+                                     headers={"Content-Type": "application/json",
+                                              "Origin": url.rstrip("/")})
         resp = json.loads(urllib.request.urlopen(req).read())
         assert resp["saved"].endswith("refs.json")
         saved = json.loads((imgdir / "refs.json").read_text())
         assert saved["images"] == [{"file": "b.png", "take": ["composition"], "note": "layout"}]
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
+@pytest.mark.parametrize("path, headers", [
+    ("save", {"Origin": "https://evil.example"}),
+    ("save", {}),
+    ("save", {"Host": "evil.example", "Origin": "http://evil.example"}),
+    ("transcribe", {"Origin": "https://evil.example"}),
+    ("", {"Host": "evil.example"}),
+])
+def test_server_rejects_other_sites(imgdir, monkeypatch, path, headers):
+    def no_network(*args, **kwargs):
+        raise AssertionError("a foreign request reached Groq")
+    monkeypatch.setattr(annotate, "transcribe_groq", no_network)
+    httpd, url = annotate.annotate(imgdir, open_browser=False, _block=False)
+    try:
+        body = b'{"images": []}' if path else None
+        req = urllib.request.Request(url + path, data=body, headers=headers)
+        with pytest.raises(urllib.error.HTTPError) as err:
+            urllib.request.urlopen(req)
+        assert err.value.code == 403
+        assert not (imgdir / "refs.json").exists()
     finally:
         httpd.shutdown()
         httpd.server_close()

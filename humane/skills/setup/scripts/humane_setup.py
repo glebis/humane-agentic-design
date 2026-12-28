@@ -29,6 +29,7 @@ import hashlib
 import json
 import os
 import pathlib
+import shlex
 import shutil
 import subprocess
 import sys
@@ -248,12 +249,18 @@ def write_config(updates, scope="global", project_dir=None):
 # ---------------------------------------------------------------------------
 
 def _ok(name, detail=""):
-    return {"name": name, "state": "ok", "detail": detail, "fix": None}
+    return {"name": name, "state": "ok", "detail": detail, "fix": None, "argv": None}
 
 
 def _missing(name, detail, fix, required=False):
+    """A gap. `fix` is a string for prose or an agent command, which `install`
+    never executes, or an argument list for a command it may run. Keeping the
+    list matters: a fix can contain a value from a project's humane.json, and
+    a shell would execute whatever that value smuggled in."""
+    argv = None if isinstance(fix, str) else [str(a) for a in fix]
     return {"name": name, "state": "missing" if required else "optional",
-            "detail": detail, "fix": fix}
+            "detail": detail, "fix": shlex.join(argv) if argv else fix,
+            "argv": argv}
 
 
 def check_python():
@@ -282,7 +289,7 @@ def check_tokens(cfg):
     if base.is_file():
         return _ok("token base", str(base))
     return _missing("token base", f"{base} not found",
-                    f"tokens setup-edit {base}")
+                    ["tokens", "setup-edit", base])
 
 
 def check_project_tokens(project_dir=None):
@@ -292,7 +299,7 @@ def check_project_tokens(project_dir=None):
         if cand.is_file():
             return _ok("project tokens", str(cand))
     return _missing("project tokens", "no *.tokens.json in this project",
-                    "tokens setup-edit design.tokens.json")
+                    ["tokens", "setup-edit", "design.tokens.json"])
 
 
 def check_image_backend(cfg, project_dir=None):
@@ -379,7 +386,7 @@ def check_browser_tool(cfg):
         return _ok("browser tool", path)
     return _missing("browser tool", "agent-browser not found on PATH — "
                     "driven walkthroughs and the mobile tier degrade",
-                    "npm i -g agent-browser")
+                    ["npm", "i", "-g", "agent-browser"])
 
 
 def check_design_tool(cfg):
@@ -415,7 +422,7 @@ def check_companions(project_dir=None):
          "/plugin marketplace add jakubkrehel/skills && /plugin install interfaces@interfaces"),
         ("impeccable", "post-build audit and polish", "/plugin install impeccable"),
         ("modern-web-guidance", "native web API choices while building",
-         "npx modern-web-guidance@latest install"),
+         ["npx", "modern-web-guidance@latest", "install"]),
     ]:
         hit = _find_skill_dir(name, project_dir)
         if name == "interfaces" and not hit:
@@ -680,9 +687,8 @@ def install(names, run_all=False, yes=False, project_dir=None):
 
     The fix strings are the single source of truth — this runs exactly what
     `doctor` prints, never a second install recipe that can drift from it.
-    Fixes that start with `/` are agent slash commands (plugin installs); a
-    shell cannot run them, so they are listed for the agent instead of failing
-    confusingly here.
+    Only a fix with an `argv` is executable, and it runs without a shell.
+    Agent slash commands and prose instructions are listed, never executed.
     """
     report = doctor(project_dir)
     gaps = _gaps(report)
@@ -692,7 +698,8 @@ def install(names, run_all=False, yes=False, project_dir=None):
     if not names and not run_all:
         print("fixable gaps (install <name> or --all):")
         for g in gaps:
-            kind = "agent command" if g["fix"].startswith("/") else "shell"
+            kind = ("command" if g["argv"] else
+                    "agent command" if g["fix"].startswith("/") else "manual step")
             print(f"  {g['name']:<24} [{kind}]  -> {g['fix']}")
         return 0
     try:
@@ -707,6 +714,9 @@ def install(names, run_all=False, yes=False, project_dir=None):
             print(f"skip  {g['name']}: `{g['fix']}` is an agent command — "
                   "run it inside your agent, not a shell.")
             continue
+        if not g["argv"]:
+            print(f"skip  {g['name']}: manual step — {g['fix']}")
+            continue
         if not yes:
             if not sys.stdin.isatty():
                 print(f"skip  {g['name']}: confirmation needed and stdin is not "
@@ -718,7 +728,13 @@ def install(names, run_all=False, yes=False, project_dir=None):
                 print(f"skip  {g['name']}: declined.")
                 continue
         print(f"run   {g['fix']}")
-        proc = subprocess.run(g["fix"], shell=True)
+        exe = shutil.which(g["argv"][0])
+        if not exe:
+            failures += 1
+            print(f"FAIL  {g['name']}: `{g['argv'][0]}` is not on PATH.",
+                  file=sys.stderr)
+            continue
+        proc = subprocess.run([exe, *g["argv"][1:]])
         if proc.returncode != 0:
             failures += 1
             print(f"FAIL  {g['name']}: exited {proc.returncode} — the gap "

@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    # Newer images have no Python 3.9 build.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false

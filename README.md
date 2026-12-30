@@ -4,6 +4,8 @@
 
 [Install Humane](#install-and-host-support) · [Browse 25 skills](https://humane.salient.community/skills/) · [Release notes](CHANGELOG.md)
 
+By [Gleb Kalinin](https://glebkalinin.com/) · [Work with me](https://glebkalinin.com/#consulting) · [Buy me a coffee](https://ko-fi.com/kalinin)
+
 ![Humane Agentic Design — a design-method cycle](assets/hero.png)
 
 Humane packages discovery, prototyping, design constraints, and review as skills
@@ -218,3 +220,7 @@ The method is also taught at the [Agentic Design Lab](https://ai-design.salient.
 See that site for current cohort details.
 
 MIT © Gleb Kalinin
+
+## Related projects
+
+[Agentic Research Toolkit](https://github.com/glebis/agentic-research-toolkit) · [ChatGPT Astra Skills](https://github.com/glebis/chatgpt-astra-skills) · [Astra Visualisation Workshop](https://github.com/glebis/astra-visualisation-workshop)
